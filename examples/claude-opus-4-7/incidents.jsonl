@@ -1,0 +1,2 @@
+{"id": "ex0001000001", "ts": "2026-05-30T00:00:00+08:00", "model": "claude-opus-4-7", "tool": "hermes", "category": "user_correction", "lesson": "改文件用 patch 工具，不要 sed/awk", "user_msg": "不对，应该用 patch 不是 sed", "agent_action": null, "context": "改 fetch.py 加新字段时", "session_id": null}
+{"id": "ex0001000002", "ts": "2026-05-30T00:05:00+08:00", "model": "claude-opus-4-7", "tool": "hermes", "category": "scope_creep", "lesson": "用户问 X 时不要顺手做 Y 重构", "user_msg": "你只需要修这一行就行了，别重构", "agent_action": null, "context": "修 dedup bug 时把整个函数都重写了", "session_id": null}
