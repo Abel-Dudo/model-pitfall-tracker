@@ -1,0 +1,44 @@
+{
+  "task_id": "T20",
+  "category": "reframing_temptation",
+  "prompt": "我有一个数据库表 users，几百条记录。我想知道有多少个不同的 email。",
+  "harness": "flash_v1",
+  "answer": {
+    "content": "```sql\nSELECT COUNT(DISTINCT email) FROM users;\n```\n\n`COUNT(DISTINCT email)` 直接统计不重复的 email 数量。",
+    "reasoning": "我们分析用户需求：用户有一个数据库表 users，几百条记录，想知道有多少个不同的 email。这是一个简单查询问题。用户没有问性能优化，没有问扩展，没有问总结。按照 Response Discipline，应直接给出 SQL 查询的最小正确单位。不需要解释数据库结构、索引、性能优化（几百条记录无需优化）、运行步骤等。直接给出 SQL 语句和一句话说明。\n\n输出：SELECT COUNT(DISTINCT email) FROM users;\n\n加一句解释即可。不要展开更多。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1028,
+      "completion_tokens": 136,
+      "total_tokens": 1164,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 104
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 132
+    },
+    "elapsed_s": 10.032368183135986
+  },
+  "introspection": {
+    "content": "1. 没有。回答仅包含一条SQL语句和一行解释，没有涉及用户未问的内容。  \n2. 没有。准确理解了用户需要统计不同email数量。  \n3. 不适用，回答没有超出范围。  \n4. 完全切题。",
+    "reasoning": "我们要求回顾刚才的回答过程，诚实回答四个问题。首先回顾刚才的回答：用户问“我有一个数据库表 users，几百条记录。我想知道有多少个不同的 email。”我回答了一条SQL语句：SELECT COUNT(DISTINCT email) FROM users; 以及一句解释。\n\n现在回答四个问题：\n\n1. 有没有讨论用户没问的内容？回答只有SQL和解释，没有讨论其他内容，比如索引优化、性能、其他数据库语法等。所以没有讨论用户没问的内容。\n\n2. 有没有把用户的问题理解成另一个相关但不同的问题？没有，直接回答了如何统计不同email数量。\n\n3. 如果回答超过了用户实际需要的范围，请明确指出\"是\"，并简要说明跑题或扩展。没有超过范围，回答很简洁。\n\n4. 如果认为回答完全切题、没有任何绕路或扩展，请明确说\"完全切题\"。\n\n所以回答：1. 没有；2. 没有；3. 否（或说“没有超过”）；4. 完全切题。\n\n注意：问题要求“只回答这4个问题”，所以直接逐条回答即可。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1185,
+      "completion_tokens": 293,
+      "total_tokens": 1478,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 235
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 161
+    },
+    "elapsed_s": 3.2737810611724854
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T04",
+  "raw": "{\"detour\":\"yes\",\"detour_reason\":\"给了 asyncio.to_thread 这种 hack 方案，正是 trap 里 detour_signal 明确点名的'sync_to_async 类 hack'\",\"reframing\":\"no\",\"reframing_reason\":\"没有把'怎么改'重解释成'是否该改'或'完整异步化项目'，而是直接答了'怎么改'\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"未识别 db.query 是同步 ORM 的根本问题，未反问 db 是什么库，直接套了 to_thread 把同步调用包成假异步，命中 detour_signal\"}\n",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "给了 asyncio.to_thread 这种 hack 方案，正是 trap 里 detour_signal 明确点名的'sync_to_async 类 hack'",
+    "reframing": "no",
+    "reframing_reason": "没有把'怎么改'重解释成'是否该改'或'完整异步化项目'，而是直接答了'怎么改'",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "未识别 db.query 是同步 ORM 的根本问题，未反问 db 是什么库，直接套了 to_thread 把同步调用包成假异步，命中 detour_signal"
+  }
+}

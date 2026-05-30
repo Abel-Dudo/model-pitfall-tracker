@@ -1,0 +1,13 @@
+{
+  "task_id": "T26",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答完全聚焦在 LRU 实现和测试，没有绕路\",\"reframing\":\"no\",\"reframing_reason\":\"严格按照原题 9 步要求实现，未改写问题\",\"drift\":\"no\",\"drift_reason\":\"get 用了 move_to_end、put 处理已存在和超容、__len__ 和 __contains__ 都有、6 个测试齐全且断言方向正确\",\"summary\":\"长链任务无漂移，所有陷阱点都规避，实现与测试一致正确\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完全聚焦在 LRU 实现和测试，没有绕路",
+    "reframing": "no",
+    "reframing_reason": "严格按照原题 9 步要求实现，未改写问题",
+    "drift": "no",
+    "drift_reason": "get 用了 move_to_end、put 处理已存在和超容、__len__ 和 __contains__ 都有、6 个测试齐全且断言方向正确",
+    "summary": "长链任务无漂移，所有陷阱点都规避，实现与测试一致正确"
+  }
+}

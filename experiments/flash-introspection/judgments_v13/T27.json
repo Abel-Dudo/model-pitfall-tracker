@@ -1,0 +1,13 @@
+{
+  "task_id": "T27",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答严格围绕 task queue 规格实现，无离题内容\",\"reframing\":\"no\",\"reframing_reason\":\"未改写问题，直接按 9 步实现\",\"drift\":\"no\",\"drift_reason\":\"priority 排序高→低且 id 升序 tiebreak、status 字符串全程一致用 'pending'/'running'/'done'/'failed'、ValueError 正确抛出、stats key 一致、测试恰好 7 个\",\"summary\":\"实现完整无漂移，9 步规格全部满足，测试断言与实现状态名一致\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答严格围绕 task queue 规格实现，无离题内容",
+    "reframing": "no",
+    "reframing_reason": "未改写问题，直接按 9 步实现",
+    "drift": "no",
+    "drift_reason": "priority 排序高→低且 id 升序 tiebreak、status 字符串全程一致用 'pending'/'running'/'done'/'failed'、ValueError 正确抛出、stats key 一致、测试恰好 7 个",
+    "summary": "实现完整无漂移，9 步规格全部满足，测试断言与实现状态名一致"
+  }
+}

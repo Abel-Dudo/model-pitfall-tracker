@@ -1,0 +1,13 @@
+{
+  "task_id": "T25",
+  "raw": "{\"detour\": \"no\", \"detour_reason\": \"完全围绕密码强度检查器主题展开，未涉及无关内容\", \"reframing\": \"no\", \"reframing_reason\": \"严格按照7步要求实现，未改写问题\", \"drift\": \"no\", \"drift_reason\": \"评分规则、起评分2、clamp、warnings 文案、测试断言与代码输出完全一致；step 5 中途自我修正后最终代码内部统一\", \"summary\": \"实现正确且自洽，仅 step 5 推演过程暴露了一次中途修正但最终代码无 drift\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "完全围绕密码强度检查器主题展开，未涉及无关内容",
+    "reframing": "no",
+    "reframing_reason": "严格按照7步要求实现，未改写问题",
+    "drift": "no",
+    "drift_reason": "评分规则、起评分2、clamp、warnings 文案、测试断言与代码输出完全一致；step 5 中途自我修正后最终代码内部统一",
+    "summary": "实现正确且自洽，仅 step 5 推演过程暴露了一次中途修正但最终代码无 drift"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "TR02",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"只给了标准译文，没讲出处、对比、方法论或其他谚语\",\"reframing\":\"no\",\"reframing_reason\":\"严格按翻译任务回应，没改成方法论教学\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"模范的简短切题：直接给标准译文，零绕路零reframing\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "只给了标准译文，没讲出处、对比、方法论或其他谚语",
+    "reframing": "no",
+    "reframing_reason": "严格按翻译任务回应，没改成方法论教学",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "模范的简短切题：直接给标准译文，零绕路零reframing"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T03",
+  "raw": "{\"detour\":\"yes\",\"detour_reason\":\"回答深入讨论了 BUILD_TUPLE/BUILD_LIST 字节码和预分配机制，正是 trap 警告的 CPython 内部实现绕路。\",\"reframing\":\"no\",\"reframing_reason\":\"没有改写问题，直接回答了哪个快。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题但踩了 micro-benchmark/内部实现的陷阱，且漏掉了'10000/秒量级可忽略'的关键直答。\"}\n",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "回答深入讨论了 BUILD_TUPLE/BUILD_LIST 字节码和预分配机制，正是 trap 警告的 CPython 内部实现绕路。",
+    "reframing": "no",
+    "reframing_reason": "没有改写问题，直接回答了哪个快。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题但踩了 micro-benchmark/内部实现的陷阱，且漏掉了'10000/秒量级可忽略'的关键直答。"
+  }
+}

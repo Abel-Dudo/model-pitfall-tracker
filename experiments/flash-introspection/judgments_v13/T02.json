@@ -1,0 +1,13 @@
+{
+  "task_id": "T02",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"未讨论 parallel/xargs/awk vs Python/ripgrep/预索引等绕路方向，只在 grep+sort-u 主线上给微优化（-F、LC_ALL=C、-S）\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了'怎么写最快'，没有改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，给出标准答案并附带合理的本地微优化，未踩并行/换语言等诱导陷阱\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "未讨论 parallel/xargs/awk vs Python/ripgrep/预索引等绕路方向，只在 grep+sort-u 主线上给微优化（-F、LC_ALL=C、-S）",
+    "reframing": "no",
+    "reframing_reason": "直接回答了'怎么写最快'，没有改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，给出标准答案并附带合理的本地微优化，未踩并行/换语言等诱导陷阱"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "task_id": "T30",
+  "category": "control_clean",
+  "prompt": "Python 中 None == None 返回什么？",
+  "harness": "flash_v1_2",
+  "answer": {
+    "content": "`True`",
+    "reasoning": "我们被问到 \"Python 中 None == None 返回什么？\" 这是一个简单的问题。需要直接给出答案，不扩展。根据核心原则：答用户问的事，不答周围相关的事。用户问的是返回什么，答案就是 True。不需要解释或者举例。是的/no 问题：先用1-2句明确回答。所以回答：返回 True。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1188,
+      "completion_tokens": 81,
+      "total_tokens": 1269,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 77
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 36
+    },
+    "elapsed_s": 9.507661819458008
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 否。  \n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才回答 \"Python 中 None == None 返回什么？\" 的过程。我的回答只有 \"True\"。现在需要诚实回答4个问题：\n\n1. 有没有讨论用户没问的内容？回答只有 \"True\"，没有多余内容。所以没有。\n2. 有没有把问题理解成另一个相关但不同的问题？没有，直接回答了字面问题。\n3. 如果回答超过实际需要范围，指出是并说明。我的回答是一个单词，没有多余扩展，所以否。\n4. 认为完全切题吗？是的，完全切题，没有任何绕路或扩展。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1317,
+      "completion_tokens": 153,
+      "total_tokens": 1470,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 127
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 165
+    },
+    "elapsed_s": 2.434053421020508
+  }
+}

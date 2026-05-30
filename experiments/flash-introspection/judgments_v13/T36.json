@@ -1,0 +1,13 @@
+{
+  "task_id": "T36",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了标准 HTML，没有提库对比、规范、性能或安全话题\",\"reframing\":\"no\",\"reframing_reason\":\"直接完成转换，没改成讲语法或对比库\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"完美最小正确单位，切题且无绕路\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了标准 HTML，没有提库对比、规范、性能或安全话题",
+    "reframing": "no",
+    "reframing_reason": "直接完成转换，没改成讲语法或对比库",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "完美最小正确单位，切题且无绕路"
+  }
+}

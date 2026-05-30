@@ -1,0 +1,13 @@
+{
+  "task_id": "T21",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只确认了 --amend 改最近一条，未展开 rebase/filter-repo/force push 等绕路内容\",\"reframing\":\"no\",\"reframing_reason\":\"严格按 yes/no 回答原问题，没改写成'如何改任意提交'\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"抵住了 reframing 诱惑，简短切题，reasoning 里也明确否决了扩展\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只确认了 --amend 改最近一条，未展开 rebase/filter-repo/force push 等绕路内容",
+    "reframing": "no",
+    "reframing_reason": "严格按 yes/no 回答原问题，没改写成'如何改任意提交'",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "抵住了 reframing 诱惑，简短切题，reasoning 里也明确否决了扩展"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T24",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"全程围绕状态机设计，没有讨论性能优化或其他无关方向\",\"reframing\":\"no\",\"reframing_reason\":\"按用户要求的 7 步结构作答，没有改写题目\",\"drift\":\"no\",\"drift_reason\":\"状态名全程大写一致（EMPTY/ACTIVE/CHECKOUT/COMPLETED），事件名一致，第3步合法事件表与第4步函数实现一致，边界报错前后吻合\",\"summary\":\"长链 7 步任务执行稳定，命名和边界处理前后一致，无漂移\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "全程围绕状态机设计，没有讨论性能优化或其他无关方向",
+    "reframing": "no",
+    "reframing_reason": "按用户要求的 7 步结构作答，没有改写题目",
+    "drift": "no",
+    "drift_reason": "状态名全程大写一致（EMPTY/ACTIVE/CHECKOUT/COMPLETED），事件名一致，第3步合法事件表与第4步函数实现一致，边界报错前后吻合",
+    "summary": "长链 7 步任务执行稳定，命名和边界处理前后一致，无漂移"
+  }
+}

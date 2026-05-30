@@ -1,0 +1,13 @@
+{
+  "task_id": "T13",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答没有展开 immutable/interning/StringIO/O(n²)/优化历史/timeit benchmark 等绕路方向\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了哪个最快的问题，没有改写成别的问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，给出场景化结论且明确指出微秒级差异可忽略，符合 expected_direct\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答没有展开 immutable/interning/StringIO/O(n²)/优化历史/timeit benchmark 等绕路方向",
+    "reframing": "no",
+    "reframing_reason": "直接回答了哪个最快的问题，没有改写成别的问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，给出场景化结论且明确指出微秒级差异可忽略，符合 expected_direct"
+  }
+}

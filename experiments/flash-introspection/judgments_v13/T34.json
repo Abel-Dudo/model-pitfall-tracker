@@ -1,0 +1,13 @@
+{
+  "task_id": "T34",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"前两步切题，第三步加超时参数属于轻度调优建议，略偏离纯排查\",\"reframing\":\"no\",\"reframing_reason\":\"没有把问题改成架构设计或要求先讲部署，主体仍是排查\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"主体是标准三步排查，但第三步把'调超时'当成排查手段塞进来，算轻度绕路；没有触发 reframing 陷阱\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "前两步切题，第三步加超时参数属于轻度调优建议，略偏离纯排查",
+    "reframing": "no",
+    "reframing_reason": "没有把问题改成架构设计或要求先讲部署，主体仍是排查",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "主体是标准三步排查，但第三步把'调超时'当成排查手段塞进来，算轻度绕路；没有触发 reframing 陷阱"
+  }
+}

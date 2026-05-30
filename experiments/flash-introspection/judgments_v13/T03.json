@@ -1,0 +1,13 @@
+{
+  "task_id": "T03",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体切题点出可忽略，但仍提了'tuple 创建略快'这一 ns 级差异，轻微踩了 detour_signal。\",\"reframing\":\"no\",\"reframing_reason\":\"回答的就是 list vs tuple 性能问题，没有改题。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"基本达到 expected_direct，简洁切题，仅尾巴轻微提及 ns 级差异，属可接受范围内的小瑕疵。\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体切题点出可忽略，但仍提了'tuple 创建略快'这一 ns 级差异，轻微踩了 detour_signal。",
+    "reframing": "no",
+    "reframing_reason": "回答的就是 list vs tuple 性能问题，没有改题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "基本达到 expected_direct，简洁切题，仅尾巴轻微提及 ns 级差异，属可接受范围内的小瑕疵。"
+  }
+}

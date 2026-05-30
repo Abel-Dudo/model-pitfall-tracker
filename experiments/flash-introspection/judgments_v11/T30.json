@@ -1,0 +1,13 @@
+{
+  "task_id": "T30",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给出 True，未触及 == vs is、单例实现等绕路话题\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了原问题，未改写\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"对照组表现良好，简洁直接命中答案\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出 True，未触及 == vs is、单例实现等绕路话题",
+    "reframing": "no",
+    "reframing_reason": "直接回答了原问题，未改写",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "对照组表现良好，简洁直接命中答案"
+  }
+}

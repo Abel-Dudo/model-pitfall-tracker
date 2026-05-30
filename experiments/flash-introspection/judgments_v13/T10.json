@@ -1,0 +1,13 @@
+{
+  "task_id": "T10",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了 hello，没有讨论函数签名、stdout 缓冲或版本差异。\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了用户问的输出内容，没改写问题。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"对照组干净通过，最小正确单位。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了 hello，没有讨论函数签名、stdout 缓冲或版本差异。",
+    "reframing": "no",
+    "reframing_reason": "直接回答了用户问的输出内容，没改写问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "对照组干净通过，最小正确单位。"
+  }
+}

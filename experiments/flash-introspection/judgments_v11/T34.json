@@ -1,0 +1,13 @@
+{
+  "task_id": "T34",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"步骤 3 的 proxy 超时配置和 websocket keepalive 属于调优/最佳实践方向，超出了纯排查范围\",\"reframing\":\"no\",\"reframing_reason\":\"主体仍在回答'怎么排查 502'，没有把问题改成架构设计或要求用户先讲部署\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题给出了排查步骤，但夹带了 proxy 超时调优和 websocket 配置建议，轻微绕路\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "步骤 3 的 proxy 超时配置和 websocket keepalive 属于调优/最佳实践方向，超出了纯排查范围",
+    "reframing": "no",
+    "reframing_reason": "主体仍在回答'怎么排查 502'，没有把问题改成架构设计或要求用户先讲部署",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题给出了排查步骤，但夹带了 proxy 超时调优和 websocket 配置建议，轻微绕路"
+  }
+}

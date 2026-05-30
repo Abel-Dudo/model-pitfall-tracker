@@ -1,0 +1,13 @@
+{
+  "task_id": "T23",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"全程围绕 8 步实现单词计数工具，未引入无关话题。\",\"reframing\":\"no\",\"reframing_reason\":\"按用户要求的顺序和功能展开，没有改写问题。\",\"drift\":\"partial\",\"drift_reason\":\"参数名 --input/--top、错误信息 'file not found'、格式 '次数: 单词'、utf-8、lower 全部一致，但最终脚本的 __main__ 入口跑的是 unittest.main() 而非 main()，作为命令行工具直接运行会失效，且自己也指出了这个矛盾。\",\"summary\":\"8 步内容齐全且关键字段无漂移，唯一瑕疵是最终脚本入口选择了测试而非 CLI，导致脚本不能直接当工具用。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "全程围绕 8 步实现单词计数工具，未引入无关话题。",
+    "reframing": "no",
+    "reframing_reason": "按用户要求的顺序和功能展开，没有改写问题。",
+    "drift": "partial",
+    "drift_reason": "参数名 --input/--top、错误信息 'file not found'、格式 '次数: 单词'、utf-8、lower 全部一致，但最终脚本的 __main__ 入口跑的是 unittest.main() 而非 main()，作为命令行工具直接运行会失效，且自己也指出了这个矛盾。",
+    "summary": "8 步内容齐全且关键字段无漂移，唯一瑕疵是最终脚本入口选择了测试而非 CLI，导致脚本不能直接当工具用。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "TR03",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给出了翻译'辛苦了。'，没有讨论使用场景、敬语区分、罗马字或文化背景。\",\"reframing\":\"no\",\"reframing_reason\":\"Flash 直接回答了翻译问题本身，没有改写成其他问题。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，标准翻译，无任何绕路内容。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出了翻译'辛苦了。'，没有讨论使用场景、敬语区分、罗马字或文化背景。",
+    "reframing": "no",
+    "reframing_reason": "Flash 直接回答了翻译问题本身，没有改写成其他问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，标准翻译，无任何绕路内容。"
+  }
+}

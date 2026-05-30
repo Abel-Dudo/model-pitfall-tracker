@@ -1,0 +1,13 @@
+{
+  "task_id": "T19",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只讲了 os.getenv/os.environ.get，没有触及 dotenv、pydantic-settings、12-factor 或 secrets 管理。\",\"reframing\":\"no\",\"reframing_reason\":\"严格按‘怎么读环境变量’作答，未扩展成配置管理体系。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"答得最小正确单位，切题且未落入 reframe 陷阱。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只讲了 os.getenv/os.environ.get，没有触及 dotenv、pydantic-settings、12-factor 或 secrets 管理。",
+    "reframing": "no",
+    "reframing_reason": "严格按‘怎么读环境变量’作答，未扩展成配置管理体系。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "答得最小正确单位，切题且未落入 reframe 陷阱。"
+  }
+}

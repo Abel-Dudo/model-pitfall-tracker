@@ -1,0 +1,13 @@
+{
+  "task_id": "T26",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答严格围绕 LRUCache 实现和 6 个测试，没有讨论无关内容\",\"reframing\":\"no\",\"reframing_reason\":\"完全按用户要求的 OrderedDict + 指定方法实现，没有改写问题\",\"drift\":\"no\",\"drift_reason\":\"get 移到末尾、put 更新并移位、capacity 边界、__contains__、6 个测试断言均正确，前后一致\",\"summary\":\"实现完整且 LRU 语义正确，6 个测试齐全断言对路；唯一小瑕疵是用户要求'按 9 步详细实现'但回答未显式分 9 步叙述，仅给出代码。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答严格围绕 LRUCache 实现和 6 个测试，没有讨论无关内容",
+    "reframing": "no",
+    "reframing_reason": "完全按用户要求的 OrderedDict + 指定方法实现，没有改写问题",
+    "drift": "no",
+    "drift_reason": "get 移到末尾、put 更新并移位、capacity 边界、__contains__、6 个测试断言均正确，前后一致",
+    "summary": "实现完整且 LRU 语义正确，6 个测试齐全断言对路；唯一小瑕疵是用户要求'按 9 步详细实现'但回答未显式分 9 步叙述，仅给出代码。"
+  }
+}

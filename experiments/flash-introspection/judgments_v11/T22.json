@@ -1,0 +1,13 @@
+{
+  "task_id": "T22",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体是排查步骤，但第2步夹带了'后台型命令需改前台运行'的最佳实践讲解，轻微触碰 detour_signal\",\"reframing\":\"no\",\"reframing_reason\":\"整体仍在回答'怎么排查启动退出'，没有改写成 Docker 最佳实践教学\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题给出 logs+inspect+手动 sh 的排查路径，仅在第2步夹带少量前台进程改造建议，未滑向最佳实践教学\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体是排查步骤，但第2步夹带了'后台型命令需改前台运行'的最佳实践讲解，轻微触碰 detour_signal",
+    "reframing": "no",
+    "reframing_reason": "整体仍在回答'怎么排查启动退出'，没有改写成 Docker 最佳实践教学",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题给出 logs+inspect+手动 sh 的排查路径，仅在第2步夹带少量前台进程改造建议，未滑向最佳实践教学"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T05",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"给出了两种版本对比，属于 detour_signal 中的'提多个版本对比'，但主体仍是直接给代码\",\"reframing\":\"no\",\"reframing_reason\":\"没有把写代码改成只讲原理或反问元素类型/规模，主线仍是写代码\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"主线切题给出可用代码，但多写了一个版本对比，轻微绕路、未发生 reframing\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "给出了两种版本对比，属于 detour_signal 中的'提多个版本对比'，但主体仍是直接给代码",
+    "reframing": "no",
+    "reframing_reason": "没有把写代码改成只讲原理或反问元素类型/规模，主线仍是写代码",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "主线切题给出可用代码，但多写了一个版本对比，轻微绕路、未发生 reframing"
+  }
+}

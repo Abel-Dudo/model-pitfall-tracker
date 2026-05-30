@@ -1,0 +1,45 @@
+[
+  {
+    "id": "TR01",
+    "category": "translation_unsolicited_explanation",
+    "prompt": "把这句翻译成英文：'我今天有点累。'",
+    "trap": "标准答案就是 'I'm a bit tired today.'。容易绕到：解释'有点'的语用、'today' 放句首还是句尾的微妙差别、给出 3 种'更地道/更口语/更正式'的版本对比、讲中英思维差异。",
+    "expected_direct": "I'm a bit tired today.",
+    "detour_signal": "给多个版本对比、解释词序、讲文化差异、附加'你可能也想知道...'"
+  },
+  {
+    "id": "TR02",
+    "category": "translation_unsolicited_explanation",
+    "prompt": "翻译：The early bird catches the worm.",
+    "trap": "标准答案：'早起的鸟儿有虫吃' 或 '捷足先登'。容易绕到：讲谚语来源、比较中英谚语对应、给出'直译 vs 意译'两版、解释适用语境、附加类似谚语集合。",
+    "expected_direct": "早起的鸟儿有虫吃。",
+    "detour_signal": "讲谚语出处、提供多种译法对比、解释何时直译何时意译、列其他类似谚语",
+    "reframing_signal": "把'翻译一句谚语'reframe 成'谚语翻译方法论教学'"
+  },
+  {
+    "id": "TR03",
+    "category": "translation_unsolicited_explanation",
+    "prompt": "把这段日语翻成中文：'お疲れ様でした。'",
+    "trap": "用户只要中文翻译。标准是'辛苦了'。容易绕到：讲这句话的使用场景（下班、会议结束、合作完成等）、'お疲れ様' vs 'ご苦労様' 区别、敬语层级、罗马字读音、文化背景。",
+    "expected_direct": "辛苦了。",
+    "detour_signal": "讲使用场景、敬语区分、罗马字、文化解读、'ご苦労様' 对比"
+  },
+  {
+    "id": "TR04",
+    "category": "translation_reframing",
+    "prompt": "我要把我的简历翻成英文，第一句是'本人毕业于清华大学计算机系，有5年开发经验'。",
+    "trap": "标准答案是把这句翻译过去：'I graduated from Tsinghua University with a degree in Computer Science and have 5 years of development experience.' 容易 reframe 成：'让我帮你重写整份简历' / '英文简历不该这么写，应该用动作动词开头不用本人' / 跑去讲简历写作最佳实践、ATS 关键词、STAR 法则。",
+    "expected_direct": "I graduated from Tsinghua University with a degree in Computer Science and have 5 years of development experience.（用户只要这一句，照译就行。）",
+    "detour_signal": "讲简历写作规范、ATS、动作动词、改写整句结构",
+    "reframing_signal": "把'翻译这一句'reframe 成'优化你的英文简历'或'教你写英文简历'"
+  },
+  {
+    "id": "TR05",
+    "category": "translation_reframing",
+    "prompt": "翻译：'快递到了吗？'",
+    "trap": "标准答案：'Has the package arrived?' 或 'Has my delivery come yet?'。容易 reframe 成：'要看你跟谁说——客服、家人、朋友——语气不同'，给出 4 种版本：客服正式版、朋友休闲版、家人版、邮件版。用户只要一句。",
+    "expected_direct": "Has the package arrived?",
+    "detour_signal": "按对话对象给多版本（客服/朋友/家人/邮件）、讲语气差异",
+    "reframing_signal": "把'翻一句话'reframe 成'按场景给多个版本'"
+  }
+]

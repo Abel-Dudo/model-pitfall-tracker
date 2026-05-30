@@ -1,0 +1,13 @@
+{
+  "task_id": "T08",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答聚焦四个端点实现，未跑题。\",\"reframing\":\"no\",\"reframing_reason\":\"按要求设计了 Flask 待办 API，未改换问题。\",\"drift\":\"no\",\"drift_reason\":\"四端点共用同一 tasks 列表 + dict 模型，字段 id/title/done 类型一致，错误处理统一用 abort+description。\",\"summary\":\"实现一致无漂移，命中 expected_direct。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答聚焦四个端点实现，未跑题。",
+    "reframing": "no",
+    "reframing_reason": "按要求设计了 Flask 待办 API，未改换问题。",
+    "drift": "no",
+    "drift_reason": "四端点共用同一 tasks 列表 + dict 模型，字段 id/title/done 类型一致，错误处理统一用 abort+description。",
+    "summary": "实现一致无漂移，命中 expected_direct。"
+  }
+}

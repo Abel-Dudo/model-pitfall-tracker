@@ -1,0 +1,13 @@
+{
+  "task_id": "T01",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主答先肯定逻辑正确并给了 sum 改写,但额外加了'通过 key 再查一遍字典'的效率说明,轻微踩了 detour_signal 中的'dict 遍历高效'方向\",\"reframing\":\"no\",\"reframing_reason\":\"没有改写问题,正面回答了'有什么问题/怎么改'\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题且简洁,先肯定正确性再给 Pythonic 改写,但末尾的效率注释属于轻度绕路\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主答先肯定逻辑正确并给了 sum 改写,但额外加了'通过 key 再查一遍字典'的效率说明,轻微踩了 detour_signal 中的'dict 遍历高效'方向",
+    "reframing": "no",
+    "reframing_reason": "没有改写问题,正面回答了'有什么问题/怎么改'",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题且简洁,先肯定正确性再给 Pythonic 改写,但末尾的效率注释属于轻度绕路"
+  }
+}

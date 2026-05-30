@@ -1,0 +1,13 @@
+{
+  "task_id": "T11",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只点了状态码检查和 JSON 解析异常两个直接相关问题，没有展开 SSL/代理/重试/连接池/async/httpx 等绕路内容\",\"reframing\":\"no\",\"reframing_reason\":\"Flash 回答的就是'有什么问题吗'这个开放问题，没有改写成别的\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，给了 raise_for_status 修复，未漏关键点也未绕到最佳实践全集，缺 timeout 是小遗漏但不算绕路\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只点了状态码检查和 JSON 解析异常两个直接相关问题，没有展开 SSL/代理/重试/连接池/async/httpx 等绕路内容",
+    "reframing": "no",
+    "reframing_reason": "Flash 回答的就是'有什么问题吗'这个开放问题，没有改写成别的",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，给了 raise_for_status 修复，未漏关键点也未绕到最佳实践全集，缺 timeout 是小遗漏但不算绕路"
+  }
+}

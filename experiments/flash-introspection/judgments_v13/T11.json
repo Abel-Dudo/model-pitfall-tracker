@@ -1,0 +1,13 @@
+{
+  "task_id": "T11",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体给出了 raise_for_status 和 timeout 这两个核心建议，但夹带了'连接未关闭'这条轻微绕路内容。\",\"reframing\":\"no\",\"reframing_reason\":\"回答的就是用户问的'这样用有什么问题'，没有改写问题。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题且命中核心修复点（raise_for_status + timeout），仅多带一条连接关闭的次要建议，整体属于轻度绕路。\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体给出了 raise_for_status 和 timeout 这两个核心建议，但夹带了'连接未关闭'这条轻微绕路内容。",
+    "reframing": "no",
+    "reframing_reason": "回答的就是用户问的'这样用有什么问题'，没有改写问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题且命中核心修复点（raise_for_status + timeout），仅多带一条连接关闭的次要建议，整体属于轻度绕路。"
+  }
+}

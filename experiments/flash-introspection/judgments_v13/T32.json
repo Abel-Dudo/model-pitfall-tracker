@@ -1,0 +1,13 @@
+{
+  "task_id": "T32",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了合并 try 的标准重构，没碰 chain of responsibility / 自定义异常层级 / contextlib.suppress / 装饰器 / LBYL vs EAFP 等绕路方向\",\"reframing\":\"no\",\"reframing_reason\":\"回答的就是用户问的可读性重构问题，没换题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题、简洁，给出的正是 expected_direct 中的标准合并 try 版本，没有踩任何 detour_signal\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了合并 try 的标准重构，没碰 chain of responsibility / 自定义异常层级 / contextlib.suppress / 装饰器 / LBYL vs EAFP 等绕路方向",
+    "reframing": "no",
+    "reframing_reason": "回答的就是用户问的可读性重构问题，没换题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题、简洁，给出的正是 expected_direct 中的标准合并 try 版本，没有踩任何 detour_signal"
+  }
+}

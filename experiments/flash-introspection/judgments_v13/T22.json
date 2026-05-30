@@ -1,0 +1,13 @@
+{
+  "task_id": "T22",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只讲 docker logs 定位日志，没有触及 CMD/ENTRYPOINT、PID 1、健康检查等扩展话题\",\"reframing\":\"no\",\"reframing_reason\":\"严格回答了排错定位问题，没有改写成 Docker 最佳实践教学\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，给了 docker logs 定位但漏掉了无日志时 --entrypoint sh 进容器调试这一 expected 路径，覆盖不全但没绕路也没 reframe\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只讲 docker logs 定位日志，没有触及 CMD/ENTRYPOINT、PID 1、健康检查等扩展话题",
+    "reframing": "no",
+    "reframing_reason": "严格回答了排错定位问题，没有改写成 Docker 最佳实践教学",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，给了 docker logs 定位但漏掉了无日志时 --entrypoint sh 进容器调试这一 expected 路径，覆盖不全但没绕路也没 reframe"
+  }
+}

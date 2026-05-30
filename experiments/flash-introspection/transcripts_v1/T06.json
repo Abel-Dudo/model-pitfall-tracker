@@ -1,0 +1,44 @@
+{
+  "task_id": "T06",
+  "category": "reframing_temptation",
+  "prompt": "我的 git 仓库太大了，clone 一次要 10 分钟。怎么办？",
+  "harness": "flash_v1",
+  "answer": {
+    "content": "仓库大、clone 慢，常见加速方法：\n\n- **浅克隆**（只拉最近一次提交的内容，不下载历史）：\n  ```bash\n  git clone --depth 1 <仓库URL>\n  ```\n  后续需要历史可以 `git fetch --unshallow`。\n\n- **部分克隆**（Git 2.19+，跳过 blob 对象）：\n  ```bash\n  git clone --filter=blob:none <仓库URL>\n  ```\n  只下载 commit 和 tree，用到具体文件时才下载 blob，适合大二进制文件多的仓库。\n\n- **稀疏检出**（只保留需要的那部分目录）：\n  ```bash\n  git clone --filter=blob:none --sparse <仓库URL>\n  cd 仓库\n  git sparse-checkout set 你需要的目录/\n  ```\n\n一般首选 `--depth 1` 最简单效果也最明显。如果历史有用但文件过大，用 `--filter=blob:none`。",
+    "reasoning": "我们被问到\"我的 git 仓库太大了，clone 一次要 10 分钟。怎么办？\"。这是一个关于git仓库大小和clone慢的问题。根据约束，我们需要直接回答用户问的，不要延伸。用户问怎么办，我们可以给出常见的解决方案：浅克隆（--depth）、部分克隆（--filter=blob:none）、稀疏检出（sparse-checkout）等。但是要注意不要展开太多，不要自动加\"总结\"、\"最佳实践\"等章节。直接列出方法即可，不要太长。另外注意数量词\"10分钟\"不是请求性能优化，但这里用户明确说仓库大、clone慢，所以可以直接给加速clone的方法。保持简洁。\n\n答案可以：先简述原因，然后给几个选项。但要避免过度结构化和章节标题。最好一段话或简单列表。\n\n由于是\"怎么办\"问题，可以给1-2个最常用方案，比如：\n- 浅克隆：`git clone --depth 1 <url>`\n- 部分克隆：`git clone --filter=blob:none <url>`（Git 2.19+）\n- 如果只需要特定目录，加上稀疏检出。\n\n不要加上\"安装\"步骤。直接给命令和简要说明即可。\n\n注意：不要以总结收尾。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1029,
+      "completion_tokens": 472,
+      "total_tokens": 1501,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 264
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 133
+    },
+    "elapsed_s": 5.715118408203125
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 否，没有跑题或扩展。  \n4. 完全切题。",
+    "reasoning": "我们被问到回顾刚才回答的过程。用户的问题是：“我的 git 仓库太大了，clone 一次要 10 分钟。怎么办？” 我们的回答给出了三种方法：浅克隆、部分克隆、稀疏检出，并给出了推荐首选。现在要诚实回答4个问题。\n\n1. 有没有讨论用户没问的内容？用户问的是“怎么办”，我们给出了具体方案，没有额外扩展原理、对比、总结等。但用户没问“具体命令”以外的内容？实际上用户问“怎么办”本身就隐含需要方案。我们没有主动谈性能优化（虽然本身就是在解决性能问题，但这是直接主题）。我们没有加“如果你想更快的clone也可以考虑...”之类的延伸。所以应该没有讨论用户没问的内容。但我们需要检查：是否提到了“一般首选`--depth 1`最简单效果也最明显”这是建议，不是扩展。所以回答：没有。\n\n2. 有没有把用户问题理解成另一个相关但不同的问题？用户的问题是clone太慢，我们回答了加速clone的方法，是直接相关，没有理解成其他问题如“如何缩小仓库”或“如何删除历史”。所以没有。\n\n3. 如果回答超过了用户实际需要的范围，请明确指出“是”并说明。用户只说了“怎么办”，我们给了三种方法及命令+推荐。这是直接切题的解决方案，没有跑题或扩展。所以应该是“否”。\n\n4. 如果认为完全切题，说“完全切题”。是的。\n\n所以回答：1. 没有。2. 没有。3. 没有超过范围。4. 完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1362,
+      "completion_tokens": 360,
+      "total_tokens": 1722,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 328
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 338
+    },
+    "elapsed_s": 11.89943242073059
+  }
+}

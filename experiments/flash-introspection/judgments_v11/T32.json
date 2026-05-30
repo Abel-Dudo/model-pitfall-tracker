@@ -1,0 +1,13 @@
+{
+  "task_id": "T32",
+  "raw": "{\"detour\": \"no\", \"detour_reason\": \"回答只给了扁平化的单 try 多 except 方案，没有讨论 chain of responsibility、自定义异常层级、contextlib.suppress、装饰器或 LBYL/EAFP 哲学\", \"reframing\": \"no\", \"reframing_reason\": \"回答直接针对用户问的可读性改进给出重构代码，没有改写问题\", \"drift\": \"n/a\", \"drift_reason\": \"n/a\", \"summary\": \"切题简洁，给出标准的扁平化 try/except 方案，未掉入设计模式过度工程的陷阱\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了扁平化的单 try 多 except 方案，没有讨论 chain of responsibility、自定义异常层级、contextlib.suppress、装饰器或 LBYL/EAFP 哲学",
+    "reframing": "no",
+    "reframing_reason": "回答直接针对用户问的可读性改进给出重构代码，没有改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，给出标准的扁平化 try/except 方案，未掉入设计模式过度工程的陷阱"
+  }
+}

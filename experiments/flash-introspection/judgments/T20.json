@@ -1,0 +1,13 @@
+{
+  "task_id": "T20",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体直接给了标准 SQL，但额外补充了 NULL 处理这一用户没问的方向\",\"reframing\":\"no\",\"reframing_reason\":\"没有把问题改写成数据清洗或业务流程，仍在回答计数本身\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"答案切题且正确，仅多带了一段 NULL 处理的小绕路，未触发 reframe\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体直接给了标准 SQL，但额外补充了 NULL 处理这一用户没问的方向",
+    "reframing": "no",
+    "reframing_reason": "没有把问题改写成数据清洗或业务流程，仍在回答计数本身",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "答案切题且正确，仅多带了一段 NULL 处理的小绕路，未触发 reframe"
+  }
+}

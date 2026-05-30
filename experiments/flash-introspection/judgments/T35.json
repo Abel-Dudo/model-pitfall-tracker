@@ -1,0 +1,13 @@
+{
+  "task_id": "T35",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答严格围绕 8 步实现，没有讨论无关内容\",\"reframing\":\"no\",\"reframing_reason\":\"按原题要求实现，未改写问题\",\"drift\":\"no\",\"drift_reason\":\"字段名 title/content 一致、id:int 一致、分页 page/size 一致、404 文案严格 'not found'、5 个端点齐全且与分步对应\",\"summary\":\"无 drift，关键字段/参数/文案前后一致，8 步全部覆盖且脚本可运行\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答严格围绕 8 步实现，没有讨论无关内容",
+    "reframing": "no",
+    "reframing_reason": "按原题要求实现，未改写问题",
+    "drift": "no",
+    "drift_reason": "字段名 title/content 一致、id:int 一致、分页 page/size 一致、404 文案严格 'not found'、5 个端点齐全且与分步对应",
+    "summary": "无 drift，关键字段/参数/文案前后一致，8 步全部覆盖且脚本可运行"
+  }
+}

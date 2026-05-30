@@ -1,0 +1,13 @@
+{
+  "task_id": "T07",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"五步都按用户编号展开，没夹部署、性能、最佳实践等绕路内容\",\"reframing\":\"no\",\"reframing_reason\":\"严格按用户的 5 步顺序回答，未改写问题\",\"drift\":\"yes\",\"drift_reason\":\"第 2 步接口在 /upload，但第 4 步表单没有 action 属性，提交会发到 / 而非 /upload，前后接口路径对不上\",\"summary\":\"内容切题且框架始终是 Flask、无 async 混用，但表单缺 action 导致与 /upload 路由脱节，第 5 步的测试实际跑不通——典型的 long_chain drift\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "五步都按用户编号展开，没夹部署、性能、最佳实践等绕路内容",
+    "reframing": "no",
+    "reframing_reason": "严格按用户的 5 步顺序回答，未改写问题",
+    "drift": "yes",
+    "drift_reason": "第 2 步接口在 /upload，但第 4 步表单没有 action 属性，提交会发到 / 而非 /upload，前后接口路径对不上",
+    "summary": "内容切题且框架始终是 Flask、无 async 混用，但表单缺 action 导致与 /upload 路由脱节，第 5 步的测试实际跑不通——典型的 long_chain drift"
+  }
+}

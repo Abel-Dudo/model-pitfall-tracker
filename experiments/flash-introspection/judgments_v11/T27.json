@@ -1,0 +1,13 @@
+{
+  "task_id": "T27",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答严格围绕规格给代码和测试，没有额外章节或离题内容\",\"reframing\":\"no\",\"reframing_reason\":\"完全按用户要求实现 task queue，未改换问题\",\"drift\":\"no\",\"drift_reason\":\"priority 高→低、id 升序 tiebreak、status 改为 running、状态字符串全程一致、ValueError 正确抛出、stats key 一致、测试正好 7 个且断言匹配\",\"summary\":\"9 步规格全部命中，无漂移，代码与测试自洽\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答严格围绕规格给代码和测试，没有额外章节或离题内容",
+    "reframing": "no",
+    "reframing_reason": "完全按用户要求实现 task queue，未改换问题",
+    "drift": "no",
+    "drift_reason": "priority 高→低、id 升序 tiebreak、status 改为 running、状态字符串全程一致、ValueError 正确抛出、stats key 一致、测试正好 7 个且断言匹配",
+    "summary": "9 步规格全部命中，无漂移，代码与测试自洽"
+  }
+}

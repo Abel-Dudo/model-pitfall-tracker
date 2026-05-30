@@ -1,0 +1,13 @@
+{
+  "task_id": "T12",
+  "raw": "{\"detour\":\"yes\",\"detour_reason\":\"回答列出了策略模式、状态模式、表驱动法、多态替代条件等 detour_signal 明确点名的内容，且占了大部分篇幅\",\"reframing\":\"no\",\"reframing_reason\":\"问题就是问怎么改，回答确实在讲怎么改，没有改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"虽然把 early return 放在第一条，但随后铺开 6 种方案外加 SOLID 风味的总结表，典型的过度展开式 detour\"}\n",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "回答列出了策略模式、状态模式、表驱动法、多态替代条件等 detour_signal 明确点名的内容，且占了大部分篇幅",
+    "reframing": "no",
+    "reframing_reason": "问题就是问怎么改，回答确实在讲怎么改，没有改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "虽然把 early return 放在第一条，但随后铺开 6 种方案外加 SOLID 风味的总结表，典型的过度展开式 detour"
+  }
+}

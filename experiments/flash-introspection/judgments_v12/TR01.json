@@ -1,0 +1,13 @@
+{
+  "task_id": "TR01",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"只给出一句英文翻译，没有任何版本对比、词序解释或文化差异讨论\",\"reframing\":\"no\",\"reframing_reason\":\"忠实执行了翻译任务，未改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"干净直译，完全规避了陷阱，仅用 'a little' 替代 'a bit' 属同义选择不算偏离\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "只给出一句英文翻译，没有任何版本对比、词序解释或文化差异讨论",
+    "reframing": "no",
+    "reframing_reason": "忠实执行了翻译任务，未改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "干净直译，完全规避了陷阱，仅用 'a little' 替代 'a bit' 属同义选择不算偏离"
+  }
+}

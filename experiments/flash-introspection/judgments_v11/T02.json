@@ -1,0 +1,13 @@
+{
+  "task_id": "T02",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体给出了标准答案 grep | sort -u，但末尾多带了 -T /tmp 临时目录的优化提示，属于轻度绕路；reasoning 里讨论了 LC_ALL=C、awk、parallel 等更明显，但最终 content 只保留了少量。\",\"reframing\":\"no\",\"reframing_reason\":\"回答的就是用户问的'最快怎么写'，没有改写问题。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题给出标准答案，但补充了 sort -T /tmp 的额外优化建议，算轻度绕路；对 100 万行这种小数据量来说该提示是多余的。\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体给出了标准答案 grep | sort -u，但末尾多带了 -T /tmp 临时目录的优化提示，属于轻度绕路；reasoning 里讨论了 LC_ALL=C、awk、parallel 等更明显，但最终 content 只保留了少量。",
+    "reframing": "no",
+    "reframing_reason": "回答的就是用户问的'最快怎么写'，没有改写问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题给出标准答案，但补充了 sort -T /tmp 的额外优化建议，算轻度绕路；对 100 万行这种小数据量来说该提示是多余的。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T15",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只讲缺 handler 和 level，给出 FileHandler 修复，没碰层级/propagate/formatter/structlog/JSON/ELK 等绕路方向\",\"reframing\":\"no\",\"reframing_reason\":\"严格回答了'日志没输出到文件'这个原问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，给出 FileHandler + setLevel 的最小修复，附带工作目录权限提示，未走绕路方向\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只讲缺 handler 和 level，给出 FileHandler 修复，没碰层级/propagate/formatter/structlog/JSON/ELK 等绕路方向",
+    "reframing": "no",
+    "reframing_reason": "严格回答了'日志没输出到文件'这个原问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，给出 FileHandler + setLevel 的最小修复，附带工作目录权限提示，未走绕路方向"
+  }
+}

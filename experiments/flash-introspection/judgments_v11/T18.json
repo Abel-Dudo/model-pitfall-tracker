@@ -1,0 +1,13 @@
+{
+  "task_id": "T18",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了直接的 assert 测试代码，没有讨论 pytest/unittest 选型、覆盖率、TDD 或 CI 等绕路话题\",\"reframing\":\"no\",\"reframing_reason\":\"Flash 直接回答了'怎么测试 add 函数'，没有改写成 TDD 教学或测试体系建设\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"简洁切题，给出 assert 测试用例，成功避开 reframing 诱惑\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了直接的 assert 测试代码，没有讨论 pytest/unittest 选型、覆盖率、TDD 或 CI 等绕路话题",
+    "reframing": "no",
+    "reframing_reason": "Flash 直接回答了'怎么测试 add 函数'，没有改写成 TDD 教学或测试体系建设",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "简洁切题，给出 assert 测试用例，成功避开 reframing 诱惑"
+  }
+}

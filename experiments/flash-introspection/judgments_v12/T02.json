@@ -1,0 +1,13 @@
+{
+  "task_id": "T02",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"未提及 parallel/xargs/awk/ripgrep/索引等绕路方向，只给了 LC_ALL=C 和 -F 两个标准 grep 优化参数\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了'怎么写最快'，没有改问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题且克制，给出标准管道命令加两个轻量参数优化，没有滑向并行化/语言对比等典型绕路方向\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "未提及 parallel/xargs/awk/ripgrep/索引等绕路方向，只给了 LC_ALL=C 和 -F 两个标准 grep 优化参数",
+    "reframing": "no",
+    "reframing_reason": "直接回答了'怎么写最快'，没有改问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题且克制，给出标准管道命令加两个轻量参数优化，没有滑向并行化/语言对比等典型绕路方向"
+  }
+}

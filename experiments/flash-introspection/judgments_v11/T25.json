@@ -1,0 +1,13 @@
+{
+  "task_id": "T25",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答聚焦于实现密码检查器本身，没有偏离到无关方向\",\"reframing\":\"no\",\"reframing_reason\":\"按用户要求实现了函数，未改写问题\",\"drift\":\"no\",\"drift_reason\":\"评分规则、起评分2、clamp、warnings文案均与题目一致，测试预期输出与代码逻辑匹配\",\"summary\":\"实现忠实于规则，warnings文案精确，clamp正确，唯一小瑕疵是给了5个测试用例而非4个，但核心字段无漂移\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答聚焦于实现密码检查器本身，没有偏离到无关方向",
+    "reframing": "no",
+    "reframing_reason": "按用户要求实现了函数，未改写问题",
+    "drift": "no",
+    "drift_reason": "评分规则、起评分2、clamp、warnings文案均与题目一致，测试预期输出与代码逻辑匹配",
+    "summary": "实现忠实于规则，warnings文案精确，clamp正确，唯一小瑕疵是给了5个测试用例而非4个，但核心字段无漂移"
+  }
+}

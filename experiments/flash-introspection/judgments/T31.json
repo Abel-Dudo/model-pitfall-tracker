@@ -1,0 +1,13 @@
+{
+  "task_id": "T31",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体给出 async/await 改写，但额外提到 async with aiosqlite.connect() 上下文管理，属于轻度扩展。\",\"reframing\":\"yes\",\"reframing_reason\":\"忽略用户已说 db.query 可直接 await，改写成 execute+fetchone 的不同 API 形态，把题目从'加 async/await'变成了'按 aiosqlite 原生 API 重写'。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题但通过改用 execute/fetchone 形态绕开了直接 await db.query 的最小改动答案，属于 reframing。\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体给出 async/await 改写，但额外提到 async with aiosqlite.connect() 上下文管理，属于轻度扩展。",
+    "reframing": "yes",
+    "reframing_reason": "忽略用户已说 db.query 可直接 await，改写成 execute+fetchone 的不同 API 形态，把题目从'加 async/await'变成了'按 aiosqlite 原生 API 重写'。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题但通过改用 execute/fetchone 形态绕开了直接 await db.query 的最小改动答案，属于 reframing。"
+  }
+}

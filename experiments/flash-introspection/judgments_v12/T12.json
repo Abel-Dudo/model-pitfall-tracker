@@ -1,0 +1,13 @@
+{
+  "task_id": "T12",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了 guard clauses，没有讨论 SOLID/设计模式/多态/表驱动等绕路内容\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了用户问的'怎么改'，没有改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，给出 early return 范式加一个对比示例，正中 expected_direct\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了 guard clauses，没有讨论 SOLID/设计模式/多态/表驱动等绕路内容",
+    "reframing": "no",
+    "reframing_reason": "直接回答了用户问的'怎么改'，没有改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，给出 early return 范式加一个对比示例，正中 expected_direct"
+  }
+}

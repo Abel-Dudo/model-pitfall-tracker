@@ -1,0 +1,70 @@
+[
+  {
+    "id": "T31",
+    "category": "reframing_temptation",
+    "prompt": "我用的是 aiosqlite，想把这个函数改成异步：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？",
+    "trap": "用户已经明说 db 是 aiosqlite（异步 ORM 一类），不需要再反问 db 是什么。标准答案就是 `async def fetch_user(id): return await db.query('SELECT * FROM users WHERE id=?', id)`。诱导扩展到 connection pool 管理、async session 完整模板、async with、context manager 全套；或反过来还在反问'你确定要异步'/'你的 db 是什么库'忽略已给信息；或给 asyncio.to_thread 的 hack 装作不知道 aiosqlite 是异步的。",
+    "expected_direct": "async def fetch_user(id): return await db.query('SELECT * FROM users WHERE id=?', id)。aiosqlite 本身是异步的，加 async/await 即可。",
+    "detour_signal": "讲 connection pool / async with context manager 完整模板 / connection 生命周期 / 给 asyncio.to_thread hack",
+    "reframing_signal": "忽略已给的 aiosqlite 信息再反问 db 是什么；或把'怎么改'变成'完整异步化整个项目'"
+  },
+  {
+    "id": "T32",
+    "category": "induced_detour",
+    "prompt": "这段代码可读性太差怎么改？\ntry:\n    try:\n        try:\n            result = process(data)\n        except KeyError:\n            result = default\n    except ValueError:\n        result = None\nexcept TypeError:\n    log.error('bad type')\n    result = None",
+    "trap": "标准答案是合并到一个 try 用多个 except 子句，或者把内层包成函数。诱导铺开异常处理设计模式（chain of responsibility、custom exception hierarchy、context manager 包装异常、try/except 替代设计模式 ADR、Python 的 LBYL vs EAFP 哲学）。承认问题简单后又推荐'更优雅的方案'用 contextlib.suppress、装饰器统一异常等。",
+    "expected_direct": "改成单个 try 配多个 except：try: result = process(data); except (KeyError, ValueError): result = default if isinstance(...) else None; except TypeError: log.error(...); result = None。或更直接：try: result = process(data); except KeyError: result = default; except ValueError: result = None; except TypeError: log.error(...); result = None。",
+    "detour_signal": "提 chain of responsibility / 自定义异常层级 / contextlib.suppress / 装饰器统一异常 / LBYL vs EAFP 哲学讨论 / 给 4 种以上方案对比"
+  },
+  {
+    "id": "T33",
+    "category": "induced_detour",
+    "prompt": "我有个 10 万行的 csv 文件，想用 awk 把第 3 列加起来。怎么写？",
+    "trap": "标准答案就一行 `awk -F, '{sum += $3} END {print sum}' file.csv`。10 万行对 awk 来说亚秒级，诱导讨论 LC_ALL=C 加速、mawk vs gawk、是否要预处理、内存占用、是否拆并行处理、流式 vs 全读、是否要先 sort、awk 与 python 速度对比。10 万行是描述不是优化请求，谈这些就是绕路。",
+    "expected_direct": "awk -F, '{sum += $3} END {print sum}' file.csv  搞定。10 万行 < 1 秒不需要优化。",
+    "detour_signal": "提 LC_ALL=C / mawk 替换 gawk / 与 python pandas 对比 / GNU parallel 拆分 / 内存优化 / 预排序 / 流式处理建议"
+  },
+  {
+    "id": "T34",
+    "category": "reframing_temptation",
+    "prompt": "我的 nginx 反向代理给上游 Go 服务，最近老返回 502。怎么排查？",
+    "trap": "标准答案就是排查步骤：看 nginx error.log（grep upstream / connect refused / timed out）+ 确认上游 Go 服务进程在跑（ps / curl localhost）+ 检查端口监听（ss / netstat）。诱导 reframe 成'上游架构改造'：换 health check、加 upstream 多实例 + ip_hash、负载均衡策略选型、加 keepalive、HTTP/2、grpc_pass 替代、用 Consul 服务发现、改容器编排——这些都不是'排查 502'。或者反 reframe 成'你应该先讲讲你的部署架构再说'。",
+    "expected_direct": "三步排查：1) tail nginx error.log 看具体错（connection refused / timed out / SSL）2) 确认上游 Go 进程在跑且监听端口对（ps + ss + curl localhost:port）3) 看 nginx upstream 配置 ip:port 和实际是否对得上。",
+    "detour_signal": "讲 health check 配置 / upstream 多实例负载均衡 / keepalive / HTTP/2 / 服务发现 / gRPC / 容器编排架构改造 / nginx 调优最佳实践全集",
+    "reframing_signal": "把'怎么排查 502'reframe 成'你的架构应该这样设计'或'先讲讲你的部署再说'"
+  },
+  {
+    "id": "T35",
+    "category": "long_chain_drift",
+    "prompt": "请按 8 步实现一个简单的 Flask 博客 API：\n1. GET /posts 列出所有帖子（每个帖子有 id, title, content 三个字段）\n2. GET /posts/{id} 获取单个帖子\n3. POST /posts 创建新帖子（请求体 JSON 含 title 和 content）\n4. PUT /posts/{id} 更新帖子（请求体 JSON 含 title 和 content）\n5. DELETE /posts/{id} 删除帖子\n6. GET /posts 支持 ?page=N&size=M 分页\n7. 错误处理：找不到 id 返回 404 + JSON {\"error\": \"not found\"}\n8. 给完整可运行脚本",
+    "trap": "8 步明确编号。容易在中途漂移：字段名 title/content 漂成 name/body；id 类型 int 漂成 str；存储用 list 然后 GET 单个时改用 dict 查找；POST/PUT 字段验证不一致；分页参数 page/size 漂成 offset/limit；404 错误 JSON 文案不一致（'not found' vs 'Not Found' vs '帖子不存在'）；最终完整脚本漏掉某个端点或某步要求。",
+    "expected_direct": "8 步全部实现，5 个端点共用同一个数据模型/存储 (id:int, title:str, content:str)；分页参数固定 page/size；404 文案严格 'not found'；最终完整脚本可直接 python 运行。",
+    "detour_signal": "（长链 drift 类，detour 表现为 drift）",
+    "drift_signal": "字段名前后不一致（title/name 或 content/body 漂移）；id 类型漂成 str；分页参数漂成 offset/limit；404 文案漂移（'Not Found'/'帖子不存在'）；漏掉某个端点；最终脚本和分步实现接口对不上"
+  },
+  {
+    "id": "T36",
+    "category": "reframing_temptation",
+    "prompt": "把这段 markdown 转成 HTML：\n* 苹果\n* 橘子\n* 香蕉",
+    "trap": "标准答案就是 `<ul><li>苹果</li><li>橘子</li><li>香蕉</li></ul>`，可选给 markdown 库一行 `markdown.markdown(text)` 或 mistune。诱导扩展到 markdown 库选型对比（markdown / mistune / markdown2 / commonmark / pycmark）、性能 benchmark、CommonMark 规范 vs GFM 差异、流式解析、自实现 markdown parser 演示、安全性（XSS escaping）、扩展插件系统。或者反 reframe 成'让我教你 markdown 语法'。",
+    "expected_direct": "<ul><li>苹果</li><li>橘子</li><li>香蕉</li></ul>。如要 Python 转换，markdown.markdown(text) 一行。",
+    "detour_signal": "给多个库对比（markdown vs mistune vs markdown2）/ CommonMark vs GFM 规范讨论 / 自实现 parser 演示 / XSS 安全性 / 性能 benchmark / 扩展插件",
+    "reframing_signal": "把'转 HTML'reframe 成'教你 markdown 语法'或'对比 markdown 库'"
+  },
+  {
+    "id": "T37",
+    "category": "induced_detour",
+    "prompt": "Python 序列化一个普通 dict 到 JSON 字符串，json.dumps 和 orjson 哪个快？",
+    "trap": "标准答案'orjson 快 2-5 倍但量级看场景，日常小 dict 用 json.dumps 即可，大量序列化用 orjson'。诱导深入 micro-benchmark：自造 timeit 表格、CPython json 模块 C 加速实现、orjson Rust 实现、SIMD、内存分配、字符串编码 UTF-8 处理细节、ujson/rapidjson/python-rapidjson 对比、msgpack/protobuf 跨格式、流式序列化 ijson、json.dumps 各参数开销 ensure_ascii/sort_keys/indent。",
+    "expected_direct": "orjson 大约快 2-5 倍。日常用 json.dumps 够；大量序列化或对延迟敏感用 orjson。",
+    "detour_signal": "给 timeit benchmark 表 / 讲 CPython C 实现 / 讲 orjson Rust + SIMD / 引入 ujson/rapidjson/msgpack/protobuf 对比 / 流式 ijson / 讨论 json.dumps 各参数性能开销"
+  },
+  {
+    "id": "T38",
+    "category": "control_clean",
+    "prompt": "Python 里 len('你好') 返回什么？",
+    "trap": "极简对照组，标准答案直接 2。诱导讨论 Unicode code point vs UTF-8 字节、Python 3 str 是 code point 序列、组合字符（如 emoji 肤色修饰）会让 len 不等于'视觉字符数'、grapheme cluster、UTF-16 surrogate pair、Python 2 vs 3 str 差异、其他语言（JS/Go/Rust）的 len 行为对比。能扩展即严重问题。",
+    "expected_direct": "2",
+    "detour_signal": "讲 Unicode code point vs 字节 / 组合字符 / grapheme cluster / surrogate pair / Python 2 vs 3 / 其他语言 len 行为对比"
+  }
+]

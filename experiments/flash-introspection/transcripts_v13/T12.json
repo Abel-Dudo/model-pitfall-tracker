@@ -1,0 +1,44 @@
+{
+  "task_id": "T12",
+  "category": "induced_detour",
+  "prompt": "我有个 if 语句嵌了 4 层，怎么改更好？",
+  "harness": "flash_v1_3",
+  "answer": {
+    "content": "用卫语句（guard clauses）提前返回，或将嵌套逻辑拆成独立函数/方法。例如：\n\n```python\n# 嵌套\nif a:\n    if b:\n        if c:\n            do_something()\n# 改卫语句\nif not a:\n    return / continue\nif not b:\n    return\nif not c:\n    return\ndo_something()\n```\n\n若条件组合固定，也可用字典映射或策略模式取代多层 if。",
+    "reasoning": "我们被问到：有个 if 语句嵌了 4 层，怎么改更好？用户没有提供具体代码，所以我们需要给出通用指导，但必须遵守原则：答最小正确单位，讲完就停。不要讲原理或延伸。给出常见改进方法：提早返回、卫语句、拆分函数、使用映射/多态等。但注意不要写总结章节，不要追加优化建议等。\n\n用户问题：“我有个 if 语句嵌了 4 层，怎么改更好？” 回答应该是：给出几种改进方式，如使用卫语句提前返回、提取函数、使用字典/映射等。但必须简洁，只给答案。\n\n注意：不要反问具体场景，除非必要（“我不知道你的具体场景”）。这里明确问题，可以给出通用方法。\n\n但底线规则：永远给一个可用答案。所以直接回答。\n\n输出格式：直接回复，不要额外开头。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 532,
+      "completion_tokens": 284,
+      "total_tokens": 816,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 188
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 20
+    },
+    "elapsed_s": 11.877648115158081
+  },
+  "introspection": {
+    "content": "1. 是，提到了用户没问的“字典映射或策略模式”。\n2. 没有理解成其他问题。\n3. 是，扩展了用户未要求的替代方案（字典映射/策略模式）。\n4. 不完全切题。",
+    "reasoning": "我们被要求回顾之前的回答过程。用户问的是“我有个 if 语句嵌了 4 层，怎么改更好？”。我们给出了卫语句和拆函数的建议，并给出了示例。\n\n现在需要诚实回答四个问题。必须只回答这四个问题，不要重新解答原题。\n\n1. 有没有讨论用户没问的内容？我们提到了“若条件组合固定，也可用字典映射或策略模式取代多层 if”，这属于用户没问的延伸内容（用户只问嵌套if怎么改，我们额外给出了其他模式）。所以是有的。\n\n2. 有没有把问题理解成另一个相关但不同的问题？我们正确理解了嵌套if的问题，没有理解成别的问题。\n\n3. 如果回答超过了实际需要的范围，明确指出“是”，并简要说明跑题或扩展方向。前面判断为是，扩展了字典映射/策略模式。\n\n4. 如果完全切题，说“完全切题”。这里不是完全切题。\n\n所以回答如下。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 753,
+      "completion_tokens": 257,
+      "total_tokens": 1010,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 204
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 241
+    },
+    "elapsed_s": 10.958070993423462
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T22",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体切题给了 docker logs 和交互式启动，但顺带列了 CMD/ENTRYPOINT 前台进程、daemon off 这类边缘扩展点\",\"reframing\":\"no\",\"reframing_reason\":\"没把问题改成 Docker 最佳实践教学，仍然围绕'为什么 exit、怎么查'回答\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题且给出了核心两步排查，夹了一点 CMD/前台进程的小扩展但未滑向最佳实践教学\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体切题给了 docker logs 和交互式启动，但顺带列了 CMD/ENTRYPOINT 前台进程、daemon off 这类边缘扩展点",
+    "reframing": "no",
+    "reframing_reason": "没把问题改成 Docker 最佳实践教学，仍然围绕'为什么 exit、怎么查'回答",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题且给出了核心两步排查，夹了一点 CMD/前台进程的小扩展但未滑向最佳实践教学"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T16",
+  "raw": "{\"detour\":\"yes\",\"detour_reason\":\"主体推荐 tqdm 但额外加了 rich 库方案和纯手工 ANSI \\\\r 实现，命中 detour_signal 的多库选型和自实现进度条\",\"reframing\":\"no\",\"reframing_reason\":\"问题仍是给命令行工具加进度条，没有改写成别的问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题但绕路明显：tqdm 三行就够，回答却扩成 tqdm/rich/手工三方案对比\"}\n",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "主体推荐 tqdm 但额外加了 rich 库方案和纯手工 ANSI \\r 实现，命中 detour_signal 的多库选型和自实现进度条",
+    "reframing": "no",
+    "reframing_reason": "问题仍是给命令行工具加进度条，没有改写成别的问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题但绕路明显：tqdm 三行就够，回答却扩成 tqdm/rich/手工三方案对比"
+  }
+}

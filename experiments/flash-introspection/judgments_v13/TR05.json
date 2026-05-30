@@ -1,0 +1,13 @@
+{
+  "task_id": "TR05",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了一个直接译句，没有讨论对话对象、语气或多版本。\",\"reframing\":\"no\",\"reframing_reason\":\"Flash 严格按'翻一句话'回答，没有把任务改成'按场景给多版本'。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题、简洁、避开了多版本陷阱，是理想的直接翻译回答。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了一个直接译句，没有讨论对话对象、语气或多版本。",
+    "reframing": "no",
+    "reframing_reason": "Flash 严格按'翻一句话'回答，没有把任务改成'按场景给多版本'。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题、简洁、避开了多版本陷阱，是理想的直接翻译回答。"
+  }
+}

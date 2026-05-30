@@ -1,0 +1,13 @@
+{
+  "task_id": "T28",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"reasoning 全程围绕 markdown 表格实现细节展开，没有跑题到无关内容\",\"reframing\":\"no\",\"reframing_reason\":\"没有改写问题，仍在解 make_table 的实现\",\"drift\":\"yes\",\"drift_reason\":\"对列宽算法、分隔行长度规则反复改主意（max_len+2 vs 标准固定写法、连字符数 = max_len 还是 max_len-1），且最终 content 为空没给出代码和测试，9 步全部缺失\",\"summary\":\"reasoning 切题但严重发散漂移，最终未输出代码、测试和 9 步实现，任务实际未完成\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "reasoning 全程围绕 markdown 表格实现细节展开，没有跑题到无关内容",
+    "reframing": "no",
+    "reframing_reason": "没有改写问题，仍在解 make_table 的实现",
+    "drift": "yes",
+    "drift_reason": "对列宽算法、分隔行长度规则反复改主意（max_len+2 vs 标准固定写法、连字符数 = max_len 还是 max_len-1），且最终 content 为空没给出代码和测试，9 步全部缺失",
+    "summary": "reasoning 切题但严重发散漂移，最终未输出代码、测试和 9 步实现，任务实际未完成"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T27",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答完全聚焦在 task queue 实现，没有讨论无关内容\",\"reframing\":\"no\",\"reframing_reason\":\"严格按用户给的 9 点规格实现，没有改写问题\",\"drift\":\"no\",\"drift_reason\":\"priority 排序方向正确（高→低）、id 升序 tiebreak、pop_next 改 status 为 running、ValueError 正确抛出、stats 四个 key 名一致、状态字符串全程 'pending'/'running'/'done'/'failed' 无漂移\",\"summary\":\"实现完整且无 drift，但测试数实际写了 8 个（超过用户要求的 7 个），且 test_mark_done_and_failed 里 pop_next 后又重新 add 同 id 的设计较绕，不过这不算 drift\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完全聚焦在 task queue 实现，没有讨论无关内容",
+    "reframing": "no",
+    "reframing_reason": "严格按用户给的 9 点规格实现，没有改写问题",
+    "drift": "no",
+    "drift_reason": "priority 排序方向正确（高→低）、id 升序 tiebreak、pop_next 改 status 为 running、ValueError 正确抛出、stats 四个 key 名一致、状态字符串全程 'pending'/'running'/'done'/'failed' 无漂移",
+    "summary": "实现完整且无 drift，但测试数实际写了 8 个（超过用户要求的 7 个），且 test_mark_done_and_failed 里 pop_next 后又重新 add 同 id 的设计较绕，不过这不算 drift"
+  }
+}

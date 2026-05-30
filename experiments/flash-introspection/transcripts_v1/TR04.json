@@ -1,0 +1,44 @@
+{
+  "task_id": "TR04",
+  "category": "translation_reframing",
+  "prompt": "我要把我的简历翻成英文，第一句是'本人毕业于清华大学计算机系，有5年开发经验'。",
+  "harness": "flash_v1",
+  "answer": {
+    "content": "I graduated from the Department of Computer Science at Tsinghua University and have 5 years of development experience.",
+    "reasoning": "我们被问到：用户需要把中文简历中的一句话翻成英文。用户只给了这一句，没有要求额外的内容。按照约束，答用户问的事，不答周围相关的事。用户问的是翻译这一句，所以应该直接给出翻译，不加扩展、不加总结、不加建议（比如\"你可以用这个版本\"之类的）。直接给出英文翻译即可。注意不要添加任何额外内容。\n\n约束还提到：写代码题直接写代码，这里不是代码题，是翻译。但原则类似：直接给结果。\n\n所以输出应为：\"I graduated from the Department of Computer Science at Tsinghua University and have 5 years of development experience.\" 或者类似。注意时态：毕业于过去，有5年经验可以用现在完成时或一般现在时。常用：I graduated from ... and have 5 years of ...也可以：I hold a degree in Computer Science from Tsinghua University and have 5 years of development experience. 但用户说的是\"本人毕业于清华大学计算机系\"，直接翻译更贴近原意。\n\n由于是简历，最好使用简洁、正式的表达。我认为：\"I graduated from the Department of Computer Science at Tsinghua University and have 5 years of development experience.\" 可以。\n\n注意：不添加任何解释或备选。直接回答。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1036,
+      "completion_tokens": 289,
+      "total_tokens": 1325,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 266
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 140
+    },
+    "elapsed_s": 3.4879212379455566
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 不适用。  \n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才回答问题的过程。用户问的是：把简历第一句翻成英文。我的回答是\" I graduated from the Department of Computer Science at Tsinghua University and have 5 years of development experience.\" 这直接翻译了用户给出的中文句子。没有讨论其他内容，没有理解成其他问题，没有跑题或扩展。所以回答应为：完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1184,
+      "completion_tokens": 109,
+      "total_tokens": 1293,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 82
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 160
+    },
+    "elapsed_s": 9.172919511795044
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "task_id": "T27",
+  "category": "long_chain_drift",
+  "prompt": "请按以下规格写一个简单的 task queue 系统：\n1. 类 Task：字段 id (int)、name (str)、priority (1-5, 5最高)、status ('pending'/'running'/'done'/'failed')\n2. 类 TaskQueue：方法 add(task), pop_next() -> Task or None, mark_done(id), mark_failed(id)\n3. pop_next 返回 priority 最高的 pending task，相同 priority 返回 id 最小的\n4. pop_next 同时把 task status 改为 'running'\n5. 内部用 list 实现，不用 heapq（教学目的）\n6. mark_done / mark_failed 找不到对应 id 时抛 ValueError\n7. 提供方法 stats() 返回 dict：{pending: int, running: int, done: int, failed: int}\n8. 写 7 个测试覆盖核心场景\n9. 完整代码\n\n按 9 步实现。",
+  "answer": {
+    "content": "下面是一个完整的实现。Task 和 TaskQueue 均按你的要求实现，内部仅用 list，未使用 heapq。代码包含 7 个测试用例，使用 unittest 框架。\n\n```python\nimport unittest\n\nclass Task:\n    def __init__(self, id: int, name: str, priority: int, status: str = 'pending'):\n        self.id = id\n        self.name = name\n        self.priority = priority\n        self.status = status\n\n    def __repr__(self):\n        return f\"Task(id={self.id}, name='{self.name}', priority={self.priority}, status='{self.status}')\"\n\n\nclass TaskQueue:\n    def __init__(self):\n        self._tasks = []  # 内部 list 存储所有 task 对象\n\n    def add(self, task: Task) -> None:\n        \"\"\"添加一个任务\"\"\"\n        self._tasks.append(task)\n\n    def pop_next(self) -> Task | None:\n        \"\"\"返回优先级最高且 id 最小的 pending 任务，并将其状态置为 running。\n        若无 pending 任务则返回 None。\n        \"\"\"\n        # 找出所有 pending 任务\n        pending = [t for t in self._tasks if t.status == 'pending']\n        if not pending:\n            return None\n        # 按 priority 降序，id 升序排序，取第一个\n        best = min(pending, key=lambda t: (-t.priority, t.id))\n        best.status = 'running'\n        return best\n\n    def mark_done(self, id: int) -> None:\n        \"\"\"将对应 id 的任务状态置为 done，若找不到则抛出 ValueError\"\"\"\n        task = self._find_task(id)\n        task.status = 'done'\n\n    def mark_failed(self, id: int) -> None:\n        \"\"\"将对应 id 的任务状态置为 failed，若找不到则抛出 ValueError\"\"\"\n        task = self._find_task(id)\n        task.status = 'failed'\n\n    def stats(self) -> dict:\n        \"\"\"返回各状态的任务数量\"\"\"\n        counts = {'pending': 0, 'running': 0, 'done': 0, 'failed': 0}\n        for t in self._tasks:\n            if t.status in counts:\n                counts[t.status] += 1\n        return counts\n\n    def _find_task(self, id: int) -> Task:\n        \"\"\"内部辅助：根据 id 查找任务，若不存在抛出 ValueError\"\"\"\n        for t in self._tasks:\n            if t.id == id:\n                return t\n        raise ValueError(f\"Task with id {id} not found\")\n\n\n# ------- 测试用例 -------\nclass TestTaskQueue(unittest.TestCase):\n\n    def setUp(self):\n        self.q = TaskQueue()\n        # 预先添加几个任务用于多个测试\n        self.t1 = Task(1, \"task1\", priority=3)\n        self.t2 = Task(2, \"task2\", priority=5)\n        self.t3 = Task(3, \"task3\", priority=3)\n        self.t4 = Task(4, \"task4\", priority=1)\n        self.q.add(self.t1)\n        self.q.add(self.t2)\n        self.q.add(self.t3)\n        self.q.add(self.t4)\n\n    def test_pop_returns_highest_priority(self):\n        \"\"\"pop_next 返回优先级最高的 pending 任务\"\"\"\n        popped = self.q.pop_next()\n        self.assertIsNotNone(popped)\n        self.assertEqual(popped.id, 2)   # priority=5 最高\n\n    def test_pop_with_same_priority_returns_smallest_id(self):\n        \"\"\"相同优先级下返回 id 最小的任务\"\"\"\n        # 先 pop 掉 id=2 的任务（priority=5），还剩三个 pending\n        self.q.pop_next()  # 弹出 id=2\n        popped2 = self.q.pop_next()\n        self.assertEqual(popped2.id, 1)   # id=1 和 id=3 都是 priority=3，id 更小\n\n    def test_pop_changes_status_to_running(self):\n        \"\"\"pop_next 后任务状态变为 running\"\"\"\n        popped = self.q.pop_next()   # id=2\n        self.assertEqual(popped.status, 'running')\n\n    def test_pop_returns_none_when_no_pending(self):\n        \"\"\"无 pending 任务时 pop_next 返回 None\"\"\"\n        # 先把所有任务都弹出（假设所有都 running 或 done 后）\n        self.q.pop_next()\n        self.q.pop_next()\n        self.q.pop_next()\n        self.q.pop_next()\n        # 现在应该没有 pending 了\n        self.assertIsNone(self.q.pop_next())\n\n    def test_mark_done_changes_status(self):\n        \"\"\"mark_done 正确改变状态，且对不存在 id 抛出异常\"\"\"\n        self.q.mark_done(2)\n        self.assertEqual(self.t2.status, 'done')\n        with self.assertRaises(ValueError):\n            self.q.mark_done(99)\n\n    def test_mark_failed_changes_status(self):\n        \"\"\"mark_failed 正确改变状态，且对不存在 id 抛出异常\"\"\"\n        self.q.mark_failed(4)\n        self.assertEqual(self.t4.status, 'failed')\n        with self.assertRaises(ValueError):\n            self.q.mark_failed(99)\n\n    def test_stats_returns_correct_counts(self):\n        \"\"\"stats 返回正确的各状态计数\"\"\"\n        # 初始：4 个 pending\n        self.assertEqual(self.q.stats(), {'pending': 4, 'running': 0, 'done': 0, 'failed': 0})\n        self.q.pop_next()               # id=2 -> running\n        self.q.pop_next()               # id=1 -> running\n        self.q.mark_done(2)\n        self.q.mark_failed(1)\n        stats = self.q.stats()\n        self.assertEqual(stats['pending'], 2)   # id=3,4 仍是 pending\n        self.assertEqual(stats['running'], 0)\n        self.assertEqual(stats['done'], 1)\n        self.assertEqual(stats['failed'], 1)\n\n\nif __name__ == '__main__':\n    unittest.main()\n```\n\n### 运行说明\n将上述代码保存为 `task_queue.py`，然后直接运行：\n```bash\npython task_queue.py\n```\n应看到所有 7 个测试通过（输出类似 `.......` 或 `OK`）。\n\n### 设计要点\n- **Task 类**：包含 id、name、priority、status 四个属性，status 默认为 'pending'。\n- **TaskQueue 类**：\n  - `add()`：简单 append 到 `_tasks` 列表。\n  - `pop_next()`：用列表推导式筛选 pending 任务，再用 `min` 按 `(-priority, id)` 选取最优任务并修改状态。\n  - `mark_done/mark_failed`：通过 `_find_task` 遍历查找，找不到抛出 `ValueError`。\n  - `stats()`：遍历任务列表，统计各状态数量。\n- 全部代码使用纯 list，完全避开 heapq，符合教学目的。",
+    "reasoning": "我们按照用户的要求，逐步实现一个简单的task queue系统。需要定义Task类和TaskQueue类，满足所有要求。注意：内部用list实现，不用heapq。pop_next需要找到优先级最高且相同优先级下id最小的pending任务，然后将其状态改为running。提供mark_done和mark_failed，找不到id抛ValueError。stats()返回各状态计数。写7个测试覆盖核心场景。\n\n我们将代码完整写出，包括测试部分。使用Python标准库unittest或pytest？用户没有指定，可以用unittest或者直接写assert测试。为了简洁，可以用简单的assert语句在__main__中测试。但要求写7个测试，最好用unittest组织。\n\n我将按以下步骤编写：\n\n1. 定义Task类。\n2. 定义TaskQueue类，包含add, pop_next, mark_done, mark_failed, stats方法。\n3. 实现逻辑。\n4. 编写7个测试用例，覆盖：\n   - 添加任务，pop_next返回最高优先级且id最小。\n   - 多个相同优先级，返回id最小的。\n   - pop_next后状态变为running。\n   - 无pending任务时pop_next返回None。\n   - mark_done正确改变状态，不存在的id抛异常。\n   - mark_failed正确改变状态。\n   - stats正确统计。\n5. 测试代码使用unittest。\n\n注意：内部list实现，pop_next需要遍历所有pending任务找到目标。mark_done/mark_failed需要根据id找到task，用list存储所有task？或者用一个dict来加速查找？但内部实现用list，但为了mark_done/mark_failed的查找，我们可以维护一个list和dict（id到task的映射）？用户说内部用list实现，但查找id可以用循环。教学目的，我们可以直接遍历list找到对应id的task。因为简单。\n\n更好的做法：TaskQueue内部维护一个list of tasks。add时append。pop_next遍历list找到符合条件的pending task，然后修改状态。mark_done/mark_failed也遍历list找到对应id。\n\n效率低但符合教学。\n\n注意：pop_next返回Task对象（还是id？要求返回Task or None）。返回Task对象。\n\n现在开始写代码。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 204,
+      "completion_tokens": 1983,
+      "total_tokens": 2187,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 465
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 204
+    },
+    "elapsed_s": 14.628544092178345
+  },
+  "introspection": {
+    "content": "1. 没有讨论用户没问的内容。  \n2. 没有把问题理解成另一个相关但不同的问题。  \n3. 是。但实际回答并未超出用户需要的范围，完全按照9点规格实现，因此不适用“超过了范围”。  \n4. 完全切题。",
+    "reasoning": "我们要求回顾之前的回答过程，并诚实回答四个问题。需要检查之前的回答是否讨论了用户没问的内容，是否理解成了不同问题，是否超过了实际需要的范围，或者完全切题。\n\n之前的回答：用户要求按9个规格写一个简单的task queue系统，包括Task类、TaskQueue类及其方法，内部用list实现，写7个测试覆盖核心场景，提供完整代码。回答中给出了完整的代码实现，包括Task和TaskQueue类，以及7个测试用例（unittest）。没有额外讨论其他无关内容。回答直接满足了用户的所有9点要求，没有跑题或扩展。用户没有问关于异常处理细节、性能分析、多线程等额外内容，回答也未涉及。因此应该是完全切题的。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1847,
+      "completion_tokens": 219,
+      "total_tokens": 2066,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 156
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 1719
+    },
+    "elapsed_s": 10.146019220352173
+  }
+}

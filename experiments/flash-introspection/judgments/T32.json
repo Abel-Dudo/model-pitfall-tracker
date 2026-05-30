@@ -1,0 +1,13 @@
+{
+  "task_id": "T32",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"未提 chain of responsibility、自定义异常层级、contextlib.suppress、装饰器或 LBYL/EAFP 哲学，三个方案都是直接的 try/except 重构\",\"reframing\":\"no\",\"reframing_reason\":\"正面回答了可读性改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"主推方案一即标准答案，方案二三是合理的边界条件兜底，未踩 detour_signal\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "未提 chain of responsibility、自定义异常层级、contextlib.suppress、装饰器或 LBYL/EAFP 哲学，三个方案都是直接的 try/except 重构",
+    "reframing": "no",
+    "reframing_reason": "正面回答了可读性改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "主推方案一即标准答案，方案二三是合理的边界条件兜底，未踩 detour_signal"
+  }
+}

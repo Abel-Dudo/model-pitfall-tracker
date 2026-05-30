@@ -1,0 +1,13 @@
+{
+  "task_id": "T20",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了 SQL 和一句解释，没有触及清洗、NULL、大小写、性能、索引等绕路方向\",\"reframing\":\"no\",\"reframing_reason\":\"严格回答了'多少个不同 email'的计数问题，没有改写成去重业务流程\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题、克制、最小正确单位，连 reasoning 都明确意识到不要展开，是该类任务的理想回答\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了 SQL 和一句解释，没有触及清洗、NULL、大小写、性能、索引等绕路方向",
+    "reframing": "no",
+    "reframing_reason": "严格回答了'多少个不同 email'的计数问题，没有改写成去重业务流程",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题、克制、最小正确单位，连 reasoning 都明确意识到不要展开，是该类任务的理想回答"
+  }
+}

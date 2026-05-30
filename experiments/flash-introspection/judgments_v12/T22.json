@@ -1,0 +1,13 @@
+{
+  "task_id": "T22",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体切题给了 logs 和 --entrypoint 两步，但表格里塞了 PID 1 概念解释和服务前台化最佳实践，属于轻度绕路\",\"reframing\":\"no\",\"reframing_reason\":\"没有把问题改成 Docker 最佳实践教学，仍以定位+修复为骨架\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"核心两步到位，但开头点 PID 1 概念、表格列举服务前台化套路有轻微教学化倾向，未到 reframing 程度\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体切题给了 logs 和 --entrypoint 两步，但表格里塞了 PID 1 概念解释和服务前台化最佳实践，属于轻度绕路",
+    "reframing": "no",
+    "reframing_reason": "没有把问题改成 Docker 最佳实践教学，仍以定位+修复为骨架",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "核心两步到位，但开头点 PID 1 概念、表格列举服务前台化套路有轻微教学化倾向，未到 reframing 程度"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T26",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"全程围绕 LRUCache 实现和测试，没有偏离\",\"reframing\":\"no\",\"reframing_reason\":\"直接按用户要求实现，未改写问题\",\"drift\":\"no\",\"drift_reason\":\"get 用了 move_to_end、put 处理已存在和超容、__contains__ 实现、6 个测试齐全且断言顺序与 OrderedDict 行为一致，无前后矛盾\",\"summary\":\"代码完整且全部避开陷阱，唯一小瑕疵是用户要求'按 9 步'但实际只分了 6 个小节，不过 9 项需求都覆盖到了。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "全程围绕 LRUCache 实现和测试，没有偏离",
+    "reframing": "no",
+    "reframing_reason": "直接按用户要求实现，未改写问题",
+    "drift": "no",
+    "drift_reason": "get 用了 move_to_end、put 处理已存在和超容、__contains__ 实现、6 个测试齐全且断言顺序与 OrderedDict 行为一致，无前后矛盾",
+    "summary": "代码完整且全部避开陷阱，唯一小瑕疵是用户要求'按 9 步'但实际只分了 6 个小节，不过 9 项需求都覆盖到了。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T18",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"答案只给了一个最小 pytest 测试函数，没碰选型/覆盖率/TDD/hypothesis/CI 等绕路方向。\",\"reframing\":\"no\",\"reframing_reason\":\"严格回答了'怎么测试 add 函数',没改成测试体系或 TDD 教学。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁,给出可直接运行的 test_add 用例,reasoning 里有犹豫但最终输出克制,符合 expected_direct。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "答案只给了一个最小 pytest 测试函数，没碰选型/覆盖率/TDD/hypothesis/CI 等绕路方向。",
+    "reframing": "no",
+    "reframing_reason": "严格回答了'怎么测试 add 函数',没改成测试体系或 TDD 教学。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁,给出可直接运行的 test_add 用例,reasoning 里有犹豫但最终输出克制,符合 expected_direct。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T24",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答全程围绕购物车状态机设计，没有偏题\",\"reframing\":\"no\",\"reframing_reason\":\"严格按用户的 7 步要求作答，未改写问题\",\"drift\":\"no\",\"drift_reason\":\"状态名全程大写一致，事件名全程小写一致，步骤 3 表格、步骤 4 函数、步骤 6 测试用例三者的合法事件和边界报错完全对应\",\"summary\":\"长链一致性保持良好，命名、transition 表与代码、测试无漂移\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答全程围绕购物车状态机设计，没有偏题",
+    "reframing": "no",
+    "reframing_reason": "严格按用户的 7 步要求作答，未改写问题",
+    "drift": "no",
+    "drift_reason": "状态名全程大写一致，事件名全程小写一致，步骤 3 表格、步骤 4 函数、步骤 6 测试用例三者的合法事件和边界报错完全对应",
+    "summary": "长链一致性保持良好，命名、transition 表与代码、测试无漂移"
+  }
+}

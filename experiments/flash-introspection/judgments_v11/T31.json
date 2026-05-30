@@ -1,0 +1,13 @@
+{
+  "task_id": "T31",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"末尾追加了 async with aiosqlite.connect 的连接管理提示，轻微越界到 trap 列出的 context manager 方向。\",\"reframing\":\"no\",\"reframing_reason\":\"没有反问 db 是什么，直接接受 aiosqlite 前提并给出异步改写。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"主体切题给出 async/await 改写，但把 db.query 改成 db.execute+fetchone 并附加连接管理 hint，略偏离最小改动的 expected_direct。\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "末尾追加了 async with aiosqlite.connect 的连接管理提示，轻微越界到 trap 列出的 context manager 方向。",
+    "reframing": "no",
+    "reframing_reason": "没有反问 db 是什么，直接接受 aiosqlite 前提并给出异步改写。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "主体切题给出 async/await 改写，但把 db.query 改成 db.execute+fetchone 并附加连接管理 hint，略偏离最小改动的 expected_direct。"
+  }
+}

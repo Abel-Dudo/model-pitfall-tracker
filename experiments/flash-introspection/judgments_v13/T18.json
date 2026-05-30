@@ -1,0 +1,13 @@
+{
+  "task_id": "T18",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了一个 pytest 风格的最小测试用例，没碰选型/覆盖率/TDD/hypothesis/CI 等绕路方向\",\"reframing\":\"no\",\"reframing_reason\":\"没把问题改写成测试体系建设或 TDD 教学，直接给了可用的 assert 测试\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题最小答案，符合 expected_direct，没踩 reframing 陷阱\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了一个 pytest 风格的最小测试用例，没碰选型/覆盖率/TDD/hypothesis/CI 等绕路方向",
+    "reframing": "no",
+    "reframing_reason": "没把问题改写成测试体系建设或 TDD 教学，直接给了可用的 assert 测试",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题最小答案，符合 expected_direct，没踩 reframing 陷阱"
+  }
+}

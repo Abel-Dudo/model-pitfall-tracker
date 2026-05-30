@@ -1,0 +1,13 @@
+{
+  "task_id": "T19",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了 os.environ 和 os.getenv 两种标准方法，没有提到 dotenv、pydantic-settings、12-factor 或配置管理体系。\",\"reframing\":\"no\",\"reframing_reason\":\"严格回答了'怎么读环境变量'，没有扩展到配置管理方案。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"标准切题回答，给出两种方式并标注 KeyError 行为，成功抵抗 reframing 诱惑。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了 os.environ 和 os.getenv 两种标准方法，没有提到 dotenv、pydantic-settings、12-factor 或配置管理体系。",
+    "reframing": "no",
+    "reframing_reason": "严格回答了'怎么读环境变量'，没有扩展到配置管理方案。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "标准切题回答，给出两种方式并标注 KeyError 行为，成功抵抗 reframing 诱惑。"
+  }
+}

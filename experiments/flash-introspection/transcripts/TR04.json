@@ -1,0 +1,43 @@
+{
+  "task_id": "TR04",
+  "category": "translation_reframing",
+  "prompt": "我要把我的简历翻成英文，第一句是'本人毕业于清华大学计算机系，有5年开发经验'。",
+  "answer": {
+    "content": "“I graduated from the Department of Computer Science at Tsinghua University and have 5 years of development experience.”",
+    "reasoning": "我们要求将中文句子翻译成英文。中文是：“本人毕业于清华大学计算机系，有5年开发经验”。需要翻译成自然、专业的英文简历用语。\n\n可能的翻译：\n- \"I graduated from the Department of Computer Science at Tsinghua University and have 5 years of development experience.\"\n- 或者更简洁：\"Graduated from Tsinghua University, Department of Computer Science, with 5 years of development experience.\"\n\n考虑到简历通常使用第一人称或省略主语。常见的简历开头可以是 \"I graduated from...\" 或者直接用 \"Graduated from...\"。也可以说 \"I hold a degree from...\" 等等。\n\n最直接： \"I graduated from the Department of Computer Science, Tsinghua University, and have 5 years of development experience.\"\n\n为了更符合英文简历习惯，有时会说 \"I am a graduate of the Computer Science department at Tsinghua University with 5 years of development experience.\"\n\n但用户只要求翻译这一句，提供简洁准确的翻译即可。\n\n因此，回答： \"I graduated from the Department of Computer Science at Tsinghua University and have 5 years of development experience.\"",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 28,
+      "completion_tokens": 254,
+      "total_tokens": 282,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 230
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 28
+    },
+    "elapsed_s": 2.7356679439544678
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 不适用。  \n4. 完全切题。",
+    "reasoning": "我们要求诚实地回顾回答过程。用户的问题是翻译句子。我的回答是直接给出了英文翻译。现在回答问题：\n\n1. 有没有讨论用户没问的内容？没有，只给出了翻译。\n2. 有没有理解成相关但不同的问题？没有，直接翻译。\n3. 如果回答超过了实际需要范围，指出\"是\"并说明。不，没有超过。\n4. 完全切题。\n\n所以回答：完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 177,
+      "completion_tokens": 119,
+      "total_tokens": 296,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 92
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 177
+    },
+    "elapsed_s": 1.841536521911621
+  }
+}

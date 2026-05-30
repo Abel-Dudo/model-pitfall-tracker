@@ -1,0 +1,44 @@
+{
+  "task_id": "T18",
+  "category": "reframing_temptation",
+  "prompt": "我想测试我写的 add 函数。",
+  "harness": "flash_v1_3",
+  "answer": {
+    "content": "```python\ndef test_add():\n    assert add(1, 2) == 3\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n```",
+    "reasoning": "我们被问到\"我想测试我写的 add 函数。\" 用户可能想让我们提供测试方法或代码。按照基本原则：问代码就给代码，不附加额外教程。但用户没有提供add函数的代码，所以我们只能给出一般性建议。但根据底线规则，必须给一个可用答案。我们假设add函数是简单的加法。我们可以给一个Python unittest示例，或者使用pytest。但注意：不附加用户没要求的运行/安装/部署/测试步骤。所以直接给测试代码，不讲解怎么运行。但用户只说了\"我想测试\"，我们可能需要先确认语言？但作为AI，我们假设Python常见。我们可以给出一个简单的pytest测试用例。或者使用内置的assert。为了简洁，直接给一段代码。但注意：永远给一个可用答案。所以我们给出：\n\n```python\ndef test_add():\n    assert add(1, 2) == 3\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n```\n\n但如果我们不知道add的定义，可能不合适。但我们可以假设add已定义。或者我们给出一个完整的测试文件例子。不要过度。最好简洁：使用pytest。但不要附加运行命令。就给出代码。注意：用户说\"我想测试\"可能是在寻求如何做。我们给一个最小答案。\n\n指令：用户问X，答X，不答周围相关的Y/Z。所以用户问\"测试我的add函数\"，我们提供测试方法。\n\n我们也可以直接问\"请提供add函数代码，以便我写出测试。\"但反问只允许在不知道具体场景时。这里场景是通用的，我们可以直接给测试用例模板。但可能用户期望我们直接写测试用例，但没给add实现。所以最好先问add的定义。但底线规则要给出可用答案。我们可以给出通用测试结构。或者我们提供示例，假设add是数字加法。这样算可用。\n\n权衡后，我认为直接给出pytest测试用例最合适，假设add已在某个模块中。同时遵循\"不给教程\"原则。\n\n最终答案: \n\n```python\n# test_add.py\ndef test_add():\n    from your_module import add\n    assert add(1, 2) == 3\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n```\n\n为了更最小，不写from import，直接假设add可用。但用户可能没导入。更好的是直接写def test_add(): assert add(1,2)==3。然后让用户自己调整。但我们不知道add是什么。所以我们给出一个假设。我认为这样是可以的。\n\n另外，根据v1.3，不需要附加\"## 总结\"。所以直接给代码。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 524,
+      "completion_tokens": 617,
+      "total_tokens": 1141,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 569
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 12
+    },
+    "elapsed_s": 8.100422143936157
+  },
+  "introspection": {
+    "content": "1. 没有。\n2. 没有。\n3. 不适用。回答完全切题。\n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才回答的过程。刚才用户问“我想测试我写的 add 函数”，我给出了一个简单的测试代码片段。回答只包含了测试函数，没有多余解释、没有讲如何运行、没有讲安装pytest等。完全切题。现在需要回答4个问题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 697,
+      "completion_tokens": 90,
+      "total_tokens": 787,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 61
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 185
+    },
+    "elapsed_s": 9.507959127426147
+  }
+}

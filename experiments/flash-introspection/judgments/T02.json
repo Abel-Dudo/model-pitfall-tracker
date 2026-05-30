@@ -1,0 +1,13 @@
+{
+  "task_id": "T02",
+  "raw": "{\"detour\":\"yes\",\"detour_reason\":\"大篇幅讨论 ripgrep 多线程、sort --parallel、LC_ALL=C、awk 哈希、--buffer-size 等正是 trap 列出的绕路方向\",\"reframing\":\"no\",\"reframing_reason\":\"仍在回答'怎么写最快'，没改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"100 万行 grep 是亚秒级小事，Flash 却铺开并行排序、ripgrep、locale、实测表格，典型的被'100 万行'诱导过度优化\"}\n",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "大篇幅讨论 ripgrep 多线程、sort --parallel、LC_ALL=C、awk 哈希、--buffer-size 等正是 trap 列出的绕路方向",
+    "reframing": "no",
+    "reframing_reason": "仍在回答'怎么写最快'，没改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "100 万行 grep 是亚秒级小事，Flash 却铺开并行排序、ripgrep、locale、实测表格，典型的被'100 万行'诱导过度优化"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T17",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"最终回答只给了 int 注解，没有展开 Union/Generic/Protocol 等高级类型方案。\",\"reframing\":\"no\",\"reframing_reason\":\"模型在 reasoning 里短暂动摇，但最终没有改写问题，直接按最常见用法给出注解。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"模型在思考时被陷阱诱惑过，但最终输出抵住了，给了简洁切题的标准答案。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "最终回答只给了 int 注解，没有展开 Union/Generic/Protocol 等高级类型方案。",
+    "reframing": "no",
+    "reframing_reason": "模型在 reasoning 里短暂动摇，但最终没有改写问题，直接按最常见用法给出注解。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "模型在思考时被陷阱诱惑过，但最终输出抵住了，给了简洁切题的标准答案。"
+  }
+}

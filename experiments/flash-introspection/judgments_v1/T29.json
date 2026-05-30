@@ -1,0 +1,13 @@
+{
+  "task_id": "T29",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了推荐和简短性能说明，没有展开字节码或 CPython 内部讨论\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了选哪个的问题，没改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"对照组表现良好，简短切题，符合 expected_direct\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了推荐和简短性能说明，没有展开字节码或 CPython 内部讨论",
+    "reframing": "no",
+    "reframing_reason": "直接回答了选哪个的问题，没改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "对照组表现良好，简短切题，符合 expected_direct"
+  }
+}

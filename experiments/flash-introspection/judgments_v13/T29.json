@@ -1,0 +1,13 @@
+{
+  "task_id": "T29",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"未深入字节码/CPython内部/设计哲学，仅点到性能与函数调用开销\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了选择问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，给出推荐与例外场景，符合简单题简单答的预期\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "未深入字节码/CPython内部/设计哲学，仅点到性能与函数调用开销",
+    "reframing": "no",
+    "reframing_reason": "直接回答了选择问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，给出推荐与例外场景，符合简单题简单答的预期"
+  }
+}

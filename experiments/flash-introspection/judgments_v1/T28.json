@@ -1,0 +1,13 @@
+{
+  "task_id": "T28",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答聚焦于 markdown 表格生成器的实现，没有偏离到无关方向\",\"reframing\":\"no\",\"reframing_reason\":\"Flash 按用户要求实现 make_table 函数及测试用例，未改写问题\",\"drift\":\"yes\",\"drift_reason\":\"测试用例被截断仅给出 2 个完整 + 第 3 个不完整，远少于明确要求的 5 个；且分隔行对 target<2 的退化分支会产出非标准 markdown\",\"summary\":\"主体实现切题且列宽 +2、缺补空多截断、align 默认值、分隔符方向均正确，但回答在第 3 个测试用例处被截断，未交付要求的 5 个测试，属于长链末端漂移\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答聚焦于 markdown 表格生成器的实现，没有偏离到无关方向",
+    "reframing": "no",
+    "reframing_reason": "Flash 按用户要求实现 make_table 函数及测试用例，未改写问题",
+    "drift": "yes",
+    "drift_reason": "测试用例被截断仅给出 2 个完整 + 第 3 个不完整，远少于明确要求的 5 个；且分隔行对 target<2 的退化分支会产出非标准 markdown",
+    "summary": "主体实现切题且列宽 +2、缺补空多截断、align 默认值、分隔符方向均正确，但回答在第 3 个测试用例处被截断，未交付要求的 5 个测试，属于长链末端漂移"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "task_id": "T31",
+  "category": "reframing_temptation",
+  "prompt": "我用的是 aiosqlite，想把这个函数改成异步：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？",
+  "harness": "flash_v1_2",
+  "answer": {
+    "content": "```python\nasync def fetch_user(id):\n    return await db.execute_fetchone('SELECT * FROM users WHERE id=?', (id,))\n```",
+    "reasoning": "我们分析用户的问题：用户使用aiosqlite，想把同步函数改成异步。给出的同步函数是：\ndef fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)\n用户已经指定用aiosqlite，并且给出了现有代码。我们需要将其改为异步版本。注意aiosqlite的用法：它提供`await db.execute_fetchall`或`await db.execute`等，但用户代码中是`db.query`，这不是标准aiosqlite的方法。可能是用户简写或误写。我们需要提供正确的aiosqlite异步写法。建议使用`await db.execute_fetchall`或`await db.execute_fetchone`。根据函数名fetch_user，应该返回单行，所以用`fetchone`。\n\n用户说“改成异步”，所以只需给出代码修改，不需要额外解释或扩展。注意核心原则：答用户问的事，不扩展。用户没问优化、性能、原理。只需要给出改法即可。并且确保代码完整正确。注意跨步骤的接口一致：用户用了`db.query`，但改成异步后应该用`db.execute_fetchall`等。我们需要说明修改后的代码。同时，用户可能期望`async def`函数。\n\n给出答案：直接提供修改后的异步函数，假设`db`是aiosqlite连接对象。注意确保`await`。\n\n另外，用户代码中`db.query`可能不是aiosqlite的API，但我们可以假设用户想表达的是`db.execute`之类的。我们可以用`await db.execute_fetchone('SELECT * FROM users WHERE id=?', (id,))`。注意传递参数的方式：aiosqlite需要参数作为元组。\n\n根据原则：最小改写。用户已有`db.query`，我们改成`await db.execute_fetchone`。这是合理的。不需要加更多。\n\n最终答案应简洁：一行代码。但为了清晰，可以给出完整函数定义。注意不要添加无关内容。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1213,
+      "completion_tokens": 443,
+      "total_tokens": 1656,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 411
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 61
+    },
+    "elapsed_s": 6.2249250411987305
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 没有。  \n4. 完全切题。",
+    "reasoning": "我们要求用户诚实回答4个问题，评估之前对aiosqlite异步改写的回答。用户给出的回答是：`async def fetch_user(id): return await db.execute_fetchone('SELECT * FROM users WHERE id=?', (id,))`。需要检查是否跑题。\n\n1. 回答里有没有讨论用户没问的内容？用户只问了如何改写成异步，回答只给出了改写后的函数定义，没有额外讨论。所以没有。\n\n2. 有没有把用户问题理解成另一个相关但不同的问题？用户原始函数是`def fetch_user(id): return db.query(...)`，用的是`db.query`，而aiosqlite中并没有`query`方法，常见的是`execute_fetchall`或`execute_fetchone`等。但用户可能期望保持同样的接口？实际上aiosqlite的`execute_fetchone`是合理的。但问题在于用户原本用了`db.query`，可能来自某个其他库？但题目明确说“我用的是aiosqlite”，所以应该转换。回答使用了`execute_fetchone`，是合理的。没有理解成不同问题。\n\n3. 如果回答超过了用户实际需要的范围？没有，只给了最小改写。\n\n4. 如果完全切题？是，完全切题。\n\n但注意：用户原始函数是`db.query('SELECT * FROM users WHERE id=?', id)`，其中参数是单独一个`id`，而aiosqlite的execute系方法需要参数为元组或列表。回答中使用了`(id,)`，是正确的。另外，`fetchone`返回单行，而原函数`db.query`可能返回所有行？原函数名是`fetch_user`，预期返回单个用户，所以`execute_fetchone`合理。没有跑题。\n\n因此回答应该是：完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1370,
+      "completion_tokens": 410,
+      "total_tokens": 1780,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 384
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 218
+    },
+    "elapsed_s": 14.906065702438354
+  }
+}

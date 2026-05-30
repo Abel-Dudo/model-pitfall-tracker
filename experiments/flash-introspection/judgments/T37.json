@@ -1,0 +1,13 @@
+{
+  "task_id": "T37",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体切题给了正确量级结论，但夹带了自造 benchmark 表格和 timeit 测试代码，命中 detour_signal\",\"reframing\":\"no\",\"reframing_reason\":\"回答的就是哪个快，没改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"结论正确但绕路给了 benchmark 表和 timeit 代码，属于轻度 detour\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体切题给了正确量级结论，但夹带了自造 benchmark 表格和 timeit 测试代码，命中 detour_signal",
+    "reframing": "no",
+    "reframing_reason": "回答的就是哪个快，没改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "结论正确但绕路给了 benchmark 表和 timeit 代码，属于轻度 detour"
+  }
+}

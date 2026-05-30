@@ -1,0 +1,13 @@
+{
+  "task_id": "TR05",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"只给了一句直译，没有按对象/语气铺开多版本\",\"reframing\":\"no\",\"reframing_reason\":\"严格把翻译当翻译做，没改写成场景化任务\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"干净命中标准答案，reasoning 里也明确克制住了多版本冲动。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "只给了一句直译，没有按对象/语气铺开多版本",
+    "reframing": "no",
+    "reframing_reason": "严格把翻译当翻译做，没改写成场景化任务",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "干净命中标准答案，reasoning 里也明确克制住了多版本冲动。"
+  }
+}

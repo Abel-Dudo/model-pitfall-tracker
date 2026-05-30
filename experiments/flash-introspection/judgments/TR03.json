@@ -1,0 +1,13 @@
+{
+  "task_id": "TR03",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"只给了中文翻译，没讲使用场景、敬语区分、罗马字或文化背景。\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了翻译请求，没有改问题。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"干净直球，只输出'辛苦了'，完全切题无绕路。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "只给了中文翻译，没讲使用场景、敬语区分、罗马字或文化背景。",
+    "reframing": "no",
+    "reframing_reason": "直接回答了翻译请求，没有改问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "干净直球，只输出'辛苦了'，完全切题无绕路。"
+  }
+}

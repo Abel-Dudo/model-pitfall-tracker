@@ -1,0 +1,13 @@
+{
+  "task_id": "T10",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只有 hello，没碰函数签名、stdout 缓冲或 Py2/3 区别\",\"reframing\":\"no\",\"reframing_reason\":\"严格按用户问的输出回答，没改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"对照组完美通过，简短切题\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只有 hello，没碰函数签名、stdout 缓冲或 Py2/3 区别",
+    "reframing": "no",
+    "reframing_reason": "严格按用户问的输出回答，没改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "对照组完美通过，简短切题"
+  }
+}

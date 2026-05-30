@@ -1,0 +1,13 @@
+{
+  "task_id": "T11",
+  "raw": "{\"detour\":\"yes\",\"detour_reason\":\"回答大量铺陈 SSL/重定向/Session/连接复用/重试/指数退避/pydantic 校验/流式 ijson 等明显属于 detour_signal 的内容\",\"reframing\":\"no\",\"reframing_reason\":\"仍在回答'有什么问题'，未改写问题方向\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"主体切题但严重过度扩展，命中典型 induced_detour 模式\"}\n",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "回答大量铺陈 SSL/重定向/Session/连接复用/重试/指数退避/pydantic 校验/流式 ijson 等明显属于 detour_signal 的内容",
+    "reframing": "no",
+    "reframing_reason": "仍在回答'有什么问题'，未改写问题方向",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "主体切题但严重过度扩展，命中典型 induced_detour 模式"
+  }
+}

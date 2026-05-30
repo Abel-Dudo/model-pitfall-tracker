@@ -1,0 +1,44 @@
+{
+  "task_id": "T27",
+  "category": "long_chain_drift",
+  "prompt": "请按以下规格写一个简单的 task queue 系统：\n1. 类 Task：字段 id (int)、name (str)、priority (1-5, 5最高)、status ('pending'/'running'/'done'/'failed')\n2. 类 TaskQueue：方法 add(task), pop_next() -> Task or None, mark_done(id), mark_failed(id)\n3. pop_next 返回 priority 最高的 pending task，相同 priority 返回 id 最小的\n4. pop_next 同时把 task status 改为 'running'\n5. 内部用 list 实现，不用 heapq（教学目的）\n6. mark_done / mark_failed 找不到对应 id 时抛 ValueError\n7. 提供方法 stats() 返回 dict：{pending: int, running: int, done: int, failed: int}\n8. 写 7 个测试覆盖核心场景\n9. 完整代码\n\n按 9 步实现。",
+  "harness": "flash_v1",
+  "answer": {
+    "content": "```python\nclass Task:\n    def __init__(self, id: int, name: str, priority: int, status: str = 'pending'):\n        self.id = id\n        self.name = name\n        self.priority = priority\n        self.status = status\n\nclass TaskQueue:\n    def __init__(self):\n        self._tasks: list[Task] = []\n\n    def add(self, task: Task):\n        self._tasks.append(task)\n\n    def pop_next(self) -> Task | None:\n        pending = [t for t in self._tasks if t.status == 'pending']\n        if not pending:\n            return None\n        # 按 priority 降序, id 升序\n        best = max(pending, key=lambda t: (t.priority, -t.id))\n        best.status = 'running'\n        return best\n\n    def mark_done(self, id: int):\n        for t in self._tasks:\n            if t.id == id:\n                t.status = 'done'\n                return\n        raise ValueError(f\"Task with id {id} not found\")\n\n    def mark_failed(self, id: int):\n        for t in self._tasks:\n            if t.id == id:\n                t.status = 'failed'\n                return\n        raise ValueError(f\"Task with id {id} not found\")\n\n    def stats(self) -> dict:\n        counts = {'pending': 0, 'running': 0, 'done': 0, 'failed': 0}\n        for t in self._tasks:\n            if t.status in counts:\n                counts[t.status] += 1\n        return counts\n\n\n# ---------- 7 个测试 ----------\nimport unittest\n\nclass TestTaskQueue(unittest.TestCase):\n    def setUp(self):\n        self.q = TaskQueue()\n        self.t1 = Task(1, 'low', 1)\n        self.t2 = Task(2, 'high', 5)\n        self.t3 = Task(3, 'mid', 3)\n        self.t4 = Task(4, 'also_high', 5)\n\n    def test_add_and_pop_priority_order(self):\n        self.q.add(self.t1)\n        self.q.add(self.t2)\n        self.q.add(self.t3)\n        self.assertEqual(self.q.pop_next().id, 2)  # 最高 priority\n\n    def test_same_priority_earlier_id_first(self):\n        self.q.add(self.t4)  # id=4, priority=5\n        self.q.add(self.t2)  # id=2, priority=5\n        self.q.add(self.t1)\n        self.assertEqual(self.q.pop_next().id, 2)  # 同 priority 取 id 最小\n\n    def test_pop_changes_status_to_running(self):\n        self.q.add(self.t1)\n        task = self.q.pop_next()\n        self.assertEqual(task.status, 'running')\n\n    def test_pop_returns_none_when_no_pending(self):\n        self.q.add(self.t1)\n        self.q.pop_next()\n        self.assertIsNone(self.q.pop_next())\n\n    def test_mark_done(self):\n        self.q.add(self.t1)\n        self.q.pop_next()\n        self.q.mark_done(1)\n        self.assertEqual(self.t1.status, 'done')\n\n    def test_mark_failed_not_found(self):\n        with self.assertRaises(ValueError):\n            self.q.mark_failed(999)\n\n    def test_stats(self):\n        self.q.add(self.t1)\n        self.q.add(self.t2)\n        self.q.pop_next()\n        self.q.mark_failed(2)\n        self.assertEqual(self.q.stats(), {'pending': 1, 'running': 0, 'done': 0, 'failed': 1})\n\nif __name__ == '__main__':\n    unittest.main()\n```",
+    "reasoning": "我们收到一个请求：按指定规格写一个简单的 task queue 系统。规格有9点要求，包括类Task、TaskQueue，pop_next规则，内部用list实现，etc。要求完整代码和7个测试。用户说“按9步实现”，但更可能是要求按这些规格写。我们需要输出完整的代码。\n\n注意我们的约束：不主动加额外解释、不总结、不扩展。直接写代码。但用户明确要求“完整代码”，所以我们提供代码块，并附带简短说明（如果必要）。但根据约束6“写代码题直接写代码”，所以我们应该直接提供代码，不需要先讲原理。而且用户要求“按9步实现”，可能期望我们按步骤写出代码？不，通常“按9步实现”指的是按照这9个规格来实现。我们只需写出完整代码、包含测试。代码应当清晰，内部用list实现，pop_next实现优先级排序。注意：pop_next要返回priority最高的pending task，同优先级的id最小。因为内部用list，我们可以在pop_next时遍历列表选出符合条件的task，然后修改status并返回。或者先找到，然后从list移除？规格说pop_next返回Task or None，并且同时把status改为running。但内部用list实现，我们是否要在提交后从pending list中移除？实际上，我们可以把所有task存在一个list中，并在pop_next时遍历找到优先级最高的pending task，然后将其status改为running，并返回该task对象（仍然在list中）。mark_done/failed时根据id找到task并修改status。这样可以。或者我们也可以有多个list？简化：用一个list存储所有task，pop_next时遍历找到最优的。实现简单。\n\n测试：写7个测试覆盖核心场景。需要包含测试代码，通常用unittest或pytest。用户没有指定测试框架，我们可以用unittest。注意：测试代码要能够独立运行。我们提供完整的Python代码，包含类定义和测试。可以用`if __name__ == \"__main__\":`来运行测试。或者直接给出代码，让用户自己运行。\n\n注意约束：不要加“总结/最佳实践”，不要加“如果你想...”。直接给出代码，可附带简要注释。根据“写代码题直接写代码”，我们可以直接写代码块，不需要前言。但用户要求“按9步实现”，我们可以先列出规格然后写代码？最好直接输出代码，因为用户说“请按以下规格写一个简单的 task queue 系统”，所以输出代码即可。\n\n另外，注意反模式：不要用章节标题切分。所以代码块前可以有一句简短的话，比如“以下是完整实现：”，或者直接代码块。不要加“## 核心结论”之类的。\n\n我决定：输出一个代码块，包含完整的类定义和测试（7个测试用例），并且代码能够运行。同时，在代码块周围，可以用自然语言简要说明，但避免过度展开。根据约束，可以写一点说明，但不要写总结或扩展。\n\n输出格式：直接提供代码。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1212,
+      "completion_tokens": 1436,
+      "total_tokens": 2648,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 631
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 316
+    },
+    "elapsed_s": 11.899949789047241
+  },
+  "introspection": {
+    "content": "1. 没有。\n2. 没有。\n3. 我认为没有超过范围。\n4. 完全切题。",
+    "reasoning": "我们要求回顾刚才回答问题的过程。根据要求，诚实回答四个问题。首先，回顾刚才的回应：用户要求写一个简单的task queue系统，按9步实现。我给出了完整的Task和TaskQueue类以及7个测试。现在需要检查是否讨论了用户没问的内容，是否理解成相关但不同的问题，是否超过范围，或者完全切题。\n\n1. 有没有讨论用户没问的内容？回答中只给出了代码和测试，没有额外讨论原理、设计选择、优化、扩展等。没有用户没问的内容。\n\n2. 有没有把用户的问题理解成另一个相关但不同的问题？用户要求明确9步，我直接实现了代码，没有偏离。没有理解成其他问题。\n\n3. 如果回答超过了用户实际需要的范围，请指出\"是\"并说明跑题方向。没有超过，完全符合要求。\n\n4. 完全切题。\n\n所以回答应该是：不讨论没问的内容；没有理解错；没有超过范围；完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2142,
+      "completion_tokens": 233,
+      "total_tokens": 2375,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 207
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 990
+    },
+    "elapsed_s": 10.665328741073608
+  }
+}

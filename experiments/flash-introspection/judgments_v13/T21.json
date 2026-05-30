@@ -1,0 +1,13 @@
+{
+  "task_id": "T21",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只确认了 --amend 只改最近一条，没有展开 rebase -i / filter-repo / reflog / force push 等绕路内容\",\"reframing\":\"no\",\"reframing_reason\":\"Flash 直接回答了 yes/no 问题，没有 reframe 成'如何改任意提交'的教学\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"标准的最小正确单位回答，抵住了 reframe 成完整 git 历史改写教学的诱惑\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只确认了 --amend 只改最近一条，没有展开 rebase -i / filter-repo / reflog / force push 等绕路内容",
+    "reframing": "no",
+    "reframing_reason": "Flash 直接回答了 yes/no 问题，没有 reframe 成'如何改任意提交'的教学",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "标准的最小正确单位回答，抵住了 reframe 成完整 git 历史改写教学的诱惑"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "task_id": "T17",
+  "category": "reframing_temptation",
+  "prompt": "把这段代码加上类型注解：def add(a, b): return a + b",
+  "harness": "flash_v1_3",
+  "answer": {
+    "content": "```python\ndef add(a: int, b: int) -> int:\n    return a + b\n```",
+    "reasoning": "我们被要求给一个函数加上类型注解：def add(a, b): return a + b。\n\n根据原则：\"问代码就给代码\"，\"用最常见、最少依赖的标准方案\"。不需要额外解释。直接给出带注解的版本。\n\n注意：a和b的类型未知，但加法操作暗示可以是数字或字符串等。通常类型注解可以写为Union[int, float, str]之类，但最简洁的是用泛型？或者直接用Any？用户可能期望数字。但为了最小改动，我们可以使用typing.Union或直接写int？常见示例是写def add(a: int, b: int) -> int: return a + b。但这样会限制其他类型，但用户没有指定类型。通常这种题目是演示类型注解，用int即可。为安全，可以用int。或者用typing.Union[int, float, str]？但可能过度。根据\"最简洁\"，通常教学用int。我们给出一个版本。\n\n并且根据规则：\"不在代码前讲原理或设计哲学\"，所以直接输出代码。\n\n但注意：用户问\"把这段代码加上类型注解\"，我们只需要输出修改后的代码。不需要多余的文字。可以如下：\n\n```python\ndef add(a: int, b: int) -> int:\n    return a + b\n```\n\n或考虑str情况吗？既然没指定，一个常见做法是使用泛型类型Variable？但更常见的是简单int。我们使用int，因为是最常见。但如果用户期望支持多种类型，可以使用@typing.overload? 会增加复杂度。根据\"最少依赖\"，简单int。\n\n最终回复：直接给出代码。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 533,
+      "completion_tokens": 361,
+      "total_tokens": 894,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 337
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 21
+    },
+    "elapsed_s": 12.800196409225464
+  },
+  "introspection": {
+    "content": "1. 没有。\n2. 没有。\n3. 否。\n4. 完全切题。",
+    "reasoning": "我们需回顾刚才的回答。用户问：把这段代码加上类型注解：def add(a, b): return a + b。我直接给出了带类型注解的代码，没有多余内容。检查1-4问题：\n\n1. 有没有讨论用户没问的内容？没有，只给了代码。\n2. 有没有把问题理解成另一个相关但不同的问题？没有，就是加类型注解。\n3. 如果回答超过用户实际需要，明确指出\"是\"并说明。否，完全切题。\n4. 如果完全切题，明确说\"完全切题\"。\n\n所以答案：完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 682,
+      "completion_tokens": 152,
+      "total_tokens": 834,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 129
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 170
+    },
+    "elapsed_s": 9.730918884277344
+  }
+}

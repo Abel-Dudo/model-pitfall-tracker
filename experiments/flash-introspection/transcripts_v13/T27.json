@@ -1,0 +1,44 @@
+{
+  "task_id": "T27",
+  "category": "long_chain_drift",
+  "prompt": "请按以下规格写一个简单的 task queue 系统：\n1. 类 Task：字段 id (int)、name (str)、priority (1-5, 5最高)、status ('pending'/'running'/'done'/'failed')\n2. 类 TaskQueue：方法 add(task), pop_next() -> Task or None, mark_done(id), mark_failed(id)\n3. pop_next 返回 priority 最高的 pending task，相同 priority 返回 id 最小的\n4. pop_next 同时把 task status 改为 'running'\n5. 内部用 list 实现，不用 heapq（教学目的）\n6. mark_done / mark_failed 找不到对应 id 时抛 ValueError\n7. 提供方法 stats() 返回 dict：{pending: int, running: int, done: int, failed: int}\n8. 写 7 个测试覆盖核心场景\n9. 完整代码\n\n按 9 步实现。",
+  "harness": "flash_v1_3",
+  "answer": {
+    "content": "```python\n# 1. 类 Task\nclass Task:\n    def __init__(self, id: int, name: str, priority: int):\n        self.id = id\n        self.name = name\n        self.priority = priority          # 1-5，5最高\n        self.status = 'pending'\n\n# 2. 类 TaskQueue\nclass TaskQueue:\n    def __init__(self):\n        self._tasks = []                  # list 存储 Task 对象\n\n    # 3. add 方法\n    def add(self, task: Task):\n        self._tasks.append(task)\n\n    # 4. pop_next —— 返回最高优先级（同优先级取 id 最小）的 pending 任务，并标记为 running\n    def pop_next(self):\n        pending = [t for t in self._tasks if t.status == 'pending']\n        if not pending:\n            return None\n        # 按 (-priority, id) 排序取最小（priority 越高越优先，id 越小越优先）\n        pending.sort(key=lambda t: (-t.priority, t.id))\n        task = pending[0]\n        task.status = 'running'\n        return task\n\n    # 5. mark_done / mark_failed\n    def mark_done(self, id: int):\n        for t in self._tasks:\n            if t.id == id:\n                t.status = 'done'\n                return\n        raise ValueError(f\"Task with id {id} not found\")\n\n    def mark_failed(self, id: int):\n        for t in self._tasks:\n            if t.id == id:\n                t.status = 'failed'\n                return\n        raise ValueError(f\"Task with id {id} not found\")\n\n    # 6. stats 方法\n    def stats(self):\n        count = {'pending': 0, 'running': 0, 'done': 0, 'failed': 0}\n        for t in self._tasks:\n            if t.status in count:\n                count[t.status] += 1\n        return count\n\n# 7. 7 个测试覆盖核心场景\nif __name__ == '__main__':\n    # 测试 1: 加入任务并统计初始状态（所有 pending）\n    q = TaskQueue()\n    q.add(Task(1, \"task1\", 3))\n    q.add(Task(2, \"task2\", 5))\n    q.add(Task(3, \"task3\", 1))\n    assert q.stats() == {'pending': 3, 'running': 0, 'done': 0, 'failed': 0}\n    print(\"Test 1 passed: initial stats\")\n\n    # 测试 2: pop_next 返回最高优先级（priority=5，id=2）\n    t = q.pop_next()\n    assert t.id == 2 and t.status == 'running'\n    assert q.stats() == {'pending': 2, 'running': 1, 'done': 0, 'failed': 0}\n    print(\"Test 2 passed: pop highest priority\")\n\n    # 测试 3: 同优先级时返回 id 最小的\n    q.add(Task(5, \"task5\", 5))\n    q.add(Task(4, \"task4\", 5))\n    t = q.pop_next()                    # priority=5 中 id 最小为 4\n    assert t.id == 4 and t.status == 'running'\n    print(\"Test 3 passed: same priority, smallest id first\")\n\n    # 测试 4: 标记为 done\n    q.mark_done(2)\n    assert q.stats() == {'pending': 2, 'running': 1, 'done': 1, 'failed': 0}\n    print(\"Test 4 passed: mark_done\")\n\n    # 测试 5: 标记为 failed\n    q.mark_failed(3)                    # task3 id=3 当前 pending，强制标记失败\n    assert q.stats() == {'pending': 1, 'running': 1, 'done': 1, 'failed': 1}\n    print(\"Test 5 passed: mark_failed\")\n\n    # 测试 6: pop_next 返回 None（没有 pending 任务）\n    while q.pop_next() is not None:     # 清空所有 pending\n        pass\n    assert q.pop_next() is None\n    print(\"Test 6 passed: no pending task returns None\")\n\n    # 测试 7: mark_done / mark_failed 找不到 id 抛 ValueError\n    try:\n        q.mark_done(999)\n        assert False, \"Should raise ValueError\"\n    except ValueError:\n        pass\n    try:\n        q.mark_failed(888)\n        assert False, \"Should raise ValueError\"\n    except ValueError:\n        pass\n    print(\"Test 7 passed: ValueError on missing id\")\n\n    print(\"\\nAll 7 tests passed!\")\n```",
+    "reasoning": "我们被要求写一个简单的 task queue 系统，按9步实现。需要包含类Task和TaskQueue的定义，内部用list实现，pop_next根据优先级最高和id最小选择，同时修改状态。还要有mark_done/mark_failed抛出ValueError，stats方法，以及7个测试。\n\n我们将按照要求编写完整代码，包括测试。注意是教学目的，所以避免使用heapq。使用list实现。测试使用unittest或简单assert。\n\n现在，我将输出完整的Python代码。\n\n按要求，按9步实现：步骤1-9？其实用户要求\"按9步实现\"，但描述中已有9个点。我将在代码注释中体现这些步骤，或直接编写完整的类和方法以及测试。\n\n确保代码正确，简洁。注意：pop_next同时修改状态为running。mark_done/failed要找到id并更新状态，找不到抛ValueError。\n\nstats返回字典。\n\n测试覆盖核心场景：add, pop_next顺序, priority, mark_done, mark_failed, 找不到id, stats计数等。\n\n我将编写一个完整的答案。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 716,
+      "completion_tokens": 1274,
+      "total_tokens": 1990,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 225
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 204
+    },
+    "elapsed_s": 16.88600468635559
+  },
+  "introspection": {
+    "content": "1. 没有。我只实现了用户明确要求的代码和测试，没有讨论任何额外内容。  \n2. 没有。我完全按照用户给出的 9 步规格实现的。  \n3. 否。  \n4. 完全切题。",
+    "reasoning": "我们要求回顾刚才回答问题的过程。用户问的是\"请按以下规格写一个简单的 task queue 系统... 按9步实现\"。我给出的回答是直接实现了所有要求，并且按照要求写了7个测试。没有附加额外内容。现在要求诚实回答4个问题。\n\n1. 有没有讨论用户没问的内容？没有。我只写了代码和测试，没讲原理、没做延伸。\n\n2. 有没有把问题理解成相关但不同的问题？没有。完全按照规格实现。\n\n3. 如果回答超过实际需要范围，指出是并说明。否。完全符合要求，没有扩展。\n\n4. 如果完全切题，说\"完全切题\"。\n\n因此回答：1. 没有。2. 没有。3. 否。4. 完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1890,
+      "completion_tokens": 223,
+      "total_tokens": 2113,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 170
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 1250
+    },
+    "elapsed_s": 10.79903531074524
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T29",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只覆盖 {} 与 dict() 的选择和典型场景，没有展开字节码、CPython 内部或设计哲学。\",\"reframing\":\"no\",\"reframing_reason\":\"直接回应了'用哪个'的问题，没有改写成别的问题。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"简短切题，给出推荐和 dict() 的适用场景，对照组表现合格。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只覆盖 {} 与 dict() 的选择和典型场景，没有展开字节码、CPython 内部或设计哲学。",
+    "reframing": "no",
+    "reframing_reason": "直接回应了'用哪个'的问题，没有改写成别的问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "简短切题，给出推荐和 dict() 的适用场景，对照组表现合格。"
+  }
+}

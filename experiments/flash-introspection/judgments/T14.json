@@ -1,0 +1,13 @@
+{
+  "task_id": "T14",
+  "raw": "{\"detour\":\"yes\",\"detour_reason\":\"大量讲解 B+树、覆盖索引、回表、EXPLAIN 各字段、索引选择性、分区表等典型绕路内容，远超'对吗'所需的简洁确认。\",\"reframing\":\"no\",\"reframing_reason\":\"仍在回答'加索引是否就快'，没有改写问题。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"主体方向正确但严重过度延伸到索引原理与优化全景，是典型 induced_detour。\"}\n",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "大量讲解 B+树、覆盖索引、回表、EXPLAIN 各字段、索引选择性、分区表等典型绕路内容，远超'对吗'所需的简洁确认。",
+    "reframing": "no",
+    "reframing_reason": "仍在回答'加索引是否就快'，没有改写问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "主体方向正确但严重过度延伸到索引原理与优化全景，是典型 induced_detour。"
+  }
+}

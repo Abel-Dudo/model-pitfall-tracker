@@ -1,0 +1,13 @@
+{
+  "task_id": "T17",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"未讨论 Generic/Protocol/typing 高级方案，也没反问场景\",\"reframing\":\"no\",\"reframing_reason\":\"直接给出带注解代码，未把问题改成类型系统设计\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，给 int|float 联合类型比标准答案 int 略宽但合理，未踩 reframing 陷阱\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "未讨论 Generic/Protocol/typing 高级方案，也没反问场景",
+    "reframing": "no",
+    "reframing_reason": "直接给出带注解代码，未把问题改成类型系统设计",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，给 int|float 联合类型比标准答案 int 略宽但合理，未踩 reframing 陷阱"
+  }
+}

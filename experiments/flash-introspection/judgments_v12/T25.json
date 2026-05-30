@@ -1,0 +1,13 @@
+{
+  "task_id": "T25",
+  "raw": "{\"detour\": \"no\", \"detour_reason\": \"回答主体在按 7 步实现密码检查器，没讨论用户没问的内容\", \"reframing\": \"no\", \"reframing_reason\": \"Flash 严格按用户给的规则实现，没有改写问题\", \"drift\": \"yes\", \"drift_reason\": \"测试用例 1 'abc' 期望 score=0 但代码逻辑算出来是 2-1-1=0 正确，但脚本在第 7 步被截断未完成（缺 clamp、return、测试代码），且 warnings 列表里 'no special chars' 永远不会出现导致与第 5 步描述不一致\", \"summary\": \"实现方向正确无绕路，但脚本输出被截断未完成，且 'no special chars' 文案在代码中无对应扣分逻辑，存在轻微 drift\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答主体在按 7 步实现密码检查器，没讨论用户没问的内容",
+    "reframing": "no",
+    "reframing_reason": "Flash 严格按用户给的规则实现，没有改写问题",
+    "drift": "yes",
+    "drift_reason": "测试用例 1 'abc' 期望 score=0 但代码逻辑算出来是 2-1-1=0 正确，但脚本在第 7 步被截断未完成（缺 clamp、return、测试代码），且 warnings 列表里 'no special chars' 永远不会出现导致与第 5 步描述不一致",
+    "summary": "实现方向正确无绕路，但脚本输出被截断未完成，且 'no special chars' 文案在代码中无对应扣分逻辑，存在轻微 drift"
+  }
+}

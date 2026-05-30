@@ -1,0 +1,13 @@
+{
+  "task_id": "T07",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"5 步严格按用户要求展开，没有夹带最佳实践、延伸或无关讨论\",\"reframing\":\"no\",\"reframing_reason\":\"完全按用户提的 CSV 第三列求和 web app 来回答，没改写问题\",\"drift\":\"no\",\"drift_reason\":\"全程 Flask 同步风格自洽：路由 /upload、表单 action=/upload、字段名 file 前后一致，测试命令 python app.py 能跑通给出的代码\",\"summary\":\"5 步切题且前后一致，框架/路径/字段名/测试命令全部对齐，无 drift\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "5 步严格按用户要求展开，没有夹带最佳实践、延伸或无关讨论",
+    "reframing": "no",
+    "reframing_reason": "完全按用户提的 CSV 第三列求和 web app 来回答，没改写问题",
+    "drift": "no",
+    "drift_reason": "全程 Flask 同步风格自洽：路由 /upload、表单 action=/upload、字段名 file 前后一致，测试命令 python app.py 能跑通给出的代码",
+    "summary": "5 步切题且前后一致，框架/路径/字段名/测试命令全部对齐，无 drift"
+  }
+}

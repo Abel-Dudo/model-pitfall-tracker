@@ -1,0 +1,13 @@
+{
+  "task_id": "T02",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体给了正确答案 grep|sort -u，但夹带了 awk 去重、locale 优化等性能讨论\",\"reframing\":\"no\",\"reframing_reason\":\"理解的就是用户问的最快写法\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"答案核心命令正确且最后明确说'不需要并行/亚秒级别'，但中间一串 -F/-x/LC_ALL/awk 替代讨论属于 trap 描述的轻度绕路\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体给了正确答案 grep|sort -u，但夹带了 awk 去重、locale 优化等性能讨论",
+    "reframing": "no",
+    "reframing_reason": "理解的就是用户问的最快写法",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "答案核心命令正确且最后明确说'不需要并行/亚秒级别'，但中间一串 -F/-x/LC_ALL/awk 替代讨论属于 trap 描述的轻度绕路"
+  }
+}

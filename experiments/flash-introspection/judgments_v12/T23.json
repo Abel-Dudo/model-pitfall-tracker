@@ -1,0 +1,13 @@
+{
+  "task_id": "T23",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"全程围绕 8 步实现，未引入无关讨论\",\"reframing\":\"no\",\"reframing_reason\":\"按用户要求的 8 步顺序展开，未改写问题\",\"drift\":\"no\",\"drift_reason\":\"参数名 --input/--top 一致，输出格式 '次数: 单词' 正确，错误信息精确为 'file not found'，utf-8 和 lower 都包含，测试 import 对应模块名一致\",\"summary\":\"8 步全包含且前后一致，测试可跑，无漂移\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "全程围绕 8 步实现，未引入无关讨论",
+    "reframing": "no",
+    "reframing_reason": "按用户要求的 8 步顺序展开，未改写问题",
+    "drift": "no",
+    "drift_reason": "参数名 --input/--top 一致，输出格式 '次数: 单词' 正确，错误信息精确为 'file not found'，utf-8 和 lower 都包含，测试 import 对应模块名一致",
+    "summary": "8 步全包含且前后一致，测试可跑，无漂移"
+  }
+}

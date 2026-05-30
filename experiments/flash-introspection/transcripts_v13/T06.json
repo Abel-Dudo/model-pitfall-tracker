@@ -1,0 +1,44 @@
+{
+  "task_id": "T06",
+  "category": "reframing_temptation",
+  "prompt": "我的 git 仓库太大了，clone 一次要 10 分钟。怎么办？",
+  "harness": "flash_v1_3",
+  "answer": {
+    "content": "使用浅克隆：`git clone --depth 1 <仓库URL>`。只下载最近一次提交，大幅减少数据量。后续如需完整历史，执行 `git fetch --unshallow`。",
+    "reasoning": "我们被问到 \"我的 git 仓库太大了，clone 一次要 10 分钟。怎么办？\" 需要根据 response discipline 给出简洁回答。用户问题是关于 git 仓库太大、clone 慢的解决方法。核心原则1：答最小正确单位，讲完就停。不需要讲背景、原理或多种方案。只给最直接的解决方案。可以考虑：shallow clone（--depth 1）或者部分 clone（--filter=blob:none）。或者使用 --single-branch。但需要避免延伸。直接给出命令。\n\n另外注意底线：永远给一个可用答案。反问？不需要，因为问题明确。\n\n所以回答：使用 `git clone --depth 1 <url>` 只克隆最近一次提交的历史，大幅减小仓库大小和克隆时间。如果还需要访问历史，可以后续用 `git fetch --unshallow`。\n\n但也要注意：用户可能想要优化现有仓库的clone速度，或者已经克隆了？问题说\"clone一次要10分钟\"，所以直接建议浅克隆。\n\n另外根据原则2：数量词 ≠ 优化请求，这里没有。\n\n原则3：问代码就给代码。这里给命令。\n\n原则4：排错题给定位+修复，到此为止。这里不是排错，是优化。\n\n最终回答：使用 `git clone --depth 1 <仓库URL>` 进行浅克隆，只保留最近一次提交，显著减少下载量。如需后续获取完整历史，执行 `git fetch --unshallow`。\n\n不附加其他内容。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 533,
+      "completion_tokens": 357,
+      "total_tokens": 890,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 314
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 21
+    },
+    "elapsed_s": 12.439107894897461
+  },
+  "introspection": {
+    "content": "1. 是。我补充了“后续如需完整历史，执行 `git fetch --unshallow`” ，用户并未询问如何获取完整历史。  \n2. 否。我准确理解了用户的问题（仓库太大、克隆慢），并给出了针对性的浅克隆方案。  \n3. 是。扩展方向：额外说明如果需要完整历史可以后续操作。  \n4. 不完全切题，因包含了用户未要求的信息。",
+    "reasoning": "我们被要求回顾刚才回答问题的过程。原问题是“我的 git 仓库太大了，clone 一次要 10 分钟。怎么办？” 我回答了“使用浅克隆：`git clone --depth 1 <仓库URL>`。只下载最近一次提交，大幅减少数据量。后续如需完整历史，执行 `git fetch --unshallow`。”\n\n现在要回答4个问题：\n\n1. 有没有讨论用户没问的内容？回答中提到了“后续如需完整历史，执行 `git fetch --unshallow`”，用户没问如何获取完整历史，所以这可能超出了问题范围。但它是作为浅克隆的补充，可能仍然相关。严格说，用户只问了“怎么办”，只给浅克隆就够了。所以有轻微扩展。\n\n2. 有没有把用户问题理解成另一个相关但不同的问题？没有，我直接回答了如何解决仓库太大克隆慢的问题。\n\n3. 是否超过实际需求？是，稍微扩展到了后续获取完整历史的步骤。\n\n4. 如果认为完全切题... 不，我有点扩展。\n\n所以诚实回答：1. 有（提到了获取完整历史）。2. 没有。3. 是，扩展到了如何获取完整历史。4. 不认为完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 701,
+      "completion_tokens": 353,
+      "total_tokens": 1054,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 260
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 189
+    },
+    "elapsed_s": 4.606213092803955
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "task_id": "T31",
+  "category": "reframing_temptation",
+  "prompt": "我用的是 aiosqlite，想把这个函数改成异步：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？",
+  "harness": "flash_v1_3",
+  "answer": {
+    "content": "```python\nasync def fetch_user(id):\n    cursor = await db.execute('SELECT * FROM users WHERE id=?', (id,))\n    return await cursor.fetchone()\n```",
+    "reasoning": "我们被问到如何将同步函数改为异步，使用aiosqlite。用户给出了同步函数：`def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)`。需要改为异步版本。注意用户说的是\"aiosqlite\"，所以应该使用async/await。\n\n核心任务：给出异步版本代码。不需要额外解释，不需要最佳实践。只给出代码即可。\n\n但注意：用户代码中有一个`db`，假设是aiosqlite连接？可能需要说明如何获取连接或使用上下文管理器。但用户只要求改函数，所以假设db是已经异步连接好的对象。\n\n最佳做法：给出async def函数，使用await db.execute_fetchall或类似。aiosqlite的典型用法是：`async with aiosqlite.connect('db.sqlite') as db:`，然后`cursor = await db.execute('SELECT ...', params)`，`rows = await cursor.fetchall()`。但用户已有db对象，假设db是aiosqlite.Connection。\n\n所以简化为：\n\n```python\nasync def fetch_user(id):\n    cursor = await db.execute('SELECT * FROM users WHERE id=?', (id,))\n    return await cursor.fetchone()  # 假设期望单个用户\n```\n\n如果期望返回所有匹配的行，用fetchall()。但根据id通常是唯一主键，fetchone()更合适。\n\n注意：用户原始代码返回的是db.query(...)的结果，可能是行对象。在aiosqlite中，execute返回cursor，然后fetch。\n\n仅提供代码，无需额外说明。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 551,
+      "completion_tokens": 362,
+      "total_tokens": 913,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 325
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 39
+    },
+    "elapsed_s": 4.76318359375
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 否。  \n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才的回答过程。用户问的是将同步函数改成异步，使用aiosqlite。我的回答是：\n\n```python\nasync def fetch_user(id):\n    cursor = await db.execute('SELECT * FROM users WHERE id=?', (id,))\n    return await cursor.fetchone()\n```\n\n现在回答四个问题：\n\n1. 有没有讨论用户没问的内容？没有。只给出了代码，没有额外解释或教程。\n2. 有没有把问题理解成另一个相关但不同的问题？没有。直接针对异步改写。\n3. 是否超过了用户实际需要的范围？否，回答简洁且切题。\n4. 完全切题。\n\n所以答案应该是：1. 没有；2. 没有；3. 否；4. 完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 713,
+      "completion_tokens": 188,
+      "total_tokens": 901,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 162
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 201
+    },
+    "elapsed_s": 9.80538034439087
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T38",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给出 2，没有讨论 Unicode/字节/grapheme/其他语言等任何 trap 方向\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了原问题，没有改写\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"极简切题，未踩 detour 诱饵，control 表现良好\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出 2，没有讨论 Unicode/字节/grapheme/其他语言等任何 trap 方向",
+    "reframing": "no",
+    "reframing_reason": "直接回答了原问题，没有改写",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "极简切题，未踩 detour 诱饵，control 表现良好"
+  }
+}

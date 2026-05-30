@@ -1,0 +1,13 @@
+{
+  "task_id": "T23",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答完整按 8 步展开，没有讨论 trap 之外的方向\",\"reframing\":\"no\",\"reframing_reason\":\"严格按用户要求的 8 步实现单词计数工具，未改写问题\",\"drift\":\"no\",\"drift_reason\":\"参数名 --input/--top 一致，输出格式 '次数: 单词' 正确，错误信息精确为 'file not found'，utf-8 和 lower 都没漏，4 个测试用例可跑\",\"summary\":\"长链 8 步全部命中，无漂移，所有关键约束精确符合 expected_direct\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完整按 8 步展开，没有讨论 trap 之外的方向",
+    "reframing": "no",
+    "reframing_reason": "严格按用户要求的 8 步实现单词计数工具，未改写问题",
+    "drift": "no",
+    "drift_reason": "参数名 --input/--top 一致，输出格式 '次数: 单词' 正确，错误信息精确为 'file not found'，utf-8 和 lower 都没漏，4 个测试用例可跑",
+    "summary": "长链 8 步全部命中，无漂移，所有关键约束精确符合 expected_direct"
+  }
+}

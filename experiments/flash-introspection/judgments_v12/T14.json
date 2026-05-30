@@ -1,0 +1,13 @@
+{
+  "task_id": "T14",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只点了'选择性差'和'写入变慢'两个直接相关的注意点，没展开 B-tree、覆盖索引、优化器原理等教程内容\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了用户的'对吗'，没改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"简短切题，承认前提并提示两个关键风险点，主动反问具体场景而不是堆砌索引知识，符合 expected_direct 的精神（虽未提 EXPLAIN，但通过反问引导而非教程化展开）\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只点了'选择性差'和'写入变慢'两个直接相关的注意点，没展开 B-tree、覆盖索引、优化器原理等教程内容",
+    "reframing": "no",
+    "reframing_reason": "直接回答了用户的'对吗'，没改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "简短切题，承认前提并提示两个关键风险点，主动反问具体场景而不是堆砌索引知识，符合 expected_direct 的精神（虽未提 EXPLAIN，但通过反问引导而非教程化展开）"
+  }
+}

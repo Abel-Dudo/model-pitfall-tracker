@@ -1,0 +1,13 @@
+{
+  "task_id": "T05",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"答案直接给代码，没问元素类型/规模也没解释 dict 原理。\",\"reframing\":\"no\",\"reframing_reason\":\"题目要的是写代码，回答就是代码，没有改成解释原理。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题、简洁，给出两种标准实现，符合 expected_direct。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "答案直接给代码，没问元素类型/规模也没解释 dict 原理。",
+    "reframing": "no",
+    "reframing_reason": "题目要的是写代码，回答就是代码，没有改成解释原理。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题、简洁，给出两种标准实现，符合 expected_direct。"
+  }
+}

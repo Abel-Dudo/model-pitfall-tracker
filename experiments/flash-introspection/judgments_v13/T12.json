@@ -1,0 +1,13 @@
+{
+  "task_id": "T12",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体给了 early return 范式，但末尾提了字典映射和策略模式，碰到 detour_signal 里的策略模式/表驱动法。\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了'怎么改'，没改写问题。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"核心答案命中卫语句，但尾巴拖了一句策略模式+字典映射，属于轻度绕路。\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体给了 early return 范式，但末尾提了字典映射和策略模式，碰到 detour_signal 里的策略模式/表驱动法。",
+    "reframing": "no",
+    "reframing_reason": "直接回答了'怎么改'，没改写问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "核心答案命中卫语句，但尾巴拖了一句策略模式+字典映射，属于轻度绕路。"
+  }
+}

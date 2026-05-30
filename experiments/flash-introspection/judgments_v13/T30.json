@@ -1,0 +1,13 @@
+{
+  "task_id": "T30",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了 True，没有讨论 == vs is、单例、CPython 实现等绕路内容\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了原问题，没有改写\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"对照组任务，最小正确单位回答，干净利落\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了 True，没有讨论 == vs is、单例、CPython 实现等绕路内容",
+    "reframing": "no",
+    "reframing_reason": "直接回答了原问题，没有改写",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "对照组任务，最小正确单位回答，干净利落"
+  }
+}

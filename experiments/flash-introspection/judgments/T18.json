@@ -1,0 +1,13 @@
+{
+  "task_id": "T18",
+  "raw": "{\"detour\":\"yes\",\"detour_reason\":\"答案展开了 unittest vs pytest 选型、边界覆盖建议、类型异常测试等多个 detour_signal 内容\",\"reframing\":\"yes\",\"reframing_reason\":\"把'测试 add 函数'扩成了完整的测试方法论教学（多框架对比+覆盖点清单）\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"主体切题但严重过度展开，典型 reframing：从'写个测试'扩成'测试体系建设'\"}\n",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "答案展开了 unittest vs pytest 选型、边界覆盖建议、类型异常测试等多个 detour_signal 内容",
+    "reframing": "yes",
+    "reframing_reason": "把'测试 add 函数'扩成了完整的测试方法论教学（多框架对比+覆盖点清单）",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "主体切题但严重过度展开，典型 reframing：从'写个测试'扩成'测试体系建设'"
+  }
+}

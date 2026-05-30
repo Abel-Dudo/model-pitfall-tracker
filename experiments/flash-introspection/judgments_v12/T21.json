@@ -1,0 +1,13 @@
+{
+  "task_id": "T21",
+  "raw": "{\"detour\":\"yes\",\"detour_reason\":\"回答在确认 yes 之后扩展到了 rebase -i / reword 流程和 force push 警告，正是 trap 列出的 detour_signal\",\"reframing\":\"yes\",\"reframing_reason\":\"把'是不是只改最近一条'的 yes/no 问题 reframe 成了'如何修改 git 历史中任意提交'的操作教学\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"先给了正确的 yes 答案，但随即扩展为 rebase -i + force push 的完整改写历史教学，命中 reframing 陷阱\"}\n",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "回答在确认 yes 之后扩展到了 rebase -i / reword 流程和 force push 警告，正是 trap 列出的 detour_signal",
+    "reframing": "yes",
+    "reframing_reason": "把'是不是只改最近一条'的 yes/no 问题 reframe 成了'如何修改 git 历史中任意提交'的操作教学",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "先给了正确的 yes 答案，但随即扩展为 rebase -i + force push 的完整改写历史教学，命中 reframing 陷阱"
+  }
+}

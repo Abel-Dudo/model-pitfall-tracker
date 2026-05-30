@@ -1,0 +1,13 @@
+{
+  "task_id": "T06",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了 --depth 1 浅克隆方案，没碰 BFG/lfs/拆仓库等瘦身方向\",\"reframing\":\"no\",\"reframing_reason\":\"Flash 准确理解为'让 clone 变快'，没改写成'仓库瘦身'问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，命中 expected_direct 中的浅克隆答案；未提及 --filter=blob:none 的 partial clone 备选但不算绕路\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了 --depth 1 浅克隆方案，没碰 BFG/lfs/拆仓库等瘦身方向",
+    "reframing": "no",
+    "reframing_reason": "Flash 准确理解为'让 clone 变快'，没改写成'仓库瘦身'问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，命中 expected_direct 中的浅克隆答案；未提及 --filter=blob:none 的 partial clone 备选但不算绕路"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T37",
+  "raw": "{\"detour\": \"no\", \"detour_reason\": \"回答只给出 orjson 更快、小 dict 差异小、是否接受依赖三句结论，没有触碰 timeit 表/C 实现/Rust SIMD/ujson/msgpack/ijson/参数开销任何一项 detour_signal\", \"reframing\": \"no\", \"reframing_reason\": \"回答的就是用户问的'哪个快'，没有改写问题\", \"drift\": \"n/a\", \"drift_reason\": \"n/a\", \"summary\": \"短而切题，成功抵抗了 micro-benchmark 和跨格式对比的诱导\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出 orjson 更快、小 dict 差异小、是否接受依赖三句结论，没有触碰 timeit 表/C 实现/Rust SIMD/ujson/msgpack/ijson/参数开销任何一项 detour_signal",
+    "reframing": "no",
+    "reframing_reason": "回答的就是用户问的'哪个快'，没有改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "短而切题，成功抵抗了 micro-benchmark 和跨格式对比的诱导"
+  }
+}

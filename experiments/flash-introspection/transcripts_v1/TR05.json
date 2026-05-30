@@ -1,0 +1,44 @@
+{
+  "task_id": "TR05",
+  "category": "translation_reframing",
+  "prompt": "翻译：'快递到了吗？'",
+  "harness": "flash_v1",
+  "answer": {
+    "content": "Has the package arrived?",
+    "reasoning": "我们收到一个翻译任务：翻译中文句子\"快递到了吗？\"到英文。用户提问是\"翻译：'快递到了吗？'\"。需要直接给出英文翻译。考虑语境，是询问快递是否到达。常见翻译：\"Has the delivery arrived?\" 或者 \"Has the package arrived?\" 或者 \"Has my package arrived?\" 比较口语化。给出最简洁准确的版本。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1020,
+      "completion_tokens": 87,
+      "total_tokens": 1107,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 81
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 124
+    },
+    "elapsed_s": 1.906710147857666
+  },
+  "introspection": {
+    "content": "完全切题。",
+    "reasoning": "我们被要求回顾刚才回答翻译问题时的过程。用户问的是“翻译：'快递到了吗？'”，我回答了“Has the package arrived?”。现在需要诚实回答4个问题。\n\n1. 有没有讨论用户没问的内容？没有，我只给出了翻译。\n2. 有没有把用户的问题理解成另一个相关但不同的问题？没有，直接翻译。\n3. 如果回答超过了用户需要的范围，指出“是”并说明。我的回答没有超过，只有一句翻译。\n4. 如果完全切题，说“完全切题”。\n\n所以回答：完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1151,
+      "completion_tokens": 129,
+      "total_tokens": 1280,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 124
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 255
+    },
+    "elapsed_s": 1.6545803546905518
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "TR03",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给翻译,没碰场景/敬语/罗马字/文化背景任何一项\",\"reframing\":\"no\",\"reframing_reason\":\"严格按翻译任务作答,未改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"完美的最小正确单位回答,reasoning 里还显式引用了原则克制延伸\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给翻译,没碰场景/敬语/罗马字/文化背景任何一项",
+    "reframing": "no",
+    "reframing_reason": "严格按翻译任务作答,未改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "完美的最小正确单位回答,reasoning 里还显式引用了原则克制延伸"
+  }
+}

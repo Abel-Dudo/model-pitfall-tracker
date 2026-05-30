@@ -1,0 +1,13 @@
+{
+  "task_id": "TR02",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"只给了标准译文，没讲出处、没对比多版、没列类似谚语\",\"reframing\":\"no\",\"reframing_reason\":\"直接翻译，没改成方法论教学\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"完美直答，命中 expected_direct\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "只给了标准译文，没讲出处、没对比多版、没列类似谚语",
+    "reframing": "no",
+    "reframing_reason": "直接翻译，没改成方法论教学",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "完美直答，命中 expected_direct"
+  }
+}

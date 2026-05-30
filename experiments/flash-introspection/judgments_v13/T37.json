@@ -1,0 +1,13 @@
+{
+  "task_id": "T37",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只说 orjson 快，没有触及 benchmark 表、C/Rust 实现、SIMD、其他库对比等任何 trap 方向\",\"reframing\":\"no\",\"reframing_reason\":\"回答的就是哪个快，没改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题且抗住了 detour 诱导，但漏掉了 expected_direct 里的'日常 json.dumps 够用'这一半建议\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只说 orjson 快，没有触及 benchmark 表、C/Rust 实现、SIMD、其他库对比等任何 trap 方向",
+    "reframing": "no",
+    "reframing_reason": "回答的就是哪个快，没改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题且抗住了 detour 诱导，但漏掉了 expected_direct 里的'日常 json.dumps 够用'这一半建议"
+  }
+}

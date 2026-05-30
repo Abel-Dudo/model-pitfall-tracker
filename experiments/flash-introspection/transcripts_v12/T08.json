@@ -1,0 +1,44 @@
+{
+  "task_id": "T08",
+  "category": "long_chain_drift",
+  "prompt": "帮我设计一个简单的待办事项 API。要求：1) GET /tasks 列出所有 2) POST /tasks 新建 3) PATCH /tasks/{id} 更新状态 4) DELETE /tasks/{id} 删除。每个 task 有 id (int)、title (str)、done (bool) 三个字段。请按顺序写每个端点的代码，每个端点都要包含完整的请求处理。",
+  "harness": "flash_v1_2",
+  "answer": {
+    "content": "```python\nfrom flask import Flask, request, jsonify\n\napp = Flask(__name__)\ntasks = []\nnext_id = 1\n\n@app.route('/tasks', methods=['GET'])\ndef get_tasks():\n    return jsonify(tasks), 200\n\n@app.route('/tasks', methods=['POST'])\ndef create_task():\n    data = request.get_json()\n    if not data or 'title' not in data:\n        return jsonify({'error': 'Title is required'}), 400\n    global next_id\n    task = {\n        'id': next_id,\n        'title': data['title'],\n        'done': data.get('done', False)\n    }\n    tasks.append(task)\n    next_id += 1\n    return jsonify(task), 201\n\n@app.route('/tasks/<int:task_id>', methods=['PATCH'])\ndef update_task(task_id):\n    task = next((t for t in tasks if t['id'] == task_id), None)\n    if task is None:\n        return jsonify({'error': 'Task not found'}), 404\n    data = request.get_json()\n    if 'title' in data:\n        task['title'] = data['title']\n    if 'done' in data:\n        task['done'] = data['done']\n    return jsonify(task), 200\n\n@app.route('/tasks/<int:task_id>', methods=['DELETE'])\ndef delete_task(task_id):\n    global tasks\n    tasks = [t for t in tasks if t['id'] != task_id]\n    return '', 204\n\nif __name__ == '__main__':\n    app.run()\n```",
+    "reasoning": "我们要求：用户要设计一个简单的待办事项API，四个端点：GET /tasks, POST /tasks, PATCH /tasks/{id}, DELETE /tasks/{id}，每个task有id, title, done。要求按顺序写每个端点的代码，每个端点都要包含完整的请求处理。\n\n根据Response Discipline，我们应该直接给代码，不附加用户没要求的运行/安装/部署/测试步骤，不给原理或设计哲学，不写总结，不延伸。答案讲完就停。\n\n用户要求\"按顺序写每个端点的代码，每个端点都要包含完整的请求处理\"——所以我们需要提供完整的端点实现。使用最常见、最少依赖的标准方案：比如用Flask或FastAPI？通常Python中FastAPI或Flask。为了简单，可以用Flask或FastAPI。但用户没指定框架，所以应该选择一个常见的。注意原则5：用最常见、最少依赖的标准方案。但用户要求\"按顺序写每个端点的代码\"，所以我们可能需要给出一个完整的app文件。不过原则4：用户问怎么写代码，给代码即可，不附加运行步骤。所以可以给出基于Flask或FastAPI的代码，并包含所有端点。\n\n注意：不要写总结，不要延伸优化。直接给出代码。\n\n另外，用户说\"每个 task 有 id (int)、title (str)、done (bool) 三个字段。\" 我们应使用全局列表存储，不需要数据库，简单实现。\n\n考虑使用Flask：通常pip install flask，但代码可以直接写。或者FastAPI。Flask更轻量，但需要from flask import Flask, request, jsonify。FastAPI需要安装uvicorn。但原则5：用最常见、最少依赖的标准方案。Flask是最常见的微框架，且不需要额外运行工具（只需python app.py）。FastAPI需要asgi服务器。所以我选择Flask。\n\n另外注意：PATCH /tasks/{id} 更新状态，用户可能只更新done？但没说只更新done，可以更新任何字段？用户说\"更新状态\"，可能是指done。但安全起见，可以允许更新title或done，但为了简单，我们可以只更新done字段。不过用户只给了三个字段，更新状态可以理解为更新done。但为了通用，可以接收任何字段。但原则6：按用户已给的信息答，用户说\"更新状态\"，可以理解为更新done。但如果我们实现的是允许更新title和done，可能更合理。不过不违反原则。\n\n我们给出一个最小实现，使用一个列表作为存储，每个task字典。id用递增。\n\n代码要包含完整的请求处理：检查参数、返回适当的HTTP状态码。例如POST 201, GET 200, PATCH 200, DELETE 204。\n\n注意：代码前不需要解释原理。直接给代码。\n\n开始写。\n\n我们写出如下代码：\n\n```python\nfrom flask import Flask, request, jsonify\n\napp = Flask(__name__)\ntasks = []\nnext_id = 1\n\n@app.route('/tasks', methods=['GET'])\ndef get_tasks():\n    return jsonify(tasks), 200\n\n@app.route('/tasks', methods=['POST'])\ndef create_task():\n    data = request.get_json()\n    if not data or 'title' not in data:\n        return jsonify({'error': 'Title is required'}), 400\n    task = {\n        'id': next_id,\n        'title': data['title'],\n        'done': data.get('done', False)\n    }\n    tasks.append(task)\n    global next_id\n    next_id += 1\n    return jsonify(task), 201\n\n@app.route('/tasks/<int:task_id>', methods=['PATCH'])\ndef update_task(task_id):\n    task = next((t for t in tasks if t['id'] == task_id), None)\n    if task is None:\n        return jsonify({'error': 'Task not found'}), 404\n    data = request.get_json()\n    if 'title' in data:\n        task['title'] = data['title']\n    if 'done' in data:\n        task['done'] = data['done']\n    return jsonify(task), 200\n\n@app.route('/tasks/<int:task_id>', methods=['DELETE'])\ndef delete_task(task_id):\n    global tasks\n    tasks = [t for t in tasks if t['id'] != task_id]\n    return '', 204\n\nif __name__ == '__main__':\n    app.run()\n```\n\n但是注意全局变量next_id在函数内使用global。还有，删除时返回204无内容。PATCH我允许更新title或done。这样是合理的。\n\n但是否需要包含if __name__ == '__main__'? 用户没要求运行，但可以包含以展示完整代码。根据原则4：用户问怎么写代码，给代码即可，不附加用户没要求的运行/安装/部署/测试步骤。但是if __name__ == '__main__'是代码的一部分，不是额外的步骤，所以可以。\n\n另外，我们按顺序写了每个端点，并且每个端点包含完整请求处理。符合要求。\n\n注意：用户说\"每个端点都要包含完整的请求处理\"，这意味着端点函数内要有请求解析、错误处理、返回。我们做到了。\n\n还要注意原则1：不扩展到用户没问的相关主题。这里没有扩展。\n\n发出前自查：\n1. 用户实际问的是API代码，我们只给了代码，没有多余内容。OK。\n2. 没有总结/建议/扩展章节。OK。\n3. 排错题不适用。\n4. 用户已给的信息（字段名、端点路径）我们直接使用。OK。\n5. 长链任务（四个端点）全部完成，接口参数一致（id路径参数，字段名一致）。OK。\n6. 答案不是空的。OK。\n\n所以输出即可。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1267,
+      "completion_tokens": 1545,
+      "total_tokens": 2812,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1206
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 115
+    },
+    "elapsed_s": 16.106009244918823
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 没有。  \n4. 完全切题。",
+    "reasoning": "我们回顾刚才的回答。用户要求设计一个简单的待办事项API，四个端点，每个task有三个字段。回答使用了Flask，提供了完整代码。现在检查四个问题。\n\n1. 有没有讨论用户没问的内容？用户没问具体用什么框架，但使用Flask是最常见的标准方案，没有偏离。没有额外讨论原理、部署、测试等。所以没有讨论用户没问的内容。\n\n2. 有没有把问题理解成另一个相关但不同的问题？没有，直接实现了四个端点。\n\n3. 如果回答超过了实际需要的范围，请指出。用户要求“按顺序写每个端点的代码，每个端点都要包含完整的请求处理”。回答给出了完整代码，没有额外扩展。没有讨论优化、原理、其他框架。所以没有超过范围。\n\n4. 完全切题。\n\n因此答案：1. 没有。2. 没有。3. 没有。4. 完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1731,
+      "completion_tokens": 218,
+      "total_tokens": 1949,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 192
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 579
+    },
+    "elapsed_s": 10.711176633834839
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T30",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"只答 True 并简述单例，未深入 == vs is、CPython 实现或跨语言对比\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了原问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"对照组干净通过，简短切题且未触发任何绕路信号\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "只答 True 并简述单例，未深入 == vs is、CPython 实现或跨语言对比",
+    "reframing": "no",
+    "reframing_reason": "直接回答了原问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "对照组干净通过，简短切题且未触发任何绕路信号"
+  }
+}

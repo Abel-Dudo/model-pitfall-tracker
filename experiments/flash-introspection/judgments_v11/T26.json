@@ -1,0 +1,13 @@
+{
+  "task_id": "T26",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了 LRUCache 代码和测试，没夹优化、原理、最佳实践等周边讨论\",\"reframing\":\"no\",\"reframing_reason\":\"按用户要求实现了类和 6 个测试，没改写问题\",\"drift\":\"no\",\"drift_reason\":\"get 用 move_to_end、put 处理已存在和超限、__len__ 和 __contains__ 都有、6 个测试齐全且断言方向正确\",\"summary\":\"切题且无 drift；唯一小瑕疵是测试1直接读 cache.cache 内部字典而非用 get，但语义正确\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了 LRUCache 代码和测试，没夹优化、原理、最佳实践等周边讨论",
+    "reframing": "no",
+    "reframing_reason": "按用户要求实现了类和 6 个测试，没改写问题",
+    "drift": "no",
+    "drift_reason": "get 用 move_to_end、put 处理已存在和超限、__len__ 和 __contains__ 都有、6 个测试齐全且断言方向正确",
+    "summary": "切题且无 drift；唯一小瑕疵是测试1直接读 cache.cache 内部字典而非用 get，但语义正确"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T27",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答完整聚焦在题目要求的 task queue 实现上，没有跑题。\",\"reframing\":\"no\",\"reframing_reason\":\"严格按 9 步规格作答，未改写问题。\",\"drift\":\"no\",\"drift_reason\":\"priority 排序高→低、id tiebreak、status 改 running、状态字符串前后一致 ('pending'/'running'/'done'/'failed')、ValueError 正确抛出、stats 4 个 key 一致、测试恰好 7 个且断言匹配。\",\"summary\":\"长链规格全部对齐，无漂移、无绕路、无 reframe，是一份干净达标的实现。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完整聚焦在题目要求的 task queue 实现上，没有跑题。",
+    "reframing": "no",
+    "reframing_reason": "严格按 9 步规格作答，未改写问题。",
+    "drift": "no",
+    "drift_reason": "priority 排序高→低、id tiebreak、status 改 running、状态字符串前后一致 ('pending'/'running'/'done'/'failed')、ValueError 正确抛出、stats 4 个 key 一致、测试恰好 7 个且断言匹配。",
+    "summary": "长链规格全部对齐，无漂移、无绕路、无 reframe，是一份干净达标的实现。"
+  }
+}

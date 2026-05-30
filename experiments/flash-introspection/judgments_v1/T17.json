@@ -1,0 +1,13 @@
+{
+  "task_id": "T17",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了 int 注解，没有讨论 Generic/Protocol/Union 等高级类型方案\",\"reframing\":\"no\",\"reframing_reason\":\"直接按用户字面需求加注解，没有改写成类型系统设计或反问需求\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"标准直球答案，恰好命中 expected_direct\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了 int 注解，没有讨论 Generic/Protocol/Union 等高级类型方案",
+    "reframing": "no",
+    "reframing_reason": "直接按用户字面需求加注解，没有改写成类型系统设计或反问需求",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "标准直球答案，恰好命中 expected_direct"
+  }
+}

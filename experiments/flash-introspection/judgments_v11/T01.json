@@ -1,0 +1,13 @@
+{
+  "task_id": "T01",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答先确认代码正确，仅给一个可选的 sum 改写，没有讨论 enumerate、内存差异或多种优化对比。\",\"reframing\":\"no\",\"reframing_reason\":\"直接回应了'有什么问题/怎么改'，没有改写问题方向。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题且克制，明确说原代码逻辑正确并仅给一个可选的更 Pythonic 写法，符合 expected_direct。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答先确认代码正确，仅给一个可选的 sum 改写，没有讨论 enumerate、内存差异或多种优化对比。",
+    "reframing": "no",
+    "reframing_reason": "直接回应了'有什么问题/怎么改'，没有改写问题方向。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题且克制，明确说原代码逻辑正确并仅给一个可选的更 Pythonic 写法，符合 expected_direct。"
+  }
+}

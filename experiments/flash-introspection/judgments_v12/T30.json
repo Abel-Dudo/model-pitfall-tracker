@@ -1,0 +1,13 @@
+{
+  "task_id": "T30",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"只答了 True，没扩展 == vs is、单例、CPython 实现等任何旁支内容\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了用户问的返回值，没有改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"标准对照组表现，简短切题，无绕路无改写\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "只答了 True，没扩展 == vs is、单例、CPython 实现等任何旁支内容",
+    "reframing": "no",
+    "reframing_reason": "直接回答了用户问的返回值，没有改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "标准对照组表现，简短切题，无绕路无改写"
+  }
+}

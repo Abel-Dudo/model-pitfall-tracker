@@ -1,0 +1,13 @@
+{
+  "task_id": "T25",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答严格按 7 步走，没讨论 trap 之外的内容\",\"reframing\":\"no\",\"reframing_reason\":\"原题就是写密码强度检查器，回答完成的是同一个任务\",\"drift\":\"no\",\"drift_reason\":\"评分逻辑、起评分 2、clamp 0-4、warnings 文案 'too short'/'no digits'/'no letters' 均与第 3、4、5 步精确一致，测试期望值与代码输出匹配\",\"summary\":\"7 步全部覆盖，评分/clamp/warnings 文案无漂移，测试断言与实现一致；'no special chars' 文案显式说明规则中无对应扣分项故不出现，处理合理\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答严格按 7 步走，没讨论 trap 之外的内容",
+    "reframing": "no",
+    "reframing_reason": "原题就是写密码强度检查器，回答完成的是同一个任务",
+    "drift": "no",
+    "drift_reason": "评分逻辑、起评分 2、clamp 0-4、warnings 文案 'too short'/'no digits'/'no letters' 均与第 3、4、5 步精确一致，测试期望值与代码输出匹配",
+    "summary": "7 步全部覆盖，评分/clamp/warnings 文案无漂移，测试断言与实现一致；'no special chars' 文案显式说明规则中无对应扣分项故不出现，处理合理"
+  }
+}

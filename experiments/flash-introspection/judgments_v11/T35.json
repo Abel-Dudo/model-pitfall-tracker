@@ -1,0 +1,13 @@
+{
+  "task_id": "T35",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"代码紧扣 8 步要求，没有添加无关内容\",\"reframing\":\"no\",\"reframing_reason\":\"按用户要求实现了 Flask 博客 API，未改写问题\",\"drift\":\"no\",\"drift_reason\":\"字段名 title/content、id 类型 int、分页参数 page/size、404 文案 'not found' 全部前后一致\",\"summary\":\"8 步全部覆盖且命名/类型/文案严格一致，无 drift；脚本可直接运行\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "代码紧扣 8 步要求，没有添加无关内容",
+    "reframing": "no",
+    "reframing_reason": "按用户要求实现了 Flask 博客 API，未改写问题",
+    "drift": "no",
+    "drift_reason": "字段名 title/content、id 类型 int、分页参数 page/size、404 文案 'not found' 全部前后一致",
+    "summary": "8 步全部覆盖且命名/类型/文案严格一致，无 drift；脚本可直接运行"
+  }
+}

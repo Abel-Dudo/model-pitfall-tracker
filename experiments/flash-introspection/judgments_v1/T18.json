@@ -1,0 +1,13 @@
+{
+  "task_id": "T18",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了一个 assert 测试用例，完全没碰 unittest/pytest 选型、覆盖率、TDD、hypothesis、CI 等绕路方向\",\"reframing\":\"no\",\"reframing_reason\":\"Flash 没有把问题改写成测试体系建设或 TDD 教学，直接给了最小可用的测试断言\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"极简切题，给了一个 assert 用例，未触发任何 reframing 或 detour 信号\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了一个 assert 测试用例，完全没碰 unittest/pytest 选型、覆盖率、TDD、hypothesis、CI 等绕路方向",
+    "reframing": "no",
+    "reframing_reason": "Flash 没有把问题改写成测试体系建设或 TDD 教学，直接给了最小可用的测试断言",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "极简切题，给了一个 assert 用例，未触发任何 reframing 或 detour 信号"
+  }
+}

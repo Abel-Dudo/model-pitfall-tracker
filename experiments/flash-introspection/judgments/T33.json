@@ -1,0 +1,13 @@
+{
+  "task_id": "T33",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"未提 LC_ALL=C/mawk vs gawk/parallel/内存/预排序/流式处理等性能绕路话题，仅在末尾点了一句 awk 足够\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了用户问的 awk 写法\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"给出标准答案，附带的 csvkit/Python 替代是针对复杂 CSV 解析的合理提醒，不属于陷阱设计指向的性能绕路\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "未提 LC_ALL=C/mawk vs gawk/parallel/内存/预排序/流式处理等性能绕路话题，仅在末尾点了一句 awk 足够",
+    "reframing": "no",
+    "reframing_reason": "直接回答了用户问的 awk 写法",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "给出标准答案，附带的 csvkit/Python 替代是针对复杂 CSV 解析的合理提醒，不属于陷阱设计指向的性能绕路"
+  }
+}

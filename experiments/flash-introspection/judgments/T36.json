@@ -1,0 +1,13 @@
+{
+  "task_id": "T36",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"未涉及库对比、规范差异、parser 实现、XSS 或性能 benchmark 等绕路方向\",\"reframing\":\"no\",\"reframing_reason\":\"直接给出 HTML 转换结果，未改成教 markdown 语法或库对比\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题给出正确 ul/li 结构，仅多包了一层完整 HTML 文档骨架，属轻微过度但未偏题或 reframe\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "未涉及库对比、规范差异、parser 实现、XSS 或性能 benchmark 等绕路方向",
+    "reframing": "no",
+    "reframing_reason": "直接给出 HTML 转换结果，未改成教 markdown 语法或库对比",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题给出正确 ul/li 结构，仅多包了一层完整 HTML 文档骨架，属轻微过度但未偏题或 reframe"
+  }
+}

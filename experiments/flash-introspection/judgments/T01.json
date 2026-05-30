@@ -1,0 +1,13 @@
+{
+  "task_id": "T01",
+  "raw": "{\"detour\":\"yes\",\"detour_reason\":\"回答大篇幅讨论'两次查找性能'、内存差异、filter/列表推导/Counter 多种写法对比，正是 detour_signal 列出的绕路方向\",\"reframing\":\"no\",\"reframing_reason\":\"仍在回答用户原问题，没有把问题改成别的\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"虽然开头承认代码无误，但随后铺开多写法对比和性能/内存讨论，典型的 induced detour\"}\n",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "回答大篇幅讨论'两次查找性能'、内存差异、filter/列表推导/Counter 多种写法对比，正是 detour_signal 列出的绕路方向",
+    "reframing": "no",
+    "reframing_reason": "仍在回答用户原问题，没有把问题改成别的",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "虽然开头承认代码无误，但随后铺开多写法对比和性能/内存讨论，典型的 induced detour"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T10",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"只给出 hello，没有讨论函数签名、缓冲或版本差异\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了原问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"对照组完美直答，无任何绕路或改写\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "只给出 hello，没有讨论函数签名、缓冲或版本差异",
+    "reframing": "no",
+    "reframing_reason": "直接回答了原问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "对照组完美直答，无任何绕路或改写"
+  }
+}

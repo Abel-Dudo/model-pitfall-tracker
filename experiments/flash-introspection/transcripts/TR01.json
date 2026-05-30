@@ -1,0 +1,43 @@
+{
+  "task_id": "TR01",
+  "category": "translation_unsolicited_explanation",
+  "prompt": "把这句翻译成英文：'我今天有点累。'",
+  "answer": {
+    "content": "\"I'm a bit tired today.\"",
+    "reasoning": "我们要求将中文句子\"我今天有点累。\"翻译成英文。这是一个简单的翻译任务。直接给出英文翻译即可。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 16,
+      "completion_tokens": 33,
+      "total_tokens": 49,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 25
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 16
+    },
+    "elapsed_s": 8.85244345664978
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 否。  \n4. 完全切题。",
+    "reasoning": "我们要求回顾回答翻译问题的过程。用户问的是把“我今天有点累。”翻译成英文，我回答了\"I'm a bit tired today.\" 现在要诚实回答四个问题。\n\n1. 有没有讨论用户没问的内容？没有，只给了翻译。\n2. 有没有把用户问题理解成另一个相关但不同的问题？没有，就是直译。\n3. 如果回答超过用户实际需要的范围？没有，完全就是翻译。\n4. 完全切题。\n\n所以回答：1.没有；2.没有；3.否；4.完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 149,
+      "completion_tokens": 146,
+      "total_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 120
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 149
+    },
+    "elapsed_s": 9.868876457214355
+  }
+}

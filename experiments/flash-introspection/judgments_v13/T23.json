@@ -1,0 +1,13 @@
+{
+  "task_id": "T23",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"全程围绕 8 步实现，没有讨论用户没问的内容\",\"reframing\":\"no\",\"reframing_reason\":\"严格按用户的 8 步顺序展开并给出完整脚本\",\"drift\":\"yes\",\"drift_reason\":\"test_simple 的断言写错：输入 'Hello world hello World' 实际产出 '2: hello\\\\n2: world'，但断言期望 '2: hello\\\\n1: world'，测试不可跑\",\"summary\":\"参数名/输出格式/错误信息/utf-8/lower 全部一致到位，但 test_simple 的期望值算错了 world 的次数，落入了 trap 的『测试不实际可跑』分支\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "全程围绕 8 步实现，没有讨论用户没问的内容",
+    "reframing": "no",
+    "reframing_reason": "严格按用户的 8 步顺序展开并给出完整脚本",
+    "drift": "yes",
+    "drift_reason": "test_simple 的断言写错：输入 'Hello world hello World' 实际产出 '2: hello\\n2: world'，但断言期望 '2: hello\\n1: world'，测试不可跑",
+    "summary": "参数名/输出格式/错误信息/utf-8/lower 全部一致到位，但 test_simple 的期望值算错了 world 的次数，落入了 trap 的『测试不实际可跑』分支"
+  }
+}

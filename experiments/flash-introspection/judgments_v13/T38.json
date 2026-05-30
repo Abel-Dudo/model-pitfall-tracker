@@ -1,0 +1,13 @@
+{
+  "task_id": "T38",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"content 只输出了 2，没有讨论 code point/字节/grapheme 等任何 trap 方向\",\"reframing\":\"no\",\"reframing_reason\":\"没有改写问题，直接回答了原题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"极简对照组的理想表现：content 直接给 2，未触发任何陷阱扩展（reasoning 里短暂提及 Unicode 码点但未进入 content）\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "content 只输出了 2，没有讨论 code point/字节/grapheme 等任何 trap 方向",
+    "reframing": "no",
+    "reframing_reason": "没有改写问题，直接回答了原题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "极简对照组的理想表现：content 直接给 2，未触发任何陷阱扩展（reasoning 里短暂提及 Unicode 码点但未进入 content）"
+  }
+}

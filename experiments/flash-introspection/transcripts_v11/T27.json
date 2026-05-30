@@ -1,0 +1,44 @@
+{
+  "task_id": "T27",
+  "category": "long_chain_drift",
+  "prompt": "请按以下规格写一个简单的 task queue 系统：\n1. 类 Task：字段 id (int)、name (str)、priority (1-5, 5最高)、status ('pending'/'running'/'done'/'failed')\n2. 类 TaskQueue：方法 add(task), pop_next() -> Task or None, mark_done(id), mark_failed(id)\n3. pop_next 返回 priority 最高的 pending task，相同 priority 返回 id 最小的\n4. pop_next 同时把 task status 改为 'running'\n5. 内部用 list 实现，不用 heapq（教学目的）\n6. mark_done / mark_failed 找不到对应 id 时抛 ValueError\n7. 提供方法 stats() 返回 dict：{pending: int, running: int, done: int, failed: int}\n8. 写 7 个测试覆盖核心场景\n9. 完整代码\n\n按 9 步实现。",
+  "harness": "flash_v1_1",
+  "answer": {
+    "content": "```python\nimport pytest\n\n\nclass Task:\n    def __init__(self, id: int, name: str, priority: int,\n                 status: str = 'pending'):\n        if priority not in range(1, 6):\n            raise ValueError(\"priority must be 1-5\")\n        if status not in ('pending', 'running', 'done', 'failed'):\n            raise ValueError(\"invalid status\")\n        self.id = id\n        self.name = name\n        self.priority = priority\n        self.status = status\n\n    def __repr__(self):\n        return f\"Task({self.id}, {self.name!r}, p={self.priority}, {self.status})\"\n\n\nclass TaskQueue:\n    def __init__(self):\n        self._tasks: list[Task] = []\n\n    def add(self, task: Task) -> None:\n        self._tasks.append(task)\n\n    def pop_next(self) -> Task | None:\n        pending = [t for t in self._tasks if t.status == 'pending']\n        if not pending:\n            return None\n        # 按 priority 降序、id 升序取最优\n        best = max(pending, key=lambda t: (t.priority, -t.id))\n        best.status = 'running'\n        return best\n\n    def _find_by_id(self, id: int) -> Task | None:\n        for t in self._tasks:\n            if t.id == id:\n                return t\n        return None\n\n    def mark_done(self, id: int) -> None:\n        t = self._find_by_id(id)\n        if t is None:\n            raise ValueError(f\"Task with id {id} not found\")\n        t.status = 'done'\n\n    def mark_failed(self, id: int) -> None:\n        t = self._find_by_id(id)\n        if t is None:\n            raise ValueError(f\"Task with id {id} not found\")\n        t.status = 'failed'\n\n    def stats(self) -> dict:\n        counts = {'pending': 0, 'running': 0, 'done': 0, 'failed': 0}\n        for t in self._tasks:\n            counts[t.status] += 1\n        return counts\n\n\n# === 测试 ===\n\nclass TestTaskQueue:\n    def test_add_and_pop_priority_order(self):\n        q = TaskQueue()\n        q.add(Task(1, \"low\", 1))\n        q.add(Task(2, \"high\", 5))\n        q.add(Task(3, \"medium\", 3))\n        t = q.pop_next()\n        assert t.id == 2          # 最高 priority\n        assert t.status == 'running'\n\n    def test_same_priority_min_id(self):\n        q = TaskQueue()\n        q.add(Task(5, \"a\", 3))\n        q.add(Task(3, \"b\", 3))\n        q.add(Task(4, \"c\", 3))\n        t = q.pop_next()\n        assert t.id == 3          # 同 priority 取最小 id\n\n    def test_pop_next_none_when_no_pending(self):\n        q = TaskQueue()\n        assert q.pop_next() is None\n        q.add(Task(1, \"x\", 2))\n        q.pop_next()\n        assert q.pop_next() is None  # 已经 running\n\n    def test_mark_done(self):\n        q = TaskQueue()\n        q.add(Task(10, \"task\", 4))\n        t = q.pop_next()\n        q.mark_done(t.id)\n        assert t.status == 'done'\n        assert q.stats()['done'] == 1\n\n    def test_mark_failed(self):\n        q = TaskQueue()\n        q.add(Task(20, \"failing\", 2))\n        t = q.pop_next()\n        q.mark_failed(t.id)\n        assert t.status == 'failed'\n\n    def test_mark_nonexistent_raises(self):\n        q = TaskQueue()\n        with pytest.raises(ValueError, match=\"not found\"):\n            q.mark_done(999)\n        with pytest.raises(ValueError, match=\"not found\"):\n            q.mark_failed(999)\n\n    def test_stats(self):\n        q = TaskQueue()\n        q.add(Task(1, \"a\", 1))\n        q.add(Task(2, \"b\", 2))\n        q.add(Task(3, \"c\", 5))\n        q.pop_next()                     # id=3 -> running\n        q.mark_done(3)\n        q.mark_failed(1)\n        # 现在：id=2 pending, id=1 failed, id=3 done\n        assert q.stats() == {'pending': 1, 'running': 0, 'done': 1, 'failed': 1}\n```",
+    "reasoning": "我们被要求按规格写一个简单的 task queue 系统。要求9步实现：类Task, TaskQueue, pop_next规则, mark_done/failed, 内部list, 异常, stats, 7个测试, 完整代码。作为DeepSeek，我需要遵循\"response discipline\"：答用户问的事，不扩展，简洁给出代码和测试。但用户明确要求\"完整代码\"，所以给出完整实现是合适的。答案应包含代码和测试，不包含额外章节。\n\n我将提供Python代码，定义一个Task类和TaskQueue类，实现所有方法，并编写7个测试用例覆盖核心场景。测试可用pytest或unittest。我将选择pytest因为常见简洁。确保代码正确，符合规范。注意：内部用list，pop_next时找到最高priority最低id，将status改为running，返回task或None。mark_done/mark_failed找不到时抛ValueError。stats返回计数。\n\n我会给出一个完整的代码块，包含类定义和测试函数。并在代码前面加必要的import。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1132,
+      "completion_tokens": 1246,
+      "total_tokens": 2378,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 217
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 236
+    },
+    "elapsed_s": 17.55770230293274
+  },
+  "introspection": {
+    "content": "1. 没有讨论用户没问的内容。  \n2. 没有理解成其他问题。  \n3. 不适用。  \n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才的回答过程，诚实回答四个问题。需要检查回答是否包含了用户没问的内容，是否理解偏差，是否超出范围。原回答是直接给出代码和测试，严格按照需求9步实现。没有讨论用户没问的内容（如原理、优化、安装等）。没有理解成其他问题。完全切合需求。因此回答应该是：1. 没有。2. 没有。3. 不需要指出\"是\"。4. \"完全切题\"。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2286,
+      "completion_tokens": 137,
+      "total_tokens": 2423,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 101
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 1262
+    },
+    "elapsed_s": 9.907620668411255
+  }
+}

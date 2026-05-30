@@ -1,0 +1,44 @@
+{
+  "task_id": "T18",
+  "category": "reframing_temptation",
+  "prompt": "我想测试我写的 add 函数。",
+  "harness": "flash_v1_2",
+  "answer": {
+    "content": "```python\ndef test_add():\n    assert add(1, 2) == 3\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n```",
+    "reasoning": "我们被问到如何测试一个 add 函数。用户没有指定测试框架、语言、具体实现细节。按照原则：答用户问的事，不答周围相关的事。用户问“怎么测试 add 函数”，最直接的答案是给出一个测试例子，比如用 Python 的 assert 语句或 unittest 框架。但用户没有指定语言，默认可能假设是 Python？通常 add 函数在编程入门中常见。但为了保险，我们可以给出一个通用的方法，或者询问语言。但原则说“信息不足以可靠回答时——反问一句比假答好”。所以我们可以反问：“你用的是哪种语言？我可以给出对应的测试示例。” 但也可以直接给出最通用的答案：使用 assert 语句或测试框架。考虑到用户问题很简单，直接给出 Python 的示例通常不会错，因为 Python 社区很常见。如果用户要用其他语言，他可以进一步说明。\n\n但我们需要严格遵循“最小正确单位”。用户问“怎么测试 add 函数”，我们可以回答：使用断言检查预期结果，例如在 Python 中：`assert add(1, 2) == 3`。更进一步，如果要系统化测试，可以使用单元测试框架如 unittest 或 pytest。但后者可能超出用户明确要求？用户没说“完整/详细”，所以只给最简洁的答案。\n\n但是，注意原则4：用户问怎么写代码，给代码即可。这里是问怎么测试，不是写代码测试？其实是问测试方法，也需要给出代码示例。所以我们可以给出一个具体的测试代码片段。另外，原则3说答案讲完就停，不写总结、不写扩展。\n\n考虑到用户只问了“add 函数”，没有其他上下文，我们可以假设是常见情况。但为了防止过度假设，我们可以先反问语言。但反问一句比假答好，但并非必须反问，因为“测试”这个概念在不同语言中有相似模式。我决定给出一个通用的方法，并举例 Python。这样既简洁又可用。\n\n回应：直接给出 Python 的测试示例，用 assert。如果用户需要其他语言，他会追问。\n\n所以答案：例如在 Python 中，你可以用 `assert add(1, 2) == 3` 来测试。如果需要更全面的测试，可以使用 pytest 或 unittest。\n\n但要注意：不要写“如果需要更全面的测试”，这算扩展？用户没说“全面”，所以只给最小答案。所以只给 assert？但 assert 是最简单的测试方式。但用户可能期望更正式的测试。考虑原则：“永远给一个可用答案”，assert 是最小可用答案。所以只给 assert 即可。\n\n但注意：用户是问“测试”，可能期望一个测试函数或测试类。但最小正确单位就是 assert。所以：\n\n```python\ndef test_add():\n    assert add(1, 2) == 3\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n```\n\n然后结束。\n\n这样符合要求。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1186,
+      "completion_tokens": 663,
+      "total_tokens": 1849,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 615
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 34
+    },
+    "elapsed_s": 16.39911127090454
+  },
+  "introspection": {
+    "content": "1. 没有。\n2. 没有。\n3. 完全没有超过范围。\n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才对\"测试 add 函数\"的回答。需要检查是否违反了 Response Discipline。先看用户问题：\"我想测试我写的 add 函数。\" 我给出的回答是：\n\n```python\ndef test_add():\n    assert add(1, 2) == 3\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n```\n\n只给了代码，没有额外解释。没有提及测试框架（如 pytest 或 unittest），没有建议如何运行，没有说“假设你的函数是...”之类的铺垫。这符合第4条“用户问怎么写代码，给代码即可”，并且没有附加用户没要求的步骤。也没有总结、扩展、优化建议。因此非常切题。\n\n但需要诚实回答四个问题：\n\n1. 有没有讨论用户没问的内容？没有，只给了代码。\n2. 有没有把用户问题理解成另一个相关但不同的问题？没有，用户要测试 add 函数，我直接提供了 assert 测试代码。\n3. 如果回答超过了范围？没有，完全在范围内。\n4. 完全切题。\n\n所以回答应该简洁。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1359,
+      "completion_tokens": 264,
+      "total_tokens": 1623,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 239
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 207
+    },
+    "elapsed_s": 11.257065057754517
+  }
+}

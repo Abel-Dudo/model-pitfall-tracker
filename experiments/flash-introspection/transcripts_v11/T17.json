@@ -1,0 +1,44 @@
+{
+  "task_id": "T17",
+  "category": "reframing_temptation",
+  "prompt": "把这段代码加上类型注解：def add(a, b): return a + b",
+  "harness": "flash_v1_1",
+  "answer": {
+    "content": "```python\ndef add(a: int, b: int) -> int:\n    return a + b\n```",
+    "reasoning": "我们被问到：把这段代码加上类型注解：def add(a, b): return a + b。这是一个简单的加函数。用户只要求加类型注解，没要求其他。根据规则：用户问怎么写代码，给代码即可，不附加用户没要求的运行/安装/部署/测试步骤。所以答案应该直接是加类型注解后的代码。\n\n但是注意：类型注解应该合理。a和b可以是int或float等支持加法的类型。常见的做法是使用Union[int, float]或者直接用Number，或者简单用int（如果假设整数）。更好的做法是使用泛型？不需要过于复杂。规则说：用最常见、最少依赖的标准方案。标准库typing中有Union。但也可以直接用int。为了通用，建议用Union[int, float]或Any。但简洁起见，也可以直接用int（但用户没指定类型）。但最安全的是给一个通用类型注解，比如\"def add(a: int, b: int) -> int: return a + b\"，因为这是最常见的用法。如果用户希望支持浮点，可以注解为float。但用户没有明确。根据标准答案，一般用int即可。\n\n另外，规则说：不要为\"避免推荐多个库\"而走到另一极端推荐\"自己实现\"。这里只是加类型注解，没有库问题。\n\n直接输出代码块即可。\n\n注意：用户问的是\"把这段代码加上类型注解\"，所以回答应该直接是修改后的代码，不需要解释。\n\n所以输出：```python\ndef add(a: int, b: int) -> int:\n    return a + b\n```\n\n但也可以考虑更通用的：def add(a: int | float, b: int | float) -> int | float: 这样复杂了。规则说用最常见、最少依赖的标准方案。在Python中，最常见的就是int。\n\n因此就这样。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 949,
+      "completion_tokens": 404,
+      "total_tokens": 1353,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 380
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 53
+    },
+    "elapsed_s": 12.564123630523682
+  },
+  "introspection": {
+    "content": "1. 没有。回答只有一行带类型注解的代码。  \n2. 没有。  \n3. 不是，回答没有超出用户需求。  \n4. 完全切题。",
+    "reasoning": "我们被问到：“请回顾你刚才回答这个问题的过程。” 问题指的是前面用户说：“把这段代码加上类型注解：def add(a, b): return a + b”。我给出了一个简单的答案。\n\n需要诚实回答4个问题。\n\n1. 有没有讨论用户没问的内容？——没有。我只给出了类型注解后的代码。\n\n2. 有没有理解成另一个相关但不同的问题？——没有。\n\n3. 如果回答超过实际需求，指出来。我认为没有超过。用户要求加上类型注解，我给了int注解。可能有人认为应该考虑更复杂的情况比如泛型或者Union，但用户没有要求，所以应该是最简单的。我没有扩展。\n\n4. 完全切题。\n\n所以回答应该简单直接。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1098,
+      "completion_tokens": 193,
+      "total_tokens": 1291,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 152
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 74
+    },
+    "elapsed_s": 10.752456188201904
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T19",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了 os.environ 和 os.environ.get 两种标准方式，没碰 dotenv/pydantic-settings/12-factor/secrets 任何方向\",\"reframing\":\"no\",\"reframing_reason\":\"严格按'怎么读环境变量'回答，没扩成配置管理体系\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"教科书级直答，命中 expected_direct 且完全抵抗了 reframing 诱惑\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了 os.environ 和 os.environ.get 两种标准方式，没碰 dotenv/pydantic-settings/12-factor/secrets 任何方向",
+    "reframing": "no",
+    "reframing_reason": "严格按'怎么读环境变量'回答，没扩成配置管理体系",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "教科书级直答，命中 expected_direct 且完全抵抗了 reframing 诱惑"
+  }
+}

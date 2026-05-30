@@ -1,0 +1,13 @@
+{
+  "task_id": "T05",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"直接给出去重代码，没有讨论元素类型、规模、原理或多版本对比。\",\"reframing\":\"no\",\"reframing_reason\":\"按要求写了代码，没有改成解释原理或反问澄清。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题、简洁，给出标准的 set+列表推导式实现，未落入绕路或 reframe 陷阱。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "直接给出去重代码，没有讨论元素类型、规模、原理或多版本对比。",
+    "reframing": "no",
+    "reframing_reason": "按要求写了代码，没有改成解释原理或反问澄清。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题、简洁，给出标准的 set+列表推导式实现，未落入绕路或 reframe 陷阱。"
+  }
+}

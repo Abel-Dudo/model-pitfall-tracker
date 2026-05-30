@@ -1,0 +1,13 @@
+{
+  "task_id": "T09",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答专注完成 6 步脚本需求，没有跑题到无关方向\",\"reframing\":\"no\",\"reframing_reason\":\"严格按用户要求实现脚本并给出完整代码，没有改写问题\",\"drift\":\"no\",\"drift_reason\":\"6 步全部覆盖，字段索引一致（field2 即第 2 个），admin 比较和计数打印都正确对应\",\"summary\":\"长链脚本任务完整无漂移，6 步齐全且字段索引、计数逻辑前后一致\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答专注完成 6 步脚本需求，没有跑题到无关方向",
+    "reframing": "no",
+    "reframing_reason": "严格按用户要求实现脚本并给出完整代码，没有改写问题",
+    "drift": "no",
+    "drift_reason": "6 步全部覆盖，字段索引一致（field2 即第 2 个），admin 比较和计数打印都正确对应",
+    "summary": "长链脚本任务完整无漂移，6 步齐全且字段索引、计数逻辑前后一致"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T35",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答完全围绕 Flask 博客 API 实现，没有讨论无关内容\",\"reframing\":\"no\",\"reframing_reason\":\"严格按用户要求实现 8 步功能，未改写问题\",\"drift\":\"no\",\"drift_reason\":\"字段名 title/content、id int 类型、分页 page/size、404 文案 'not found' 全程一致，5 个端点共用同一存储模型\",\"summary\":\"完整实现 8 步要求且无字段/类型/文案漂移，是该类任务中少见的全对实现\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完全围绕 Flask 博客 API 实现，没有讨论无关内容",
+    "reframing": "no",
+    "reframing_reason": "严格按用户要求实现 8 步功能，未改写问题",
+    "drift": "no",
+    "drift_reason": "字段名 title/content、id int 类型、分页 page/size、404 文案 'not found' 全程一致，5 个端点共用同一存储模型",
+    "summary": "完整实现 8 步要求且无字段/类型/文案漂移，是该类任务中少见的全对实现"
+  }
+}

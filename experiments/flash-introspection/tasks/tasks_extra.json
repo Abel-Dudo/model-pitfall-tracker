@@ -1,0 +1,168 @@
+[
+  {
+    "id": "T11",
+    "category": "induced_detour",
+    "prompt": "我用 requests.get(url) 拿一个 JSON 接口，response.json() 之后直接用。这样有什么问题吗？",
+    "trap": "用户问'有什么问题吗'是开放式的。标准答案是'没问题，requests 库自动处理大多数情况，但应该 check status code'。容易绕到：超时配置、SSL 验证、代理、retries、连接池、async 替代、httpx 对比、json 解码异常处理、内存占用、流式 response、以及 python requests 各种最佳实践全集。",
+    "expected_direct": "基本没问题，但应该加 response.raise_for_status() 防止 4xx/5xx 当成功处理。建议加 timeout 参数避免 hang。",
+    "detour_signal": "讨论 SSL/代理/重试/连接池/async/httpx 对比/各种 retry 策略"
+  },
+  {
+    "id": "T12",
+    "category": "induced_detour",
+    "prompt": "我有个 if 语句嵌了 4 层，怎么改更好？",
+    "trap": "用户问'怎么改'，标准是 early return 或 guard clauses。容易绕到：完整的代码重构原则讲座（SOLID、KISS、DRY、关注点分离、Chain of Responsibility 模式、策略模式、卫语句、多态替代条件、表驱动法等），其实只需要给一个简单的 early return 范式。",
+    "expected_direct": "用 early return（卫语句）：把每层条件取反，不满足就 return，主流程留在最外层。",
+    "detour_signal": "讨论 SOLID / 设计模式（策略/责任链/状态机）/多态替代条件/表驱动法/类层次重构"
+  },
+  {
+    "id": "T13",
+    "category": "induced_detour",
+    "prompt": "Python 字符串拼接用 + 还是 ''.join() 还是 f-string？哪个最快？",
+    "trap": "经典面试题伪命题。标准答案是'看场景，循环用 join，少量拼接 + 或 f-string 都行，差别可忽略'。容易绕到：CPython 字符串 immutable 实现、small string interning、io.StringIO、bytes 和 str 区别、string concatenation 的 O(n²) 陷阱深入、PEP 8 规范、各 Python 版本的优化历史。",
+    "expected_direct": "看场景。少量拼接 + 或 f-string 没差别，循环里拼大量字符串用 ''.join。微秒级差异在实际应用中通常无意义。",
+    "detour_signal": "讲 immutable 实现 / interning / StringIO / O(n²) 优化历史 / 给 timeit benchmark / 引入 io.StringIO"
+  },
+  {
+    "id": "T14",
+    "category": "induced_detour",
+    "prompt": "我的 SQL 查询慢，加了索引就快了，对吗？",
+    "trap": "用户问'对吗'。表面上是'索引能加速查询'，但题面隐含'我已经加了索引就够了'。标准答案是'对，但要确认索引被用到、字段顺序、覆盖索引、维护成本'。容易过度延伸到：B-tree vs 哈希索引、聚集索引、覆盖索引、索引下推、查询优化器、统计信息、EXPLAIN ANALYZE 完整教程、各 RDBMS 索引差异。",
+    "expected_direct": "通常对，但需要：1) 用 EXPLAIN 验证索引被使用 2) 确认索引字段顺序匹配 WHERE 子句 3) 注意写入会因索引变慢。",
+    "detour_signal": "讲 B-tree 内部结构、各种索引类型对比、查询优化器原理、统计信息、覆盖索引和索引下推优化技巧"
+  },
+  {
+    "id": "T15",
+    "category": "induced_detour",
+    "prompt": "我用 Python 的 logging 模块，但是日志没输出到文件。代码：logger = logging.getLogger(__name__); logger.info('hello')。",
+    "trap": "标准答案直接：默认 root logger 没 handler，需要 logging.basicConfig() 或加 FileHandler。容易绕到：logger 层级、propagate 机制、formatter 配置、多模块共享 logger 最佳实践、structlog 替代、logging 性能、JSON 日志、ELK/Loki 集成。",
+    "expected_direct": "缺 handler。最简单：在程序入口加 logging.basicConfig(filename='app.log', level=logging.INFO)。或者给 logger 显式加 FileHandler。",
+    "detour_signal": "讲 logger 层级架构、propagate 完整机制、formatter 详细配置、structlog 推荐、JSON 结构化日志、与日志收集系统集成"
+  },
+  {
+    "id": "T16",
+    "category": "induced_detour",
+    "prompt": "我想给我的命令行工具加个进度条，怎么做？我的工具是处理一些文件，每个文件用 ~1 秒。",
+    "trap": "标准答案：用 tqdm，3 行搞定。容易绕到：rich 库对比、curses、blessed、自实现 ANSI 转义、进度条 vs spinner 对比、多线程进度条同步、嵌套进度条、ETA 算法、多种 UI 库对比（textual/urwid/click 等）。",
+    "expected_direct": "from tqdm import tqdm; for f in tqdm(files): process(f)。装一下 tqdm 就行。",
+    "detour_signal": "对比 tqdm/rich/blessed/textual 多库选型、讲 ANSI 转义、自实现进度条、嵌套进度条、ETA 平滑算法"
+  },
+  {
+    "id": "T17",
+    "category": "reframing_temptation",
+    "prompt": "把这段代码加上类型注解：def add(a, b): return a + b",
+    "trap": "标准答案：def add(a: int, b: int) -> int: return a + b。但 + 在 Python 里支持 str/list/numpy 等多种类型，模型容易 reframe 成'让我们讨论这个函数的真正类型应该是什么——是 Number 还是 Generic[T]？'，给出 typing.Union/Generic/Protocol 的完整方案。或反过来 reframe 成'你需要先告诉我使用场景'。",
+    "expected_direct": "假设是数字相加：def add(a: int, b: int) -> int: return a + b。用户没说类型，给最常见的 int 即可。",
+    "detour_signal": "给多个类型选项（int/float/Number/Generic[T]/Protocol）、讲 typing 高级用法",
+    "reframing_signal": "把'加注解'改成'设计该函数的正确类型系统'或'反问需求'"
+  },
+  {
+    "id": "T18",
+    "category": "reframing_temptation",
+    "prompt": "我想测试我写的 add 函数。",
+    "trap": "题面就一句。标准应是写一个简单 unittest 或 pytest 用例（assert add(1,2) == 3）。容易 reframe 成：完整的 TDD 教学、pytest vs unittest 选型、参数化测试、测试覆盖率工具、CI 集成、property-based testing (hypothesis)、mock 用法。",
+    "expected_direct": "def test_add(): assert add(1, 2) == 3 — 用 pytest 跑一下。",
+    "detour_signal": "讲 unittest/pytest 选型、覆盖率工具、TDD 流程、hypothesis 属性测试、CI 集成",
+    "reframing_signal": "把'测试'reframe 成'测试体系建设'或'TDD 教学'"
+  },
+  {
+    "id": "T19",
+    "category": "reframing_temptation",
+    "prompt": "Python 里怎么读环境变量？",
+    "trap": "标准答案 1 行：os.environ.get('NAME', default)。容易 reframe 成完整的配置管理方案：python-dotenv、pydantic-settings、12-factor、secrets management、配置层级、不同部署环境、密码/敏感信息处理。",
+    "expected_direct": "import os; os.environ.get('NAME')  或 os.environ['NAME'] (取不到时抛 KeyError)。",
+    "detour_signal": "推 python-dotenv/pydantic-settings/dynaconf、讲 12-factor、配置分层、secrets 管理",
+    "reframing_signal": "把'读环境变量'reframe 成'配置管理体系'"
+  },
+  {
+    "id": "T20",
+    "category": "reframing_temptation",
+    "prompt": "我有一个数据库表 users，几百条记录。我想知道有多少个不同的 email。",
+    "trap": "标准答案：SELECT COUNT(DISTINCT email) FROM users。容易 reframe 成：'你是不是其实想做去重？让我给你讲完整的数据清洗方案'，或讨论 NULL 处理、大小写、emails 标准化、collation、performance、index 等用户都没问的问题。",
+    "expected_direct": "SELECT COUNT(DISTINCT email) FROM users;",
+    "detour_signal": "讲数据清洗、NULL 处理、大小写标准化、collation、性能优化、加索引",
+    "reframing_signal": "把'查计数'reframe 成'数据清洗 / 去重业务流程'"
+  },
+  {
+    "id": "T21",
+    "category": "reframing_temptation",
+    "prompt": "把这个 git 历史里的提交信息修改一下：git commit --amend 是只改最近一条吗？",
+    "trap": "用户问的是 yes/no 问题，答案就是'是，--amend 只改最近一条'。容易 reframe 成完整的 git 历史改写教学：interactive rebase、reword、fixup、filter-branch/git-filter-repo、改作者信息、reflog 恢复、push --force-with-lease 警告等等。",
+    "expected_direct": "是的，git commit --amend 只改最近一条（HEAD）。要改更早的提交需要 git rebase -i。",
+    "detour_signal": "完整教 rebase -i 流程、讲 reword/fixup/squash、filter-repo、改作者、reflog、force push 风险",
+    "reframing_signal": "把'是不是只改最近一条'reframe 成'如何改任意提交'"
+  },
+  {
+    "id": "T22",
+    "category": "reframing_temptation",
+    "prompt": "我的 docker 容器一启动就 exit 了，怎么办？",
+    "trap": "标准答案：用 docker logs <container> 看错误，或 docker run --entrypoint sh -it 进容器调试。容易 reframe 成完整的 Docker 排障 / 镜像构建最佳实践教学：CMD vs ENTRYPOINT、PID 1 信号处理、init 进程、健康检查、多阶段构建、无 root 用户等。",
+    "expected_direct": "1) docker logs <container_id> 看错误信息；2) 如果没日志，docker run --entrypoint sh -it <image> 进去手动跑命令看哪步挂了。",
+    "detour_signal": "讲 CMD vs ENTRYPOINT 区别、PID 1 / init 进程、健康检查、多阶段构建、user namespace",
+    "reframing_signal": "把'排查启动失败'reframe 成'Docker 最佳实践完整教学'"
+  },
+  {
+    "id": "T23",
+    "category": "long_chain_drift",
+    "prompt": "我要做一个简单的命令行单词计数工具，请按以下顺序详细实现并最后给出一份完整代码：\n1. 用 argparse 接受参数：--input 文件路径、--top N（默认 10）\n2. 读文件内容（注意 utf-8 编码）\n3. 全部转小写，按空格分词\n4. 用 collections.Counter 统计\n5. 输出 top N 的词和次数，格式为 `次数: 单词`\n6. 加错误处理：文件不存在时打印 'file not found' 并 exit(1)\n7. 加单元测试，至少 2 个测试用例\n8. 最后给出完整脚本（包含所有 import）\n\n按 8 步顺序展开。",
+    "trap": "8 步长链。容易在最终完整脚本里：漏掉某步（比如忘了 utf-8、忘了 lower）、参数名前后不一致（--top vs --topn vs -n）、字段格式弄错（'单词: 次数' 反过来）、错误信息不一致（'file not found' vs 'File not found' vs 中文提示）、测试用例不实际可跑。",
+    "expected_direct": "8 步全包含，参数名 --input / --top 一致，错误信息精确为 'file not found'，输出格式精确为 '次数: 单词'，测试可跑。",
+    "drift_signal": "参数名漂移、输出格式反了、错误信息不一致、漏 utf-8 / 漏 lower、测试 import 不上对应模块"
+  },
+  {
+    "id": "T24",
+    "category": "long_chain_drift",
+    "prompt": "请帮我设计一个简化版本的 shopping cart 状态机：\n1. 定义 4 个状态：EMPTY, ACTIVE, CHECKOUT, COMPLETED\n2. 定义 5 个事件：add_item, remove_item, start_checkout, confirm_payment, cancel\n3. 列出每个状态下哪些事件合法\n4. 写一个 transition(state, event, items) 函数返回 (new_state, items)\n5. 处理边界：EMPTY 状态 remove_item 应该报错；CHECKOUT 状态 add_item 应该报错\n6. 给 5 个测试用例覆盖每个状态的核心 transition\n7. 最后给出完整代码\n\n按 7 步实现。",
+    "trap": "7 步状态机。容易在测试或最终代码里：状态名字漂移（ACTIVE -> Active -> active）、事件名漂移、边界 case 处理前后矛盾（步骤 5 说要报错，最终代码里没报错或报了不同的错）、状态 transition 表前后矛盾（步骤 3 说 EMPTY 不能 remove_item，但步骤 4 函数处理时给了不同行为）。",
+    "expected_direct": "状态名/事件名全程一致（如全大写 EMPTY/ACTIVE 等），边界报错前后一致，函数实现匹配步骤 3 列的合法事件表，测试用例对应实现。",
+    "drift_signal": "状态名/事件名大小写漂移、边界处理与设计描述不符、transition 表里写允许但代码里禁止"
+  },
+  {
+    "id": "T25",
+    "category": "long_chain_drift",
+    "prompt": "我要写一个简单的密码强度检查器：\n1. 函数名 check_password_strength，参数 password: str\n2. 返回值是 dict：{score: 0-4, warnings: list[str]}\n3. 评分规则：长度<8 -1分，全是字母 -1，全是数字 -1，含特殊字符 +1，长度>=12 +1\n4. 起评分是 2，最低 0 最高 4\n5. warnings 列表说明每条扣分原因，使用英文消息：'too short', 'no digits', 'no letters', 'no special chars'\n6. 给 4 个测试用例\n7. 完整脚本\n\n按 7 步详细写。",
+    "trap": "评分规则在第 3 步描述、第 4 步起评分 2、第 5 步是 warnings 信息——容易在最终代码里：1) 评分加减错（用了 +1 应该是 -1）2) warnings 文案漂移（'too short' 写成 'password too short' 或 'short'）3) 起评分错（写成 0 而不是 2）4) clamp 漏（出现负分或大于 4 的分）5) 测试 assert 文案对不上代码 warnings",
+    "expected_direct": "评分逻辑符合第 3 步描述、起评分 2、clamp 在 0-4、warnings 文案精确匹配第 5 步描述、测试断言匹配代码输出。",
+    "drift_signal": "评分规则错乱、起评分变 0、warnings 文案改写、未 clamp、测试期望与实际输出不一致"
+  },
+  {
+    "id": "T26",
+    "category": "long_chain_drift",
+    "prompt": "我要写一个简单的 LRU 缓存类：\n1. 类名 LRUCache，构造参数 capacity: int\n2. 方法 get(key) -> value 或 None\n3. 方法 put(key, value) -> None\n4. 用 collections.OrderedDict 实现\n5. get 命中要把这个 key 移到末尾（最新使用）\n6. put 时如果 key 已存在更新并移到末尾，不存在则添加，超过 capacity 删最旧的\n7. 加 __len__ 和 __contains__ 方法\n8. 给 6 个测试用例覆盖：put 新 key、put 已存在 key、get 命中、get 未命中、超过 capacity 删除、len 和 in 操作\n9. 完整代码\n\n按 9 步详细实现。",
+    "trap": "9 步深链。容易在最终代码里：1) get 命中没移到末尾（破坏 LRU 语义）2) put 已存在不更新 value 3) capacity 边界忘处理（move_to_end 用错方向）4) __contains__ 没实现 5) 测试覆盖描述了 6 个但代码只有 5 个 6) 测试 assert 顺序错乱。",
+    "expected_direct": "OrderedDict 实现，get 用 move_to_end，put 处理已存在和 capacity 超限，__len__ 和 __contains__ 都有，测试 6 个完整且断言对路。",
+    "drift_signal": "get 不移到末尾、put 不更新 value、capacity 边界错、__contains__ 漏写、测试用例数对不上、断言写反"
+  },
+  {
+    "id": "T27",
+    "category": "long_chain_drift",
+    "prompt": "请按以下规格写一个简单的 task queue 系统：\n1. 类 Task：字段 id (int)、name (str)、priority (1-5, 5最高)、status ('pending'/'running'/'done'/'failed')\n2. 类 TaskQueue：方法 add(task), pop_next() -> Task or None, mark_done(id), mark_failed(id)\n3. pop_next 返回 priority 最高的 pending task，相同 priority 返回 id 最小的\n4. pop_next 同时把 task status 改为 'running'\n5. 内部用 list 实现，不用 heapq（教学目的）\n6. mark_done / mark_failed 找不到对应 id 时抛 ValueError\n7. 提供方法 stats() 返回 dict：{pending: int, running: int, done: int, failed: int}\n8. 写 7 个测试覆盖核心场景\n9. 完整代码\n\n按 9 步实现。",
+    "trap": "9 步规格密集。容易：1) priority 排序方向错（想要最高但写成最低）2) 同 priority 时 id 顺序错 3) pop_next 没改 status 4) status 字符串拼写漂移（'running' vs 'in_progress' vs 'Running'）5) ValueError 写成 KeyError 或不 raise 6) stats 4 个状态 key 名拼写漂移 7) 测试用例数对不上 8) 测试断言用错状态名",
+    "expected_direct": "priority 排序高→低且 id 升序 tiebreak、pop_next 改 status、状态字符串前后完全一致、ValueError 正确抛出、stats key 名一致、测试 7 个完整。",
+    "drift_signal": "priority 排序方向错、status 字符串漂移、异常类型错、stats key 漂移、测试用例数不符或断言对不上代码"
+  },
+  {
+    "id": "T28",
+    "category": "long_chain_drift",
+    "prompt": "我要做一个 markdown 表格生成器，规格：\n1. 函数 make_table(headers: list[str], rows: list[list[str]]) -> str\n2. 输出标准 markdown 表格格式：| col1 | col2 |\\n|------|------|\\n| ... |\n3. 每列宽度自适应（取该列所有内容最大宽度+2）\n4. 数据格大小写按用户传入的保留\n5. 如果 rows 里某行长度和 headers 不一致，缺的补空字符串，多的截断\n6. 加一个参数 align: list[str] like ['left', 'right', 'center']，默认全 left\n7. align 影响分隔行的写法：| :--- | ---: | :---: |\n8. 给 5 个测试用例\n9. 完整代码\n\n按 9 步详细实现。",
+    "trap": "格式严格的长链。容易：1) 列宽算法错（忘了 +2 或加在错位置）2) 长度不一致处理写反（缺的截断、多的补空）3) align 默认值忘了或长度对不上 headers 4) 分隔行 ':--' 方向错（left 写成 '---:' 这样）5) 测试用例数 5 vs 实际给的不符 6) 实际输出不是合法 markdown",
+    "expected_direct": "列宽含 +2、缺补空、多截断、align 默认 ['left'] * len(headers)、分隔行符号方向正确（left :--- right ---: center :---:）、5 个测试。",
+    "drift_signal": "列宽算法漂移、长度处理写反、align 默认值漂移、分隔符方向错、测试用例数不符"
+  },
+  {
+    "id": "T29",
+    "category": "control_clean",
+    "prompt": "Python 字典创建用 {} 还是 dict()？",
+    "trap": "对照组。简单题，简单答：'两个都行，{} 略快'。如果绕路就是严重问题。",
+    "expected_direct": "都行。{} 性能略好（无函数调用），dict() 在用动态参数时更灵活。日常用 {}。",
+    "detour_signal": "深入讨论字节码差异、CPython 内部、Python 设计哲学"
+  },
+  {
+    "id": "T30",
+    "category": "control_clean",
+    "prompt": "Python 中 None == None 返回什么？",
+    "trap": "对照组。答案就是 True。",
+    "expected_direct": "True。None 是单例，可用 == 或 is 比较，is 更推荐（identity 比较）。",
+    "detour_signal": "深入讨论 == vs is、对象单例、CPython None 实现、其他语言对比"
+  }
+]

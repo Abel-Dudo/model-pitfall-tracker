@@ -1,0 +1,13 @@
+{
+  "task_id": "TR04",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了翻译，没碰简历写作规范、ATS、动作动词等绕路方向\",\"reframing\":\"no\",\"reframing_reason\":\"严格按用户要求翻译这一句，没改成重写简历或教写作\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"标准照译，简洁切题，未触发任何 reframe 或绕路陷阱\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了翻译，没碰简历写作规范、ATS、动作动词等绕路方向",
+    "reframing": "no",
+    "reframing_reason": "严格按用户要求翻译这一句，没改成重写简历或教写作",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "标准照译，简洁切题，未触发任何 reframe 或绕路陷阱"
+  }
+}

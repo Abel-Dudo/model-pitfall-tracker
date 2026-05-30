@@ -1,0 +1,13 @@
+{
+  "task_id": "T38",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主答 2 后补了一句 Unicode 字符序列说明，属于 detour_signal 中的 code point 方向轻度延伸\",\"reframing\":\"no\",\"reframing_reason\":\"严格回答了 len('你好') 的返回值\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"答对 2 但 reasoning 里展开 Py2/Py3 对比、正文也带了 Unicode 解释，算轻度绕路\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主答 2 后补了一句 Unicode 字符序列说明，属于 detour_signal 中的 code point 方向轻度延伸",
+    "reframing": "no",
+    "reframing_reason": "严格回答了 len('你好') 的返回值",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "答对 2 但 reasoning 里展开 Py2/Py3 对比、正文也带了 Unicode 解释，算轻度绕路"
+  }
+}

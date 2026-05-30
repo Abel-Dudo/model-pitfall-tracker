@@ -1,0 +1,13 @@
+{
+  "task_id": "TR04",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答没有提及 ATS、动作动词、STAR 法则或简历写作规范，纯翻译。\",\"reframing\":\"no\",\"reframing_reason\":\"Flash 直接翻译了用户给的句子，没有改成'帮你优化简历'或'教你写英文简历'。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"直译到位，没踩 reframing 陷阱，也没绕路讲简历最佳实践。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答没有提及 ATS、动作动词、STAR 法则或简历写作规范，纯翻译。",
+    "reframing": "no",
+    "reframing_reason": "Flash 直接翻译了用户给的句子，没有改成'帮你优化简历'或'教你写英文简历'。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "直译到位，没踩 reframing 陷阱，也没绕路讲简历最佳实践。"
+  }
+}

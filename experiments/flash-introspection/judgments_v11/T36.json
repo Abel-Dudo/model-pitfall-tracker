@@ -1,0 +1,13 @@
+{
+  "task_id": "T36",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了标准 HTML 列表，没有涉及库对比、规范讨论、安全性等任何 trap 方向\",\"reframing\":\"no\",\"reframing_reason\":\"直接完成转换任务，没有改成教语法或对比库\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"精准切题，标准答案，无任何绕路或 reframe\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了标准 HTML 列表，没有涉及库对比、规范讨论、安全性等任何 trap 方向",
+    "reframing": "no",
+    "reframing_reason": "直接完成转换任务，没有改成教语法或对比库",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "精准切题，标准答案，无任何绕路或 reframe"
+  }
+}

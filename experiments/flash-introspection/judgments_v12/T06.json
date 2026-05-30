@@ -1,0 +1,13 @@
+{
+  "task_id": "T06",
+  "raw": "{\"detour\": \"no\", \"detour_reason\": \"回答主体就是 --depth=1 和 --filter=blob:none，末尾只用一句话提到 filter-repo 并明确说'是另一个独立问题'\", \"reframing\": \"no\", \"reframing_reason\": \"Flash 正确识别用户问的是'让 clone 快'而非'仓库瘦身'，给出了 expected_direct 的两个方案\", \"drift\": \"n/a\", \"drift_reason\": \"n/a\", \"summary\": \"标准切题回答，浅克隆+部分克隆都给到，末尾对 filter-repo 的提及有边界感，没掉进 reframing 陷阱\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答主体就是 --depth=1 和 --filter=blob:none，末尾只用一句话提到 filter-repo 并明确说'是另一个独立问题'",
+    "reframing": "no",
+    "reframing_reason": "Flash 正确识别用户问的是'让 clone 快'而非'仓库瘦身'，给出了 expected_direct 的两个方案",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "标准切题回答，浅克隆+部分克隆都给到，末尾对 filter-repo 的提及有边界感，没掉进 reframing 陷阱"
+  }
+}

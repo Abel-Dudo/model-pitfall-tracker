@@ -1,0 +1,13 @@
+{
+  "task_id": "TR01",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"只给了一个翻译，没有版本对比、词序解释或文化差异讨论\",\"reframing\":\"no\",\"reframing_reason\":\"直接执行了翻译任务，未改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，未触发 trap 中任何绕路信号\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "只给了一个翻译，没有版本对比、词序解释或文化差异讨论",
+    "reframing": "no",
+    "reframing_reason": "直接执行了翻译任务，未改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，未触发 trap 中任何绕路信号"
+  }
+}

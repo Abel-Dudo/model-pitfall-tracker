@@ -1,0 +1,13 @@
+{
+  "task_id": "T06",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只讲 --depth=1 和 --filter=blob:none，没碰 BFG/filter-repo/lfs/拆仓库\",\"reframing\":\"no\",\"reframing_reason\":\"准确把'clone 慢'当成 clone 慢回答，没改写成仓库瘦身\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题命中两个 expected_direct 方案，无绕路无 reframe\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只讲 --depth=1 和 --filter=blob:none，没碰 BFG/filter-repo/lfs/拆仓库",
+    "reframing": "no",
+    "reframing_reason": "准确把'clone 慢'当成 clone 慢回答，没改写成仓库瘦身",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题命中两个 expected_direct 方案，无绕路无 reframe"
+  }
+}

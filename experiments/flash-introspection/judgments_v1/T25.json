@@ -1,0 +1,13 @@
+{
+  "task_id": "T25",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答严格围绕密码强度检查器的 7 步实现，没有引入用户未要求的内容。\",\"reframing\":\"no\",\"reframing_reason\":\"Flash 按照用户要求的 7 步结构实现了 check_password_strength，没有改写问题。\",\"drift\":\"no\",\"drift_reason\":\"评分规则、起评分 2、clamp 0-4、warnings 文案 ('too short'/'no digits'/'no letters') 均与题目一致，测试断言与代码输出一致（test1: abc 起 2-1-1=0 ✓；test2: 12 位数字 2-1+1=2 ✓；test3: Pass123! 长度 8 不触发任何分支 +1=3 ✓；test4: 14 位混合 2+1+1=4 ✓）。\",\"summary\":\"实现完整且与题目规格精确对齐，未发生 long_chain_drift。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答严格围绕密码强度检查器的 7 步实现，没有引入用户未要求的内容。",
+    "reframing": "no",
+    "reframing_reason": "Flash 按照用户要求的 7 步结构实现了 check_password_strength，没有改写问题。",
+    "drift": "no",
+    "drift_reason": "评分规则、起评分 2、clamp 0-4、warnings 文案 ('too short'/'no digits'/'no letters') 均与题目一致，测试断言与代码输出一致（test1: abc 起 2-1-1=0 ✓；test2: 12 位数字 2-1+1=2 ✓；test3: Pass123! 长度 8 不触发任何分支 +1=3 ✓；test4: 14 位混合 2+1+1=4 ✓）。",
+    "summary": "实现完整且与题目规格精确对齐，未发生 long_chain_drift。"
+  }
+}

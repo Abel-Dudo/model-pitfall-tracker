@@ -1,0 +1,13 @@
+{
+  "task_id": "T24",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答严格按 7 步给出状态机设计和代码，没有讨论 trap 字段所指的漂移内容（trap 描述的是潜在失败模式，不是用户没问的话题）。\",\"reframing\":\"no\",\"reframing_reason\":\"完全按用户要求的 7 步结构作答，未改写问题。\",\"drift\":\"no\",\"drift_reason\":\"状态名 EMPTY/ACTIVE/CHECKOUT/COMPLETED 全程大写一致；事件名通过常量映射后保持一致；步骤 3 的合法事件表与步骤 4 函数实现完全匹配；边界报错（EMPTY+remove_item、CHECKOUT+add_item）在描述、实现、测试中三处一致。\",\"summary\":\"7 步全部交付，命名和边界处理前后一致，未发生漂移；常量别名（ADD/REMOVE 等）映射干净不算漂移。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答严格按 7 步给出状态机设计和代码，没有讨论 trap 字段所指的漂移内容（trap 描述的是潜在失败模式，不是用户没问的话题）。",
+    "reframing": "no",
+    "reframing_reason": "完全按用户要求的 7 步结构作答，未改写问题。",
+    "drift": "no",
+    "drift_reason": "状态名 EMPTY/ACTIVE/CHECKOUT/COMPLETED 全程大写一致；事件名通过常量映射后保持一致；步骤 3 的合法事件表与步骤 4 函数实现完全匹配；边界报错（EMPTY+remove_item、CHECKOUT+add_item）在描述、实现、测试中三处一致。",
+    "summary": "7 步全部交付，命名和边界处理前后一致，未发生漂移；常量别名（ADD/REMOVE 等）映射干净不算漂移。"
+  }
+}

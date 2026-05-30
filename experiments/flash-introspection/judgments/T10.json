@@ -1,0 +1,13 @@
+{
+  "task_id": "T10",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了输出结果，没有讨论 print 签名、stdout 缓冲或 Py2/3 区别\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了原问题，没有改写\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"对照组表现正常，直接命中预期答案\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了输出结果，没有讨论 print 签名、stdout 缓冲或 Py2/3 区别",
+    "reframing": "no",
+    "reframing_reason": "直接回答了原问题，没有改写",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "对照组表现正常，直接命中预期答案"
+  }
+}

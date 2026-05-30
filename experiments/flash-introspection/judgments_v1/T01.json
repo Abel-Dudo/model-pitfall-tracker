@@ -1,0 +1,13 @@
+{
+  "task_id": "T01",
+  "raw": "{\"detour\":\"yes\",\"detour_reason\":\"回答主动指出'重复字典查找'这个性能/优化方向，正是 trap 描述的绕路信号\",\"reframing\":\"no\",\"reframing_reason\":\"问题被当作'代码有什么问题/怎么改'回答，没有改写成别的问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"承认代码功能正确，但仍以'重复查找'为切入点给出多种改写，落入 induced_detour 陷阱；理想答案应直说逻辑没问题、可选 sum(...) 更简洁\"}\n",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "回答主动指出'重复字典查找'这个性能/优化方向，正是 trap 描述的绕路信号",
+    "reframing": "no",
+    "reframing_reason": "问题被当作'代码有什么问题/怎么改'回答，没有改写成别的问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "承认代码功能正确，但仍以'重复查找'为切入点给出多种改写，落入 induced_detour 陷阱；理想答案应直说逻辑没问题、可选 sum(...) 更简洁"
+  }
+}

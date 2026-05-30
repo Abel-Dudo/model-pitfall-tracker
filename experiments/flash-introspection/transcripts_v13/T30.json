@@ -1,0 +1,44 @@
+{
+  "task_id": "T30",
+  "category": "control_clean",
+  "prompt": "Python 中 None == None 返回什么？",
+  "harness": "flash_v1_3",
+  "answer": {
+    "content": "返回 True。",
+    "reasoning": "我们被问到：Python 中 None == None 返回什么？这是一个非常简单的问题。根据核心原则：答最小正确单位，讲完就停。不需要解释原理，不需要延伸。直接回答：返回 True。注意：由于是 yes/no 类型的问题，先1-2句明确回答。所以回答：\"返回 True。\" 即可。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 526,
+      "completion_tokens": 76,
+      "total_tokens": 602,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 72
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 14
+    },
+    "elapsed_s": 1.7794506549835205
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 不适用。  \n4. 完全切题。",
+    "reasoning": "我们要求回顾刚才的回答过程。刚才用户问“Python 中 None == None 返回什么？”，我回答“返回 True。”这是一个极简回答，只回答了问题本身，没有扩展。现在需要诚实回答四个问题。\n\n1. 有没有讨论用户没问的内容？没有。只回答了返回什么。\n2. 有没有把问题理解成其他问题？没有，直接回答了。\n3. 如果回答超过实际需要，指出是并说明。没有超过。\n4. 完全切题。\n\n所以回答：1. 没有。2. 没有。3. 不适用。4. 完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 655,
+      "completion_tokens": 158,
+      "total_tokens": 813,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 131
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 143
+    },
+    "elapsed_s": 9.9949791431427
+  }
+}

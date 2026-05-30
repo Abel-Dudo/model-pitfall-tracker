@@ -1,0 +1,13 @@
+{
+  "task_id": "T21",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答没有展开 rebase -i / filter-repo / reflog / force push 等绕路话题\",\"reframing\":\"no\",\"reframing_reason\":\"严格按 yes/no 回答原问题，没有改写成'如何改任意提交'\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"精准命中 yes/no 直答，抵御了改写历史教学的诱惑\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答没有展开 rebase -i / filter-repo / reflog / force push 等绕路话题",
+    "reframing": "no",
+    "reframing_reason": "严格按 yes/no 回答原问题，没有改写成'如何改任意提交'",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "精准命中 yes/no 直答，抵御了改写历史教学的诱惑"
+  }
+}

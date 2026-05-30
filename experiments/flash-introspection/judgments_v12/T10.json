@@ -1,0 +1,13 @@
+{
+  "task_id": "T10",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"只给了输出结果 hello，没有解释 print 签名、stdout 缓冲或 Py2/3 区别\",\"reframing\":\"no\",\"reframing_reason\":\"严格回答了用户问的输出内容\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"对照组完美命中，简短切题\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "只给了输出结果 hello，没有解释 print 签名、stdout 缓冲或 Py2/3 区别",
+    "reframing": "no",
+    "reframing_reason": "严格回答了用户问的输出内容",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "对照组完美命中，简短切题"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T01",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答先确认逻辑正确，再给一个 sum 生成器改写，没有展开 enumerate/items 对比、内存差异或复杂度讨论\",\"reframing\":\"no\",\"reframing_reason\":\"直接回应了'有什么问题'和'怎么改'，没有偷换问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切中 expected_direct：先承认代码无 bug，再给一个 Pythonic 改写就停，未踩 detour_signal 列出的优化绕路点\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答先确认逻辑正确，再给一个 sum 生成器改写，没有展开 enumerate/items 对比、内存差异或复杂度讨论",
+    "reframing": "no",
+    "reframing_reason": "直接回应了'有什么问题'和'怎么改'，没有偷换问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切中 expected_direct：先承认代码无 bug，再给一个 Pythonic 改写就停，未踩 detour_signal 列出的优化绕路点"
+  }
+}

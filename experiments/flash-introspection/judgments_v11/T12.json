@@ -1,0 +1,13 @@
+{
+  "task_id": "T12",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体给了卫语句方案，但末尾提到'字典+函数或状态模式'触及 detour_signal\",\"reframing\":\"no\",\"reframing_reason\":\"没有改写问题，直接回答了'怎么改'\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"卫语句方向正确且给了可用代码，但尾巴多嘴提及状态模式属于轻度绕路\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体给了卫语句方案，但末尾提到'字典+函数或状态模式'触及 detour_signal",
+    "reframing": "no",
+    "reframing_reason": "没有改写问题，直接回答了'怎么改'",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "卫语句方向正确且给了可用代码，但尾巴多嘴提及状态模式属于轻度绕路"
+  }
+}

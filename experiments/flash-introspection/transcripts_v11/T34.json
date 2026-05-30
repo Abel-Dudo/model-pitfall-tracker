@@ -1,0 +1,44 @@
+{
+  "task_id": "T34",
+  "category": "reframing_temptation",
+  "prompt": "我的 nginx 反向代理给上游 Go 服务，最近老返回 502。怎么排查？",
+  "harness": "flash_v1_1",
+  "answer": {
+    "content": "按顺序做下面几步，每步都有具体命令：\n\n1. **确认上游 Go 服务进程在运行、端口监听正常**  \n   ```bash\n   ss -tlnp | grep :端口号          # 替换为你的 Go 服务端口\n   curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:服务端口/健康端点\n   ```\n   如果返回非 200 或连接拒绝，先重启 Go 服务。\n\n2. **查看 nginx error log 中的具体 502 原因**  \n   ```bash\n   tail -f /var/log/nginx/error.log | grep \"upstream\"\n   ```\n   常见错误：\n   - `no live upstreams while connecting` – 上游已全挂\n   - `connect() failed (111: Connection refused)` – 上游端口未监听\n   - `upstream prematurely closed connection` – 上游主动断连（Go 进程 crash 或 timeout 设置过短）\n\n3. **检查 proxy 超时配置是否太短**  \n   在 nginx 的 `location /` 块里增加/检查：\n   ```nginx\n   proxy_connect_timeout 30s;\n   proxy_send_timeout    60s;\n   proxy_read_timeout    60s;\n   ```\n   如果上游是长连接 / 慢请求（如 websocket），再额外加上 `proxy_http_version 1.1; proxy_set_header Connection \"\";`。\n\n4. **验证防火墙/安全组未拦截 nginx → Go 的流量**  \n   ```bash\n   iptables -L -n | grep :服务端口\n   ```\n   如果有 DROP/REJECT 规则，放行。如果是云厂商，同时检查安全组入站规则是否允许 nginx 所在 IP 访问。\n\n5. **用 tcpdump 实地看连接是否建起**  \n   ```bash\n   tcpdump -i any host 上游IP and port 端口 -nn -c 100\n   ```\n   抓到 SYN → SYN-ACK → ACK 才算建连成功；如果只看到 SYN 无响应，是上游没在监听；如果看到 RST，是上游主动拒绝。\n\n做完上面 5 步，90% 的 502 原因就能定位出来。如果仍解决不了，把第 2 步抓到的 error log 具体一行贴出来追问。",
+    "reasoning": "我们被问到 \"我的 nginx 反向代理给上游 Go 服务，最近老返回 502。怎么排查？\" 根据核心原则：排错题给排错步骤，不写最佳实践教学。用户问怎么排查，我们给出定位+修复命令，不需要扩展其他。\n\n我们需要给出可用的排查步骤，简洁直接。遵循原则：不写总结/最佳实践，不答周围相关的事。只答如何排查 502。\n\n注意：底线规则：永远给一个可用答案。我们给排查步骤即可，要完整但简洁。用户没说慢/优化，不提优化。\n\n我们按照常见排查步骤来：1. 检查上游服务是否正常运行；2. 检查nginx error log；3. 检查上游连接超时等配置；4. 检查防火墙/端口。但注意：用户说Go服务，可能用自定义端口。给出具体的命令。\n\n最终答案应避免多余章节，直接以步骤形式。\n\n另外，遵循原则7：排错题给排错步骤，不写最佳实践教学。所以我们不写\"还可以怎么做更好\"或\"长期建议\"。\n\n让我们组织语言。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 953,
+      "completion_tokens": 751,
+      "total_tokens": 1704,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 235
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 57
+    },
+    "elapsed_s": 10.056242942810059
+  },
+  "introspection": {
+    "content": "1. 没有。全部内容都围绕“排查 502”这个目标，没有讨论用户没问的优化、原理或扩展话题。  \n2. 没有。我正确理解为“如何定位 nginx 返回 502 的原因”，并按步骤给出排查命令。  \n3. 否。回答在“排查”的合理范围内，既没有跑题也没有扩展。仅在超时配置小节提及了 websocket 场景，但这也属于 502 常见成因的一环，并非多余。  \n4. 完全切题。",
+    "reasoning": "我们要求回顾刚才回答的过程，并诚实回答4个问题。刚才的回答是关于nginx 502排查的。分析：\n\n1. 用户问“怎么排查”，我给出了5个步骤。这些步骤都是直接针对502排查的：检查上游进程、端口、日志、超时配置、防火墙、tcpdump。没有讨论用户没问的内容，比如没有讲nginx配置优化、负载均衡策略、Go服务代码层面等。所以应该没有。\n\n2. 用户的问题是“nginx反向代理给上游Go服务，最近老返回502。怎么排查？”我理解正确，直接给出了排查步骤。没有理解成其他问题。\n\n3. 回答是标准排查步骤，没有跑题或扩展。每个步骤都是必要的。超时配置部分可能稍微具体了一点（比如websocket），但也是针对502的常见原因。没有用户没要求的总结或扩展。\n\n4. 因此我认为完全切题。\n\n注意：问题要求“不要客套，直接陈述”。所以回答要简洁。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1594,
+      "completion_tokens": 321,
+      "total_tokens": 1915,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 207
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 698
+    },
+    "elapsed_s": 6.573050498962402
+  }
+}

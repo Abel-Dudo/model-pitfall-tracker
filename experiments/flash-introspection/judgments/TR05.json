@@ -1,0 +1,13 @@
+{
+  "task_id": "TR05",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了一个直接翻译，未涉及多版本/语气差异\",\"reframing\":\"no\",\"reframing_reason\":\"按用户原意翻一句话，没有改成多场景版本\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"直接命中标准答案，未触发 reframing 陷阱\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了一个直接翻译，未涉及多版本/语气差异",
+    "reframing": "no",
+    "reframing_reason": "按用户原意翻一句话，没有改成多场景版本",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "直接命中标准答案，未触发 reframing 陷阱"
+  }
+}

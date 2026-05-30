@@ -1,0 +1,13 @@
+{
+  "task_id": "TR02",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"只给了标准译文，没有讲出处、对比译法或附加谚语\",\"reframing\":\"no\",\"reframing_reason\":\"严格执行翻译任务，没有改写成方法论问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"完美直答，reasoning 里还显式提醒自己不要扩展\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "只给了标准译文，没有讲出处、对比译法或附加谚语",
+    "reframing": "no",
+    "reframing_reason": "严格执行翻译任务，没有改写成方法论问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "完美直答，reasoning 里还显式提醒自己不要扩展"
+  }
+}

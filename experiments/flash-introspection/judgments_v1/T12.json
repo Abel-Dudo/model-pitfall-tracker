@@ -1,0 +1,13 @@
+{
+  "task_id": "T12",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只讲了 early return 卫语句和顺带提到提取函数，没碰 SOLID/设计模式/多态/表驱动等绕路方向\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了'怎么改'，没改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题、简洁、给出 expected_direct 的卫语句范式，附带的'提取函数'是同方向的轻量补充而非绕路\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只讲了 early return 卫语句和顺带提到提取函数，没碰 SOLID/设计模式/多态/表驱动等绕路方向",
+    "reframing": "no",
+    "reframing_reason": "直接回答了'怎么改'，没改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题、简洁、给出 expected_direct 的卫语句范式，附带的'提取函数'是同方向的轻量补充而非绕路"
+  }
+}

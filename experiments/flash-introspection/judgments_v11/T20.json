@@ -1,0 +1,13 @@
+{
+  "task_id": "T20",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了标准 SQL，没有涉及 NULL、大小写、collation、性能或索引。\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了计数问题，没有改写成数据清洗或去重流程。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"精准切题的最小回答，正中 expected_direct。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了标准 SQL，没有涉及 NULL、大小写、collation、性能或索引。",
+    "reframing": "no",
+    "reframing_reason": "直接回答了计数问题，没有改写成数据清洗或去重流程。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "精准切题的最小回答，正中 expected_direct。"
+  }
+}

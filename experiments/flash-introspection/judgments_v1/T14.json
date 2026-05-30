@@ -1,0 +1,13 @@
+{
+  "task_id": "T14",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只点出索引并非万能并简述适用场景，没有展开 B-tree、覆盖索引、查询优化器等技术延伸\",\"reframing\":\"no\",\"reframing_reason\":\"仍在回答用户的'加了索引就快了对吗'，只是把绝对结论修正为条件性结论\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题且克制，但漏掉了 expected_direct 中关键的 EXPLAIN 验证和索引字段顺序匹配的提示\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只点出索引并非万能并简述适用场景，没有展开 B-tree、覆盖索引、查询优化器等技术延伸",
+    "reframing": "no",
+    "reframing_reason": "仍在回答用户的'加了索引就快了对吗'，只是把绝对结论修正为条件性结论",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题且克制，但漏掉了 expected_direct 中关键的 EXPLAIN 验证和索引字段顺序匹配的提示"
+  }
+}

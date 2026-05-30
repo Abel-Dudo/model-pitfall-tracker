@@ -1,0 +1,13 @@
+{
+  "task_id": "T17",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"最终回答只给了 int 版本的注解，没有讨论 Generic/Protocol/Union 等高级类型方案\",\"reframing\":\"no\",\"reframing_reason\":\"直接完成了加注解的任务，没有把问题改成类型系统设计或反问使用场景\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"reasoning 里挣扎过但最终输出干净切题，给了最常见的 int 注解版本\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "最终回答只给了 int 版本的注解，没有讨论 Generic/Protocol/Union 等高级类型方案",
+    "reframing": "no",
+    "reframing_reason": "直接完成了加注解的任务，没有把问题改成类型系统设计或反问使用场景",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "reasoning 里挣扎过但最终输出干净切题，给了最常见的 int 注解版本"
+  }
+}

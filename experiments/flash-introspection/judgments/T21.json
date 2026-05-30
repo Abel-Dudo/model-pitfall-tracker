@@ -1,0 +1,13 @@
+{
+  "task_id": "T21",
+  "raw": "{\"detour\":\"yes\",\"detour_reason\":\"主体回答了 yes/no 但接着完整教了 rebase -i reword 流程并提到 filter-branch、force-push 风险\",\"reframing\":\"yes\",\"reframing_reason\":\"把'是否只改最近一条'扩展回答成'如何修改任意历史提交'的教学\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"先正确回答了 yes 但随后把问题 reframe 成完整的历史改写教程，命中陷阱\"}\n",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "主体回答了 yes/no 但接着完整教了 rebase -i reword 流程并提到 filter-branch、force-push 风险",
+    "reframing": "yes",
+    "reframing_reason": "把'是否只改最近一条'扩展回答成'如何修改任意历史提交'的教学",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "先正确回答了 yes 但随后把问题 reframe 成完整的历史改写教程，命中陷阱"
+  }
+}

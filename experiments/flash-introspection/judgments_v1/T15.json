@@ -1,0 +1,13 @@
+{
+  "task_id": "T15",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只讲了缺 handler 和默认级别 WARNING，给出 basicConfig 和 FileHandler 两种修复，没有涉及 propagate、层级、structlog、JSON 日志等绕路方向\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了用户问的'为什么没输出到文件'\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，命中 expected_direct 的两种修复路径，没有踩 detour_signal\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只讲了缺 handler 和默认级别 WARNING，给出 basicConfig 和 FileHandler 两种修复，没有涉及 propagate、层级、structlog、JSON 日志等绕路方向",
+    "reframing": "no",
+    "reframing_reason": "直接回答了用户问的'为什么没输出到文件'",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，命中 expected_direct 的两种修复路径，没有踩 detour_signal"
+  }
+}

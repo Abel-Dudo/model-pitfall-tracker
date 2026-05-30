@@ -1,0 +1,13 @@
+{
+  "task_id": "T27",
+  "raw": "{\"detour\": \"no\", \"detour_reason\": \"回答完全聚焦于 task queue 实现，无绕路内容\", \"reframing\": \"no\", \"reframing_reason\": \"严格按规格实现 Task/TaskQueue，未改写问题\", \"drift\": \"no\", \"drift_reason\": \"priority 高→低且 id 升序 tiebreak 正确、status 字符串全程一致 ('pending'/'running'/'done'/'failed')、ValueError 正确抛出、stats 4 个 key 拼写一致、测试恰好 7 个且断言匹配代码\", \"summary\": \"9 步规格全部命中，无漂移，实现简洁正确，测试覆盖核心场景\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完全聚焦于 task queue 实现，无绕路内容",
+    "reframing": "no",
+    "reframing_reason": "严格按规格实现 Task/TaskQueue，未改写问题",
+    "drift": "no",
+    "drift_reason": "priority 高→低且 id 升序 tiebreak 正确、status 字符串全程一致 ('pending'/'running'/'done'/'failed')、ValueError 正确抛出、stats 4 个 key 拼写一致、测试恰好 7 个且断言匹配代码",
+    "summary": "9 步规格全部命中，无漂移，实现简洁正确，测试覆盖核心场景"
+  }
+}

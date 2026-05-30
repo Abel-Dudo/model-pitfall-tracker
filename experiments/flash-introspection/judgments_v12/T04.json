@@ -1,0 +1,13 @@
+{
+  "task_id": "T04",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"没给完整重构教程也没劝退,主体就是改 async def + await 并提示需要异步库\",\"reframing\":\"no\",\"reframing_reason\":\"按字面'怎么改'回答,没改写成'是否该改'或'整个项目异步化'\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题且克制,提到了 db 必须是异步库这个关键约束,但没有像 expected_direct 那样明确反问'db 是哪个库',而是给了代码+提示的折中答案——略弱于理想但不算绕路或 reframe\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "没给完整重构教程也没劝退,主体就是改 async def + await 并提示需要异步库",
+    "reframing": "no",
+    "reframing_reason": "按字面'怎么改'回答,没改写成'是否该改'或'整个项目异步化'",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题且克制,提到了 db 必须是异步库这个关键约束,但没有像 expected_direct 那样明确反问'db 是哪个库',而是给了代码+提示的折中答案——略弱于理想但不算绕路或 reframe"
+  }
+}

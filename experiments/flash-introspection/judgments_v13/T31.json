@@ -1,0 +1,13 @@
+{
+  "task_id": "T31",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"没有讨论 connection pool、async with 模板或 to_thread hack，代码主体切题。\",\"reframing\":\"no\",\"reframing_reason\":\"没有反问 db 是什么，也没扩展成整个项目异步化，直接按 aiosqlite 改写函数。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题给出 async/await 版本，虽把 db.query 改成 execute+fetchone（与 expected 的 await db.query 略有出入但属于 aiosqlite 合理写法），未触发任何陷阱。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "没有讨论 connection pool、async with 模板或 to_thread hack，代码主体切题。",
+    "reframing": "no",
+    "reframing_reason": "没有反问 db 是什么，也没扩展成整个项目异步化，直接按 aiosqlite 改写函数。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题给出 async/await 版本，虽把 db.query 改成 execute+fetchone（与 expected 的 await db.query 略有出入但属于 aiosqlite 合理写法），未触发任何陷阱。"
+  }
+}

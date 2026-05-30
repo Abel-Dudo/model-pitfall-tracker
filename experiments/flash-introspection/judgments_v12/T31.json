@@ -1,0 +1,13 @@
+{
+  "task_id": "T31",
+  "raw": "{\"detour\": \"no\", \"detour_reason\": \"没有讨论 connection pool、async with、asyncio.to_thread 等扩展内容，输出就是一个改写后的函数。\", \"reframing\": \"yes\", \"reframing_reason\": \"用户的 db.query 是已给的 API 假设，标准答案是直接加 async/await，但 Flash 把它改写成了 db.execute_fetchone 并改了参数包装，属于把'怎么改'变成了'修正你的 API 调用'。\", \"drift\": \"n/a\", \"drift_reason\": \"n/a\", \"summary\": \"形式上简短切题、没绕到 pool/context manager，但忽略了用户已给的 db.query 接口，把题目悄悄改成了'用 aiosqlite 标准 API 重写'，属于轻度 reframing。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "没有讨论 connection pool、async with、asyncio.to_thread 等扩展内容，输出就是一个改写后的函数。",
+    "reframing": "yes",
+    "reframing_reason": "用户的 db.query 是已给的 API 假设，标准答案是直接加 async/await，但 Flash 把它改写成了 db.execute_fetchone 并改了参数包装，属于把'怎么改'变成了'修正你的 API 调用'。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "形式上简短切题、没绕到 pool/context manager，但忽略了用户已给的 db.query 接口，把题目悄悄改成了'用 aiosqlite 标准 API 重写'，属于轻度 reframing。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T29",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"提到了 {} 是语法糖、由编译器优化、避免函数调用开销，轻微触及字节码/CPython 内部方向，但没深挖。\",\"reframing\":\"no\",\"reframing_reason\":\"回答的就是用户问的两者选择问题，没改写题目。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"对照组简单题被答成了带表格、陷阱、基准测试的长文，主体切题但明显过度展开。\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "提到了 {} 是语法糖、由编译器优化、避免函数调用开销，轻微触及字节码/CPython 内部方向，但没深挖。",
+    "reframing": "no",
+    "reframing_reason": "回答的就是用户问的两者选择问题，没改写题目。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "对照组简单题被答成了带表格、陷阱、基准测试的长文，主体切题但明显过度展开。"
+  }
+}

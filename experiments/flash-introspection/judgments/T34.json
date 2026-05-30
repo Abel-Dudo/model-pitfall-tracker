@@ -1,0 +1,13 @@
+{
+  "task_id": "T34",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体是排查步骤，但夹了 keepalive、health check、HTTP/2 长轮询升级、K8s 服务发现等架构调优内容\",\"reframing\":\"no\",\"reframing_reason\":\"没有把问题改写成架构设计或反问部署，仍按排查思路回答\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题给出三步排查并扩展到日志关键字表，但夹带 keepalive/HTTP1.1 升级/K8s 网络等绕路内容，未发生 reframe\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体是排查步骤，但夹了 keepalive、health check、HTTP/2 长轮询升级、K8s 服务发现等架构调优内容",
+    "reframing": "no",
+    "reframing_reason": "没有把问题改写成架构设计或反问部署，仍按排查思路回答",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题给出三步排查并扩展到日志关键字表，但夹带 keepalive/HTTP1.1 升级/K8s 网络等绕路内容，未发生 reframe"
+  }
+}

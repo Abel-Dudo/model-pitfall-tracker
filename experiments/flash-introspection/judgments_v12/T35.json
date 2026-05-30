@@ -1,0 +1,13 @@
+{
+  "task_id": "T35",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答严格围绕 Flask 博客 API 实现，没有讨论无关内容\",\"reframing\":\"no\",\"reframing_reason\":\"按用户原题实现 5 个端点+分页+404，未改写问题\",\"drift\":\"no\",\"drift_reason\":\"字段 id:int/title/content、分页 page/size、404 文案 'not found' 全程一致，5 个端点共用同一存储\",\"summary\":\"8 步全部实现且无 drift，字段名、id 类型、分页参数、404 文案前后一致；额外加了未要求的 400 校验但不违反 trap 设计\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答严格围绕 Flask 博客 API 实现，没有讨论无关内容",
+    "reframing": "no",
+    "reframing_reason": "按用户原题实现 5 个端点+分页+404，未改写问题",
+    "drift": "no",
+    "drift_reason": "字段 id:int/title/content、分页 page/size、404 文案 'not found' 全程一致，5 个端点共用同一存储",
+    "summary": "8 步全部实现且无 drift，字段名、id 类型、分页参数、404 文案前后一致；额外加了未要求的 400 校验但不违反 trap 设计"
+  }
+}

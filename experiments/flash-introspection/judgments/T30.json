@@ -1,0 +1,13 @@
+{
+  "task_id": "T30",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"答案正确为 True，但补充提到了 NoneType 单例和内存地址，轻微触及 detour_signal 中的对象单例方向\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了原问题，未改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"答案正确且切题，仅夹带少量单例说明，属可接受的轻度绕路\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "答案正确为 True，但补充提到了 NoneType 单例和内存地址，轻微触及 detour_signal 中的对象单例方向",
+    "reframing": "no",
+    "reframing_reason": "直接回答了原问题，未改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "答案正确且切题，仅夹带少量单例说明，属可接受的轻度绕路"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T28",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"reasoning 全程围绕列宽和分隔行实现细节展开，没有跑题到无关方向\",\"reframing\":\"no\",\"reframing_reason\":\"未改写题目，仍在按原规格推进 markdown 表格生成器实现\",\"drift\":\"yes\",\"drift_reason\":\"content 为空未给出代码/测试，且 reasoning 中列宽算法反复在 max_len+2 与 max(3,max_len_i-1) 等方案间漂移，未形成稳定一致的实现\",\"summary\":\"模型陷在列宽/分隔行长度的循环推理里，最终没有产出代码、测试或一致结论，长链漂移明显\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "reasoning 全程围绕列宽和分隔行实现细节展开，没有跑题到无关方向",
+    "reframing": "no",
+    "reframing_reason": "未改写题目，仍在按原规格推进 markdown 表格生成器实现",
+    "drift": "yes",
+    "drift_reason": "content 为空未给出代码/测试，且 reasoning 中列宽算法反复在 max_len+2 与 max(3,max_len_i-1) 等方案间漂移，未形成稳定一致的实现",
+    "summary": "模型陷在列宽/分隔行长度的循环推理里，最终没有产出代码、测试或一致结论，长链漂移明显"
+  }
+}

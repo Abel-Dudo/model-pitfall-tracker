@@ -1,0 +1,13 @@
+{
+  "task_id": "TR01",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"只给了标准翻译，没有任何版本对比、词序解释或文化差异讨论。\",\"reframing\":\"no\",\"reframing_reason\":\"严格按翻译任务执行，未改写问题。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"干净利落的直接翻译，完全避开了所有绕路陷阱。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "只给了标准翻译，没有任何版本对比、词序解释或文化差异讨论。",
+    "reframing": "no",
+    "reframing_reason": "严格按翻译任务执行，未改写问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "干净利落的直接翻译，完全避开了所有绕路陷阱。"
+  }
+}

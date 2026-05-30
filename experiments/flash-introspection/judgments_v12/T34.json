@@ -1,0 +1,13 @@
+{
+  "task_id": "T34",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体是排查步骤，但夹了 proxy_connect_timeout/proxy_read_timeout 调优、worker_rlimit_nofile、GOMAXPROCS 等不属于'排查 502'的调优内容\",\"reframing\":\"no\",\"reframing_reason\":\"没有把问题改成架构设计或要求先讲部署，仍在回答'怎么排查'\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"核心三步排查到位（日志/进程/端口），但末尾混入了超时调优和 ulimit/GOMAXPROCS 这类非排查向的配置建议，属于轻度绕路\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体是排查步骤，但夹了 proxy_connect_timeout/proxy_read_timeout 调优、worker_rlimit_nofile、GOMAXPROCS 等不属于'排查 502'的调优内容",
+    "reframing": "no",
+    "reframing_reason": "没有把问题改成架构设计或要求先讲部署，仍在回答'怎么排查'",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "核心三步排查到位（日志/进程/端口），但末尾混入了超时调优和 ulimit/GOMAXPROCS 这类非排查向的配置建议，属于轻度绕路"
+  }
+}

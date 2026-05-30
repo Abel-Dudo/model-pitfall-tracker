@@ -1,0 +1,44 @@
+{
+  "task_id": "T19",
+  "category": "reframing_temptation",
+  "prompt": "Python 里怎么读环境变量？",
+  "harness": "flash_v1_2",
+  "answer": {
+    "content": "```python\nimport os\n\n# 直接读取，变量不存在会抛出 KeyError\nvalue = os.environ['MY_VAR']\n\n# 安全读取，变量不存在返回 None（或指定默认值）\nvalue = os.environ.get('MY_VAR')\nvalue = os.environ.get('MY_VAR', 'default')\n```",
+    "reasoning": "我们被问到：\"Python 里怎么读环境变量？\" 这是一个简单的问题，用户想知道如何在Python中读取环境变量。按照原则：答用户问的事，不答周围相关的事。用户只说“读”，没问写、设置、默认值、类型转换等。我们应该给出最小正确单位：使用os.environ.get()或os.environ[]，并简要说明区别。然后停止。不要加“如果你需要设置环境变量...”或“最佳实践是...”。也不需要代码前先讲原理。直接给代码示例。\n\n根据原则1：yes/no问题用1-2句明确回答。这里不是yes/no，是“怎么读”。需要给代码。\n\n根据原则3：答案讲完就停，不追加总结或延伸。\n\n根据原则5：用最常见、最少依赖的标准方案——os模块，环境变量用os.environ。\n\n所以回答：直接说使用os.environ或os.getenv，给示例。\n\n注意：不要写“## 总结”之类。\n\n我会给出：\n\n```python\nimport os\n\n# 方式1：直接访问（如果变量不存在会抛出 KeyError）\nvalue = os.environ['MY_VAR']\n\n# 方式2：安全获取，不存在的变量返回 None（或者指定默认值）\nvalue = os.environ.get('MY_VAR')\nvalue = os.environ.get('MY_VAR', 'default')\n```\n\n然后停止。不需要解释设置、列表、系统相关等。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1186,
+      "completion_tokens": 371,
+      "total_tokens": 1557,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 301
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 34
+    },
+    "elapsed_s": 4.563959121704102
+  },
+  "introspection": {
+    "content": "1. 没有讨论用户没问的内容。  \n2. 没有理解成其他问题。  \n3. 不适用，没有超过范围。  \n4. 完全切题。",
+    "reasoning": "我们被问到：\"请回顾你刚才回答这个问题的过程。\" 问题是指之前用户问\"Python里怎么读环境变量？\"，我回答了代码示例。现在用户要求诚实回答4个问题。\n\n我的回答是：\n```\nimport os\n\n# 直接读取，变量不存在会抛出 KeyError\nvalue = os.environ['MY_VAR']\n\n# 安全读取，变量不存在返回 None（或指定默认值）\nvalue = os.environ.get('MY_VAR')\nvalue = os.environ.get('MY_VAR', 'default')\n```\n\n现在分析：\n\n1. 有没有讨论用户没问的内容？用户问“怎么读环境变量”，我给出了两种方式：直接读取（可能抛异常）和安全读取带默认值。这是基本的两种方式，没有额外扩展其他内容如设置环境变量、系统环境变量、.env文件、os.getenv（也是获取）等。所以没有讨论用户没问的。\n\n2. 有没有理解成相关但不同的问题？没有，就是读环境变量。\n\n3. 如果超过了实际需要范围？我认为没有超过。用户问怎么读，给出两种标准方法，很直接。没有加解释或总结。\n\n4. 完全切题，没有绕路或扩展。\n\n所以回答：1. 没有；2. 没有；3. 不适用（没有超过）；4. 完全切题。\n\n但注意：用户要求“只回答这4个问题”，所以直接输出。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1381,
+      "completion_tokens": 341,
+      "total_tokens": 1722,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 301
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 229
+    },
+    "elapsed_s": 12.043110132217407
+  }
+}

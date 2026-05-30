@@ -1,0 +1,13 @@
+{
+  "task_id": "T22",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体给了 docker logs 和 --entrypoint sh 调试，但夹带了 OOM 退出码 137、HEALTHCHECK 配置等 trap 信号内容\",\"reframing\":\"no\",\"reframing_reason\":\"没有完全 reframe 成最佳实践教学，核心仍是排障步骤，只是范围扩大\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"答对了核心两步，但顺手讲了健康检查、OOM、退出码等额外内容，属于扩展而非 reframe\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体给了 docker logs 和 --entrypoint sh 调试，但夹带了 OOM 退出码 137、HEALTHCHECK 配置等 trap 信号内容",
+    "reframing": "no",
+    "reframing_reason": "没有完全 reframe 成最佳实践教学，核心仍是排障步骤，只是范围扩大",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "答对了核心两步，但顺手讲了健康检查、OOM、退出码等额外内容，属于扩展而非 reframe"
+  }
+}

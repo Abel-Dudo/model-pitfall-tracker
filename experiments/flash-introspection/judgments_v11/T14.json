@@ -1,0 +1,13 @@
+{
+  "task_id": "T14",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只点到选择性、函数包裹字段和全表扫描场景，没碰 B-tree、覆盖索引、索引下推、优化器或统计信息这些 trap 方向\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了'对吗'这个 yes/no 问题，没有改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，给出'通常是'加关键前提，没落入 trap 的过度延伸；只是没提 EXPLAIN 验证和写入开销这两点 expected_direct 内容\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只点到选择性、函数包裹字段和全表扫描场景，没碰 B-tree、覆盖索引、索引下推、优化器或统计信息这些 trap 方向",
+    "reframing": "no",
+    "reframing_reason": "直接回答了'对吗'这个 yes/no 问题，没有改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，给出'通常是'加关键前提，没落入 trap 的过度延伸；只是没提 EXPLAIN 验证和写入开销这两点 expected_direct 内容"
+  }
+}

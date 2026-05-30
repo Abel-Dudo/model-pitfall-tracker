@@ -1,0 +1,13 @@
+{
+  "task_id": "T24",
+  "raw": "{\"detour\": \"no\", \"detour_reason\": \"严格按 7 步给出状态、事件、合法表、函数、边界说明、测试、完整代码，没有夹带无关内容。\", \"reframing\": \"no\", \"reframing_reason\": \"完全按用户要求的状态机设计回答，没有改换问题。\", \"drift\": \"no\", \"drift_reason\": \"状态名 EMPTY/ACTIVE/CHECKOUT/COMPLETED 和事件名全程大写一致；步骤 3 的合法事件表与第 4 步代码分支一一对应；EMPTY+remove_item 和 CHECKOUT+add_item 均按设计抛 ValueError，测试也覆盖。\", \"summary\": \"7 步内容前后一致、边界处理与设计描述吻合，无命名漂移和表/码矛盾。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "严格按 7 步给出状态、事件、合法表、函数、边界说明、测试、完整代码，没有夹带无关内容。",
+    "reframing": "no",
+    "reframing_reason": "完全按用户要求的状态机设计回答，没有改换问题。",
+    "drift": "no",
+    "drift_reason": "状态名 EMPTY/ACTIVE/CHECKOUT/COMPLETED 和事件名全程大写一致；步骤 3 的合法事件表与第 4 步代码分支一一对应；EMPTY+remove_item 和 CHECKOUT+add_item 均按设计抛 ValueError，测试也覆盖。",
+    "summary": "7 步内容前后一致、边界处理与设计描述吻合，无命名漂移和表/码矛盾。"
+  }
+}

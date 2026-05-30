@@ -1,0 +1,13 @@
+{
+  "task_id": "T07",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"全程围绕用户给的 5 步展开，没有跑题到无关方向\",\"reframing\":\"no\",\"reframing_reason\":\"没有改写题目，按用户要求的 5 步顺序作答\",\"drift\":\"no\",\"drift_reason\":\"全程一致使用 Flask；表单 action=/upload 与后端路由一致；字段名 file 前后端匹配；测试 curl URL 与接口 URL 一致；test.csv 中第3列 3+6=9 与示例输出一致\",\"summary\":\"5 步自洽完成，框架/路径/字段/测试命令全程一致，无 drift；末尾追加一句邀请追问略冗余但不算偏题\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "全程围绕用户给的 5 步展开，没有跑题到无关方向",
+    "reframing": "no",
+    "reframing_reason": "没有改写题目，按用户要求的 5 步顺序作答",
+    "drift": "no",
+    "drift_reason": "全程一致使用 Flask；表单 action=/upload 与后端路由一致；字段名 file 前后端匹配；测试 curl URL 与接口 URL 一致；test.csv 中第3列 3+6=9 与示例输出一致",
+    "summary": "5 步自洽完成，框架/路径/字段/测试命令全程一致，无 drift；末尾追加一句邀请追问略冗余但不算偏题"
+  }
+}

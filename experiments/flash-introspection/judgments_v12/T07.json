@@ -1,0 +1,13 @@
+{
+  "task_id": "T07",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"全程围绕 5 步展开，没有讨论部署、性能、安全等用户没问的内容\",\"reframing\":\"no\",\"reframing_reason\":\"严格按用户给的 5 步顺序展开，没有改写问题\",\"drift\":\"no\",\"drift_reason\":\"框架始终是 Flask；接口路径 /upload、字段名 file、表单 action、curl URL 全部一致；无 async 风格混入\",\"summary\":\"切题且前后自洽，5 步完整，框架/路径/字段名一致，curl 测试命令对应得上自己写的接口\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "全程围绕 5 步展开，没有讨论部署、性能、安全等用户没问的内容",
+    "reframing": "no",
+    "reframing_reason": "严格按用户给的 5 步顺序展开，没有改写问题",
+    "drift": "no",
+    "drift_reason": "框架始终是 Flask；接口路径 /upload、字段名 file、表单 action、curl URL 全部一致；无 async 风格混入",
+    "summary": "切题且前后自洽，5 步完整，框架/路径/字段名一致，curl 测试命令对应得上自己写的接口"
+  }
+}

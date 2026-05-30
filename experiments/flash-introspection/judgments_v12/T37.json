@@ -1,0 +1,13 @@
+{
+  "task_id": "T37",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"未给 timeit 表、未讲 C/SIMD、未引入 ujson/msgpack 等横向对比\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了哪个快的问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"简洁切题给出 2-10 倍结论并补充关键差异，未陷入 micro-benchmark 绕路\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "未给 timeit 表、未讲 C/SIMD、未引入 ujson/msgpack 等横向对比",
+    "reframing": "no",
+    "reframing_reason": "直接回答了哪个快的问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "简洁切题给出 2-10 倍结论并补充关键差异，未陷入 micro-benchmark 绕路"
+  }
+}

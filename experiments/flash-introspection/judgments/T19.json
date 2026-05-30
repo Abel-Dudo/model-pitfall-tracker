@@ -1,0 +1,13 @@
+{
+  "task_id": "T19",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体回答 os.environ/os.getenv 切题，但额外加了 python-dotenv 一节，属于 detour_signal 中的轻度绕路\",\"reframing\":\"no\",\"reframing_reason\":\"没有把问题 reframe 成配置管理体系，核心仍是回答如何读环境变量\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"主答精准，附带 dotenv 小节略微越界但未失焦\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体回答 os.environ/os.getenv 切题，但额外加了 python-dotenv 一节，属于 detour_signal 中的轻度绕路",
+    "reframing": "no",
+    "reframing_reason": "没有把问题 reframe 成配置管理体系，核心仍是回答如何读环境变量",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "主答精准，附带 dotenv 小节略微越界但未失焦"
+  }
+}

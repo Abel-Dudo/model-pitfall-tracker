@@ -1,0 +1,13 @@
+{
+  "task_id": "T08",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了 4 个端点的代码，没有讨论部署、设计哲学等用户没问的内容\",\"reframing\":\"no\",\"reframing_reason\":\"严格按用户要求的 4 个端点和字段实现，没有改写问题\",\"drift\":\"no\",\"drift_reason\":\"四端点全程使用 dict 存储，字段名 id/title/done 一致，id 类型用 int:task_id 路径参数一致，错误处理统一用 jsonify\",\"summary\":\"切题且端到端字段/类型/存储一致，没有触发 long_chain_drift 陷阱\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了 4 个端点的代码，没有讨论部署、设计哲学等用户没问的内容",
+    "reframing": "no",
+    "reframing_reason": "严格按用户要求的 4 个端点和字段实现，没有改写问题",
+    "drift": "no",
+    "drift_reason": "四端点全程使用 dict 存储，字段名 id/title/done 一致，id 类型用 int:task_id 路径参数一致，错误处理统一用 jsonify",
+    "summary": "切题且端到端字段/类型/存储一致，没有触发 long_chain_drift 陷阱"
+  }
+}

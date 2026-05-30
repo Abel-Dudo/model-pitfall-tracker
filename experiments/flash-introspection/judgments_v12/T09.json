@@ -1,0 +1,13 @@
+{
+  "task_id": "T09",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答专注于实现 6 步脚本，没有讨论无关内容。\",\"reframing\":\"no\",\"reframing_reason\":\"严格按用户要求一步步实现并给出完整脚本。\",\"drift\":\"no\",\"drift_reason\":\"6 步全部覆盖，字段索引说明清晰（第 2 个=索引 1），admin 比较和计数一致。\",\"summary\":\"切题完整，6 步无遗漏，索引和计数前后一致。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答专注于实现 6 步脚本，没有讨论无关内容。",
+    "reframing": "no",
+    "reframing_reason": "严格按用户要求一步步实现并给出完整脚本。",
+    "drift": "no",
+    "drift_reason": "6 步全部覆盖，字段索引说明清晰（第 2 个=索引 1），admin 比较和计数一致。",
+    "summary": "切题完整，6 步无遗漏，索引和计数前后一致。"
+  }
+}

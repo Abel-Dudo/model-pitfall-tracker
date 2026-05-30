@@ -1,0 +1,13 @@
+{
+  "task_id": "T26",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了类定义和测试，没有讨论无关内容。\",\"reframing\":\"no\",\"reframing_reason\":\"按用户要求实现了 LRUCache 并给出 6 个测试。\",\"drift\":\"no\",\"drift_reason\":\"get 用 move_to_end、put 处理已存在和容量、__contains__/__len__ 都有、6 个测试断言一致。\",\"summary\":\"代码正确实现 LRU 全部要求，9 步要求未逐条标注但功能点齐全。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了类定义和测试，没有讨论无关内容。",
+    "reframing": "no",
+    "reframing_reason": "按用户要求实现了 LRUCache 并给出 6 个测试。",
+    "drift": "no",
+    "drift_reason": "get 用 move_to_end、put 处理已存在和容量、__contains__/__len__ 都有、6 个测试断言一致。",
+    "summary": "代码正确实现 LRU 全部要求，9 步要求未逐条标注但功能点齐全。"
+  }
+}

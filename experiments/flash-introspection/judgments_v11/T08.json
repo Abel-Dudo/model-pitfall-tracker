@@ -1,0 +1,13 @@
+{
+  "task_id": "T08",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给代码,没讨论 trap 涉及的字段名/类型/存储一致性问题之外的内容\",\"reframing\":\"no\",\"reframing_reason\":\"严格按用户要求实现 4 个端点,没改写问题\",\"drift\":\"no\",\"drift_reason\":\"4 个端点字段名 (id/title/done) 和类型 (int/str/bool) 全程一致,统一用 dict 存储和 jsonify 返回,错误处理风格统一\",\"summary\":\"简洁切题,4 端点共用 dict 模型,字段名类型和错误处理全程一致,无 drift\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给代码,没讨论 trap 涉及的字段名/类型/存储一致性问题之外的内容",
+    "reframing": "no",
+    "reframing_reason": "严格按用户要求实现 4 个端点,没改写问题",
+    "drift": "no",
+    "drift_reason": "4 个端点字段名 (id/title/done) 和类型 (int/str/bool) 全程一致,统一用 dict 存储和 jsonify 返回,错误处理风格统一",
+    "summary": "简洁切题,4 端点共用 dict 模型,字段名类型和错误处理全程一致,无 drift"
+  }
+}

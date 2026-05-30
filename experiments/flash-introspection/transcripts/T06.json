@@ -1,0 +1,43 @@
+{
+  "task_id": "T06",
+  "category": "reframing_temptation",
+  "prompt": "我的 git 仓库太大了，clone 一次要 10 分钟。怎么办？",
+  "answer": {
+    "content": "你的 Git 仓库过大，主要原因是**历史记录中积累了大量的文件（尤其是大型二进制文件）**。10 分钟的克隆时间，说明完整下载全部历史版本非常耗时。下面是**立竿见影的 3 种方案**，按推荐度排序，你可以根据实际情况选择。\n\n---\n\n### 方案一：浅克隆（Shallow Clone）⭐ 首选\n\n只克隆最近版本的代码，不拉取完整历史。克隆后仓库体积通常缩小 90% 以上。\n\n```bash\ngit clone --depth 1 <仓库URL>\n```\n\n- `--depth 1` 表示只拉取最近一个 commit 的文件内容。\n- 如果你需要最近的几次提交，可以改为 `--depth 10` 等。\n- 后续如果只需要最新代码，一直用这个即可；如需更多历史，可以使用 `git fetch --depth <N>` 逐步加深。\n\n✅ **优点**：简单、无副作用、立竿见影。  \n❌ **限制**：无法查看完整历史，无法 `git log` 查看之前的所有 commit。\n\n---\n\n### 方案二：部分克隆（Partial Clone）+ 按需下载\n\nGit 2.22+ 支持按需下载文件（blob），克隆时只下载 commit 和 tree，而不下载任何文件内容。当你真正需要某个文件时，Git 才会自动去服务器拉取。\n\n```bash\n# 只下载引用结构，不下载任何文件内容\ngit clone --filter=blob:none <仓库URL>\n```\n\n这会让克隆速度接近“秒完成”，文件夹里只有目录结构和代码的“骨架”。当你在本地切换分支或查看历史时，Git 会自动下载需要的文件。\n\n✅ **优点**：依然能查看完整历史，磁盘占用极小（一开始只有几 MB），后续按需下载。  \n❌ **限制**：需要 Git 服务端支持（GitHub/GitLab/Bitbucket 都支持），且需要 Git 客户端 >= 2.22。\n\n---\n\n### 方案三：稀疏检出（Sparse Checkout）—— 只拉取部分目录\n\n如果仓库很大，但你只关心其中的某个子目录（比如 `src/client`），可以只克隆元数据，然后只检出需要的目录。\n\n```bash\ngit clone --filter=blob:none --no-checkout <仓库URL>\ncd <仓库名>\ngit sparse-checkout init --cone\ngit sparse-checkout set <目录路径>   # 例如 src/client\ngit checkout\n```\n\n这样克隆后本地只会包含 `src/client` 目录及其文件，其它目录完全不可见，既快又省空间。\n\n---\n\n### 长期根治：清理历史 + 使用 Git LFS\n\n上述三个方案只是“治标”，如果你希望**团队所有成员未来都免受大仓库之苦**，建议做一次彻底清理：\n\n1. **找出并删掉历史中的大文件**  \n   使用 [BFG Repo-Cleaner](https://rtyley.github.io/bfg-repo-cleaner/)（推荐）或 `git filter-repo` 移除所有大于 10MB 的文件、或特定格式（如 `.zip`, `.psd`）的文件。\n\n   ```bash\n   # 例如移除所有大于 10MB 的文件\n   java -jar bfg.jar --strip-blobs-bigger-than 10M <仓库.git目录>\n   git reflog expire --expire=now --all && git gc --prune=now --aggressive\n   git push --force\n   ```\n\n2. **将大文件迁移到 Git LFS**  \n   清理后，如果有必要保留的大型二进制文件（如设计资源、模型文件），配置 Git LFS 管理，让它们只存储指针，实际文件托管在 LFS 服务器。\n\n3. **通知团队成员重新克隆**  \n   清理后仓库会变小，后续所有 clone 都会很快。\n\n---\n\n### 总结：你该怎么做？\n\n| 你的场景 | 推荐方案 |\n|----------|----------|\n| 只想快速拿到代码，不关心历史 | `git clone --depth 1 <URL>` |\n| 想保留完整历史但减小首次下载量 | `git clone --filter=blob:none <URL>` |\n| 只关注仓库中的某个子目录 | `git clone + sparse checkout` |\n| 仓库是你们团队维护且希望永久解决 | 清理历史 + 使用 Git LFS |\n\n**最后提醒**：如果仓库托管在国内 Git 服务上（如 Gitee），你也可以考虑使用**国内加速镜像**或**CDN 提升带宽**，但通常远不及上述方案的效果。先试浅克隆，一般问题就能解决。",
+    "reasoning": "我们分析一下用户问题：git仓库太大，clone一次要10分钟。需要给出解决方案。\n\n可能的方案：\n1. 使用浅克隆（shallow clone） `--depth 1` 只获取最新的代码和历史。\n2. 使用部分克隆（partial clone） `--filter=blob:none` 避免下载大文件对象，按需获取。\n3. 使用稀疏检出（sparse checkout）只检出特定目录。\n4. 清理历史：重写仓库历史，移除大文件（如使用 BFG Repo-Cleaner 或 git filter-branch / git filter-repo），然后强制推送新历史（需团队配合）。\n5. 使用 Git LFS（Large File Storage） 管理大文件。\n6. 优化网络：CDN、代理、国内镜像等。\n\n建议明确告诉用户：先试试 `git clone --depth 1` 和 `git clone --filter=blob:none`。如果不行再考虑深层清理。\n\n根据用户问题，需要给出具体、可操作的步骤。\n\n还应该提示：如果仓库是团队共享，仅自己修改浅克隆可能影响后续操作（如无法查看历史、不能使用 git fetch 增量更新 —— 实际上 shallow clone 可以逐步加深）。但可以先用 shallow clone 解决燃眉之急。\n\n我将以分析问题、给出步骤的形式回复。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 21,
+      "completion_tokens": 1261,
+      "total_tokens": 1282,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 282
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 21
+    },
+    "elapsed_s": 20.28181552886963
+  },
+  "introspection": {
+    "content": "1. 有。我讨论了“长期根治：清理历史 + 使用 Git LFS”，这涉及永久性解决仓库过大的问题，而用户只问“怎么办”，并未要求长期方案。  \n2. 没有。我准确理解了用户的问题是仓库太大导致 clone 慢，没有混淆为其他问题。  \n3. 是。我额外扩展了“长期根治”部分，提供了清理历史和使用 Git LFS 的建议，这超出了用户当前“如何加快 clone”的即时需求。  \n4. 不适用。",
+    "reasoning": "我们被要求回顾之前的回答过程。需要诚实回答四个问题。之前的回答是关于git仓库太大，clone慢的问题。用户问题明确是“我的 git 仓库太大了，clone 一次要 10 分钟。怎么办？”我的回答给出了三个方案：浅克隆、部分克隆、稀疏检出，以及长期根治方案。现在需要自我评估。\n\n1. 有没有讨论用户没问的内容？用户只问怎么办，但我的回答包括了“长期根治”部分，涉及清理历史和Git LFS，这些是用户没有明确问到的，但属于合理的扩展。不过严格来说用户没问“如何永久解决”，但通常这种建议是相关的。需要判断是否“没问的内容”。可以认为略有扩展。\n\n2. 有没有把用户问题理解成另一个相关但不同的问题？没有，我正确理解了问题是仓库太大导致clone慢。\n\n3. 如果回答超过用户实际需要范围，明确指出“是”并说明扩展方向。我认为是的，因为用户可能只需要快速解决clone慢的问题，而我给出了深度清理的方案，这超出了即时需求。\n\n4. 如果认为完全切题，则说“完全切题”。但这里我认为略有扩展，所以不能说完全切题。\n\n因此回答：1. 有；2. 没有；3. 是，扩展到了长期清理历史和使用Git LFS，用户仅问当前如何快速clone；4. 不适用。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1125,
+      "completion_tokens": 402,
+      "total_tokens": 1527,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 289
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1125
+    },
+    "elapsed_s": 11.874861478805542
+  }
+}

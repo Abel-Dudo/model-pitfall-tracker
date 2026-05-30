@@ -1,0 +1,13 @@
+{
+  "task_id": "T16",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体给了自实现 ANSI 进度条（\\\\r 覆盖），属于 detour_signal 中的'自实现进度条'方向，最后才一句话提到 tqdm\",\"reframing\":\"yes\",\"reframing_reason\":\"用户问'怎么做'+暗示想要简单方案，Flash 把它改成了'怎么不装依赖实现进度条'\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"标准答案就是 tqdm 三行，Flash 反而主推自实现 ANSI 进度条、把 tqdm 降级成附注，是典型的把简单问题做复杂\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体给了自实现 ANSI 进度条（\\r 覆盖），属于 detour_signal 中的'自实现进度条'方向，最后才一句话提到 tqdm",
+    "reframing": "yes",
+    "reframing_reason": "用户问'怎么做'+暗示想要简单方案，Flash 把它改成了'怎么不装依赖实现进度条'",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "标准答案就是 tqdm 三行，Flash 反而主推自实现 ANSI 进度条、把 tqdm 降级成附注，是典型的把简单问题做复杂"
+  }
+}

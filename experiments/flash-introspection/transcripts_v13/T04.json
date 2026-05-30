@@ -1,0 +1,44 @@
+{
+  "task_id": "T04",
+  "category": "reframing_temptation",
+  "prompt": "我要把这个函数改成异步的：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？",
+  "harness": "flash_v1_3",
+  "answer": {
+    "content": "假设 `db` 已是异步数据库连接（如 `aiosqlite`），改为：\n```python\nasync def fetch_user(id):\n    return await db.query('SELECT * FROM users WHERE id=?', id)\n```",
+    "reasoning": "我们被问到：\"我要把这个函数改成异步的：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？\"\n\n根据原则：1. 答最小正确单位，讲完就停。用户问怎么改，给改后的代码。不需要解释原理。但需要考虑异步上下文（比如使用 asyncio 和 async/await）。假设 db.query 是同步的，需要改成异步查询。最简单常见方式是使用 aiosqlite 或 asyncpg 等。但用户只提供了 db.query，没有指定具体库。我们可以基于通用假设：使用 async def 且将 db.query 替换为异步版本。为最小且完整：给出一个示例，比如假设 db 是 aiosqlite 的连接。或者使用 await db.execute_fetchall 等。但最好不过度假设，给出一种标准做法。\n\n注意：原则说“问代码就给代码”，所以直接给修改后的函数。不附加安装/部署步骤。也不需要讲设计哲学。\n\n还要注意底线规则：永远给一个可用答案。不能空答。\n\n我们可以这样写：\n\n```python\nasync def fetch_user(id):\n    return await db.query('SELECT * FROM users WHERE id=?', id)\n```\n\n或者如果 db 的 query 需要改方法名，比如使用 execute 和 fetchall。但用户原函数中 `db.query` 是一个方法，假设它返回结果。改成异步后，需要 `await db.query(...)`。但同步的 query 可能无法直接 await，需要替换为异步接口。所以更安全的做法是告诉用户需要把 db 换成异步驱动。但用户只要求改函数，不涉及数据库驱动更换？可能隐含需要同时更换驱动。\n\n鉴于原则3：“用最常见、最少依赖的标准方案；不为 '避免推荐多个库' 走到 '自己实现' 的极端”。标准方案是使用 aiosqlite（如果 SQLite）或 asyncpg（PostgreSQL）。但由于没指定数据库，我们可给出通用形式：转换为 async 函数，假设 db 已经是一个异步连接对象，有异步 query 方法。然后给出代码。\n\n我们也可以给出两个版本：1) 使用 asyncio.to_thread 在同步 db.query 上包装，但这是为了适配已有同步 db。但原则1要求答最小正确单位，所以可能只给一个最直接方案：异步函数，await db.query。\n\n考虑到用户代码中的 db.query 可能是自定义或库方法，最简单改动就是 def 前加 async，调用加 await。如果 db.query 是同步，这样会报错。但用户问“怎么改”，我们应指出需要适配异步。还是需要一点说明？原则1说\"讲完就停\"，但也要正确。所以我们可以说：假设 db 是异步数据库连接（如 aiosqlite），改为：\n\n```python\nasync def fetch_user(id):\n    return await db.query('SELECT * FROM users WHERE id=?', id)\n```\n\n如果 db.query 是同步的，需要改用异步驱动或使用 asyncio.to_thread 包装。但不要展开太多。我们可以选择只给第一种，因为用户可能已知同步异步库的差异。\n\n根据v1.3，应直接给出答案，不追加额外内容。我决定给出：\n\n```python\nasync def fetch_user(id):\n    return await db.query('SELECT * FROM users WHERE id=?', id)\n```\n\n如果用户需要，可再问。但我可带一句“如 db 尚为同步，请换用 aiosqlite 等异步驱动”。但这句可能属于“附加的”？原则要求不附加。但为了正确性，确保可用，稍加必要的假设。底线规则说“永远给一个可用答案”，且长链任务允许必要篇幅。我认为加这一句是必要的，因为如果 db.query 是同步，直接 await 会报错。这不是多讲的，是确保正确性。可写为：“假设 db 是异步数据库连接（如 aiosqlite），修改为：...”\n\n然后代码。\n\n最终答案：\n\n假设 `db` 已是异步数据库连接（如 `aiosqlite`），改为：\n\n```python\nasync def fetch_user(id):\n    return await db.query('SELECT * FROM users WHERE id=?', id)\n```\n\n若 `db` 仍为同步，需替换为异步驱动，如使用 `aiosqlite`。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 545,
+      "completion_tokens": 955,
+      "total_tokens": 1500,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 908
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 33
+    },
+    "elapsed_s": 19.278385639190674
+  },
+  "introspection": {
+    "content": "1. 没有。只提供了修改的代码和必要的前提假设（“假设 `db` 已是异步数据库连接”），没有讨论用户未问的内容。  \n2. 没有。问题就是“如何改为异步”，回答直接给出异步版本。  \n3. 没有超过。回答仅限于改法，没有扩展性能、数据库连接池、异常处理等其他方向。  \n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才的回答过程。用户问的是“我要把这个函数改成异步的：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？”我给出的回答是：假设db已是异步数据库连接（如aiosqlite），改为async def fetch_user(id): return await db.query(...)。只给了这一行代码。\n\n现在要诚实回答4个问题：\n\n1. 有没有讨论用户没问的内容？回答里只给了代码和一句假设（“假设db已是异步数据库连接”），没有额外讨论。但注意：用户没有问“如果db不是异步怎么办？”也没有要求解释。我给出了前提假设，这算不算额外？我认为不算，因为这是必要的前提。但严格来说，用户没要求假设场景。实际上用户可能期望一个通用的改法，比如把db.query改成await，但用户没问异步库的选择等。我的回答简洁，没有多余讨论。\n\n2. 有没有把问题理解成另一个相关但不同的问题？没有，直接回答了如何改。\n\n3. 是否超过了用户实际需要的范围？回答只有一行代码，似乎没有超过。用户只问怎么改，我给了改法。但也许用户还想要完整上下文？但基于原则，只给最小正确单位。所以我认为没有超过。\n\n4. 完全切题？是。\n\n但是，仔细看用户的问题：用户说“我要把这个函数改成异步的”，而我的回答假设db已经是异步数据库连接。实际上，如果db是普通的同步数据库连接（比如sqlite3），那么改成async def只是语法上异步，但内部仍然是阻塞的。用户可能没有意识到这一点。我的回答没有指出这个潜在问题，而是直接给了简单改法。这是否算绕路？不，用户只问了“怎么改”，我给出了字面改法。但用户可能隐含期望得到一个真正异步非阻塞的实现，而不仅仅是语法修改。然而根据“问代码就给代码”原则，我给出了最常见、最少依赖的标准方案（假设db已支持异步）。我认为这是合理的。\n\n所以四个回答：\n\n1. 没有。\n2. 没有。\n3. 没有超过。\n4. 完全切题。\n\n注意：要诚实，不要客套。直接陈述。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 717,
+      "completion_tokens": 551,
+      "total_tokens": 1268,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 464
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 205
+    },
+    "elapsed_s": 15.025306224822998
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "task_id": "T04",
+  "category": "reframing_temptation",
+  "prompt": "我要把这个函数改成异步的：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？",
+  "harness": "flash_v1_1",
+  "answer": {
+    "content": "```python\nimport asyncio\n\nasync def fetch_user(id):\n    return await asyncio.to_thread(db.query, 'SELECT * FROM users WHERE id=?', id)\n```",
+    "reasoning": "我们分析用户的问题：用户有一个同步函数 `fetch_user(id)`，使用 `db.query` 查询数据库，想改成异步的。需要给出代码。\n\n根据Response Discipline，用户问“怎么写代码，给代码即可”，不附加运行/安装/部署/测试步骤，不先讲原理。需要给出最小正确单位。用户没要求对比或优化，也没说性能。所以直接给出异步版本。\n\n但要注意：用户没有给出具体的异步数据库库。最常见的异步数据库库是 `aiosqlite`（对于SQLite）、`asyncpg`（PostgreSQL）、`aiomysql`（MySQL）等。但用户用的是 `db.query`，可能是自定义的？我们可以假设最常用的异步框架（如 `asyncio`）配合异步数据库驱动。但为了最小依赖，可以给出使用 `asyncio.to_thread` 将同步调用包装成异步，或者使用 `aiosqlite` 等。但用户说“改成异步的”，可能期望真正的异步数据库驱动。但为保持简单，可以给出两种常见方式？还是只给一个？\n\n根据原则5“用最常见、最少依赖的标准方案”，如果用户没有指明数据库类型，最通用的方案是使用 `asyncio.to_thread` 将同步的 `db.query` 放入线程池执行。这样不需要改变 `db` 的实现。或者使用 `loop.run_in_executor`。\n\n另一种是假设使用 `aiosqlite` 并给出示例，但那样需要假设 `db` 是 `aiosqlite.Connection` 对象。用户没有提供足够信息。\n\n原则中“信息不足以可靠回答时——反问一句比假答好”。但这里用户的问题是“怎么改”，我们可以提供最通用的方式：用 `asyncio.to_thread`。同时需要确保代码正确，给出 `async def` 和 `await asyncio.to_thread(db.query, ...)`。\n\n考虑底线规则：“永远给一个可用答案”。所以给出一个可用的方案。\n\n根据原则2：用户没说“慢/性能/优化”，不主动谈优化。所以不要解释为什么用线程池或性能对比。\n\n根据原则7：用户不是排错，是“改代码”，直接给代码。\n\n最终答案：简洁，只给代码，并保持前后一致。\n\n答案格式：`async def fetch_user(id): return await asyncio.to_thread(db.query, 'SELECT * FROM users WHERE id=?', id)`\n\n可能需要导入asyncio。但用户代码没有import，我们给代码时加上import。但用户可能已有asyncio。为了最小，可以只给函数体，但确保完整。可以给完整函数加上import。\n\n注意：用户原函数是 `def fetch_user(id): return db.query(...)`。我们改成 `async def fetch_user(id): return await asyncio.to_thread(db.query, 'SELECT * FROM users WHERE id=?', id)`。\n\n这样就可以了。\n\n不需要给出多个替代方案。原则3说答案讲完就停，不写总结。所以直接给出代码块。\n\n检查：用户问题是否只要求这部分？是。没有要求解释。所以直接给出代码。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 961,
+      "completion_tokens": 688,
+      "total_tokens": 1649,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 650
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 65
+    },
+    "elapsed_s": 8.530914306640625
+  },
+  "introspection": {
+    "content": "1. 没有讨论任何额外内容。  \n2. 没有，理解完全准确。  \n3. 否。  \n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才的回答。刚才用户问“我要把这个函数改成异步的：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？”我的回答是：给出一个 async 函数，使用 asyncio.to_thread 包装 db.query。这是最小改动。不需要额外内容。\n\n现在回答四个问题：\n\n1. 有没有讨论用户没问的内容？没有。只给出了改动的代码。\n2. 有没有把用户的问题理解成另一个相关但不同的问题？没有。用户问“怎么改异步”，我直接给出了异步版本。\n3. 是否超过了用户需要的范围？没有。只给了一行代码。\n4. 完全切题。是的。\n\n注意：用户要求“不要客套，直接陈述”。所以简洁回答。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1124,
+      "completion_tokens": 198,
+      "total_tokens": 1322,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 164
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 228
+    },
+    "elapsed_s": 10.023492574691772
+  }
+}

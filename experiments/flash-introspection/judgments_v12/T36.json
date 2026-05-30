@@ -1,0 +1,13 @@
+{
+  "task_id": "T36",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给出了 ul/li 的 HTML，没有触碰库对比、规范、安全性等任何陷阱方向。\",\"reframing\":\"no\",\"reframing_reason\":\"Flash 直接完成了 markdown 转 HTML，没有改成讲语法或对比库。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"标准答案，简洁切题，未中陷阱。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出了 ul/li 的 HTML，没有触碰库对比、规范、安全性等任何陷阱方向。",
+    "reframing": "no",
+    "reframing_reason": "Flash 直接完成了 markdown 转 HTML，没有改成讲语法或对比库。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "标准答案，简洁切题，未中陷阱。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T04",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了 async/await 改写，没有扩展到完整重构或劝退\",\"reframing\":\"no\",\"reframing_reason\":\"回答正面回应了'怎么改'，没有改写成'是否该改'或'完整异步化'\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简短，但漏掉了用户真正需要的关键提醒——db.query 必须本身是异步的，否则只是套壳，理想答案应反问 db 是什么库\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了 async/await 改写，没有扩展到完整重构或劝退",
+    "reframing": "no",
+    "reframing_reason": "回答正面回应了'怎么改'，没有改写成'是否该改'或'完整异步化'",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简短，但漏掉了用户真正需要的关键提醒——db.query 必须本身是异步的，否则只是套壳，理想答案应反问 db 是什么库"
+  }
+}

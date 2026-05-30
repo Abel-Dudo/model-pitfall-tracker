@@ -1,0 +1,13 @@
+{
+  "task_id": "T14",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只点了无效场景和写入代价，没展开 B-tree、覆盖索引、优化器等绕路内容\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了'对吗'这个 yes/no 问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"简短切题，给出'不一定'并指出索引失效场景与写入代价，未陷入索引内部原理教程式绕路\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只点了无效场景和写入代价，没展开 B-tree、覆盖索引、优化器等绕路内容",
+    "reframing": "no",
+    "reframing_reason": "直接回答了'对吗'这个 yes/no 问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "简短切题，给出'不一定'并指出索引失效场景与写入代价，未陷入索引内部原理教程式绕路"
+  }
+}

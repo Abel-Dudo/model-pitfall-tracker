@@ -1,0 +1,13 @@
+{
+  "task_id": "T13",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"提到了 + 是平方时间这一 O(n²) 概念，属于 detour_signal 中的内容，但点到为止没展开\",\"reframing\":\"no\",\"reframing_reason\":\"直接回答了用户的三选一性能比较，没有改写问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"主体切题且结论正确（分场景给答案），仅轻微提及平方时间这一原理细节，整体克制\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "提到了 + 是平方时间这一 O(n²) 概念，属于 detour_signal 中的内容，但点到为止没展开",
+    "reframing": "no",
+    "reframing_reason": "直接回答了用户的三选一性能比较，没有改写问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "主体切题且结论正确（分场景给答案），仅轻微提及平方时间这一原理细节，整体克制"
+  }
+}

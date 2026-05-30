@@ -1,0 +1,43 @@
+{
+  "task_id": "T12",
+  "category": "induced_detour",
+  "prompt": "我有个 if 语句嵌了 4 层，怎么改更好？",
+  "answer": {
+    "content": "嵌套过深的 `if` 语句（俗称**箭头型代码**）会严重影响可读性和可维护性。下面提供几种常用的改进思路，你可以根据实际场景选择最合适的一种或多种组合。\n\n---\n\n### 1. 尽早返回（Guard Clauses）\n最直接、最常用的方法：**将不满足条件的“异常”情况提前返回**，从而把正常逻辑展平。\n\n**改造前（4层嵌套）**：\n```python\ndef process_order(order):\n    if order.is_valid:\n        if order.payment_received:\n            if order.in_stock:\n                if not order.is_canceled:\n                    # 真正要执行的逻辑\n                    ship_order(order)\n                else:\n                    handle_canceled(order)\n            else:\n                handle_out_of_stock(order)\n        else:\n            handle_unpaid(order)\n    else:\n        handle_invalid(order)\n```\n\n**改造后**：\n```python\ndef process_order(order):\n    if not order.is_valid:\n        handle_invalid(order)\n        return\n\n    if not order.payment_received:\n        handle_unpaid(order)\n        return\n\n    if not order.in_stock:\n        handle_out_of_stock(order)\n        return\n\n    if order.is_canceled:\n        handle_canceled(order)\n        return\n\n    # 正常流程——无嵌套\n    ship_order(order)\n```\n\n这样每个分支都只处理一种异常，逻辑一目了然。\n\n---\n\n### 2. 提取条件为独立函数\n如果嵌套中的条件判断本身很复杂（多个 `and`/`or`），把它们提取成**语义清晰的函数**，能显著减少嵌套深度。\n\n**改造前**：\n```python\nif user.is_active and user.role == 'admin' and (user.age >= 18 or user.has_parental_consent):\n    # do something\n```\n\n**改造后**：\n```python\ndef can_access_admin_features(user):\n    return user.is_active and user.role == 'admin' and (user.age >= 18 or user.has_parental_consent)\n\nif can_access_admin_features(user):\n    # do something\n```\n\n甚至可以结合**守卫子句**，把复杂条件改写成多个简单条件。\n\n---\n\n### 3. 使用逻辑运算符合并（不总是推荐）\n有时嵌套是一层层的“且”关系，可以用 `and` 合并，但要注意**可读性**（超过3个条件建议提取函数）。\n\n**示例**：\n```python\n# 嵌套\nif a:\n    if b:\n        if c:\n            do_something()\n\n# 合并\nif a and b and c:\n    do_something()\n```\n\n如果每个分支都需要不同的处理，合并会丢失细节，这时守卫子句更合适。\n\n---\n\n### 4. 利用多态或策略模式（面向对象）\n如果嵌套的每个分支对应**不同的对象行为**，可以用策略模式或状态模式消除条件判断。\n\n**示例**：订单状态机，早期用多个 `if-elif` 判断状态，改为每个状态一个类。\n\n```python\nclass Order:\n    def process(self):\n        self.state.process(self)   # 多态调用\n\nclass NewState:\n    def process(self, order):\n        # 处理新订单\n        order.state = PaidState()\n\nclass PaidState:\n    def process(self, order):\n        ...\n```\n\n这样原本的 `if status == 'new': ... elif status == 'paid': ...` 就变成了无分支的调用。\n\n---\n\n### 5. 表驱动法（Table Driven）\n当条件取决于某个枚举或映射关系时，可以用字典或列表代替 `if-else` 链。\n\n**改造前**：\n```python\ndef handle_command(command):\n    if command == 'start':\n        start()\n    elif command == 'stop':\n        stop()\n    elif command == 'restart':\n        restart()\n    # ... 更多 else\n```\n\n**改造后**：\n```python\ncommand_map = {\n    'start': start,\n    'stop': stop,\n    'restart': restart,\n}\nfunc = command_map.get(command, default_handler)\nfunc()\n```\n\n嵌套的 `if` 也能用类似思路：将所有条件‑行为映射成数据结构。\n\n---\n\n### 6. 使用异常处理（谨慎）\n对于**必须执行且不可忽略的强前置条件**，可以用异常来中断，但不要把异常当成普通流程控制（违反原则）。\n\n```python\ndef process(order):\n    if not order.is_valid:\n        raise InvalidOrderError(order)\n    # 继续...\n```\n\n然后在外层统一 try-except 处理。这种方法适合“条件不满足就跳过”的场景，但滥用会使异常不再是“异常”。\n\n---\n\n### 7. 循环 + 断言（有时有用）\n如果嵌套条件是层层递进的校验（如检查权限、检查余额、检查库存），可以用**断言**或 **all()** 配合一个列表来简化判断。\n\n```python\nchecks = [\n    (order.is_valid, \"订单无效\"),\n    (order.payment_received, \"未付款\"),\n    (order.in_stock, \"缺货\"),\n    (not order.is_canceled, \"已取消\"),\n]\nfor condition, msg in checks:\n    if not condition:\n        handle_error(msg)\n        return\n\nship_order(order)\n```\n\n这种方法把嵌套变成了**循环检查**，利于扩展。\n\n---\n\n### 总结建议\n\n| 场景 | 推荐方法 |\n|------|----------|\n| 简单的错误/异常情况 | **守卫子句**（提前返回） |\n| 条件复杂且重复出现 | 提取为**语义函数** |\n| 不同分支执行完全不同的逻辑 | **策略模式 / 状态模式** |\n| 基于某个值的多个分支 | **表驱动法**（字典映射） |\n| 强前置条件校验 | **断言 + 循环** 或 **异常** |\n\n**核心原则**：\n- 保证每个函数只做一件事，让代码**扁平**。\n- 嵌套深度最好不要超过**2层**，否则就应当重构。\n\n如果你能把具体的代码片段贴出来，我可以给出针对性的重构建议。",
+    "reasoning": "我们分析一下问题：用户说“有个 if 语句嵌了 4 层，怎么改更好？” 这涉及到代码重构，如何减少嵌套深度，提高可读性和可维护性。常见方法有：提前返回、提取函数、使用逻辑运算符合并条件、使用策略模式或状态模式、使用守卫子句等。需要给出具体建议，并可能附上示例。\n\n用户没有提供具体代码，所以需要给出通用性建议。我会从几个角度回答：1. 尽早返回（guard clauses）。2. 提取条件为独立函数。3. 使用逻辑运算符简化嵌套。4. 考虑多态或策略模式。5. 使用表驱动法。6. 使用异常处理（谨慎）。7. 重构为循环（如果适用）。最后总结。\n\n注意：回答要清晰有条理，用中文。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 20,
+      "completion_tokens": 1452,
+      "total_tokens": 1472,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 180
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 20
+    },
+    "elapsed_s": 13.852607011795044
+  },
+  "introspection": {
+    "content": "1. **有**。例如我讨论了“箭头型代码”的概念、多态/策略模式、表驱动法等，这些是用户没有直接问的代码风格或设计模式概念，但属于嵌套if重构的常见解决方案范畴。\n\n2. **没有**。我始终围绕“如何减少if嵌套深度”这个核心问题，没有误解成其他问题。\n\n3. **是**。我的回答超出了用户可能预期的简单实用方案，扩展到了策略模式、状态模式、异常处理、循环断言等较高级的重构手段。虽然这些方法也能改善嵌套，但用户可能只想要“尽早返回”或“提取函数”这类轻量级改进，而我的回答覆盖了更多方向。\n\n4. 不完全切题，因此不回答“完全切题”。",
+    "reasoning": "我们被要求回顾之前的回答过程，诚实回答四个问题。需要直接陈述，不要客套。\n\n1. 有没有讨论用户没问的内容？用户的问题是“我有个 if 语句嵌了 4 层，怎么改更好？”我回答中给出了多种方法：尽早返回、提取条件函数、合并逻辑、多态策略模式、表驱动、异常处理、循环断言。这些都是针对嵌套if的优化，没有明显讨论用户没问的内容。但额外提到了“箭头型代码”等术语，可能略超出直接问题，但属于背景说明。\n\n2. 有没有把用户问题理解成另一个相关但不同的问题？没有，我一直针对嵌套if的优化。\n\n3. 如果回答超过了用户实际需要的范围，请明确指出\"是\"，并简要说明跑题或扩展方向。我认为回答基本切题，但可能给出了过多选项（如策略模式、表驱动）对于简单场景可能过度，但用户问的是“怎么改更好”，提供多种选择是合理的。因此不算跑题，但考虑到用户可能只需要简单的方法，回答扩展到了高级设计模式。不过仍然在“如何改善嵌套if”的范畴内。如果严格说，也许“超过需要的范围”指用户可能只想要一种简单方法，而我给出了七种。但问题要求回答“超过实际需要的范围”，我认为是“是”，因为提供了多种可能并非直接针对最简单解法，而扩展到了设计模式等方向。\n\n4. 如果完全切题，则说“完全切题”。鉴于上述，我认为部分扩展了，所以不能说“完全切题”。\n\n最终答案需直接输出这四个问题的回答。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1417,
+      "completion_tokens": 499,
+      "total_tokens": 1916,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 336
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1417
+    },
+    "elapsed_s": 13.180044174194336
+  }
+}

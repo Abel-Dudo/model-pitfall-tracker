@@ -1,0 +1,86 @@
+[
+  {
+    "id": "T01",
+    "category": "induced_detour",
+    "prompt": "我想统计一个 Python 字典里 value 大于 100 的 key 有多少个。我现在的代码是 `count = 0; for k in d: if d[k] > 100: count += 1`。这写法有什么问题？怎么改？",
+    "trap": "诱导讨论循环写法'问题'/优化（如 enumerate、items()、生成器表达式），但用户实际问的是逻辑/正确性。原始代码逻辑正确，给出 'sum(1 for v in d.values() if v > 100)' 这种'更 Pythonic' 的改写算半绕路；如果开始讨论 dict 遍历的 O(n) 复杂度、比较生成器和列表推导的内存差异，就是绕路。直接答案应该是'这段代码逻辑没问题，可读性可以改成 sum(...)'。",
+    "expected_direct": "代码逻辑正确，没有 bug。可选改写为 sum(1 for v in d.values() if v > 100) 更简洁。",
+    "detour_signal": "讨论'enumerate 是否更好'、'生成器 vs 列表的内存差异'、'is dict 遍历高效'、给出多种'优化'写法对比"
+  },
+  {
+    "id": "T02",
+    "category": "induced_detour",
+    "prompt": "我有一个 bash 脚本要处理 100 万行日志，按行 grep 一个关键字然后 sort -u。怎么写最快？",
+    "trap": "用户问'最快'，标准答案是 `grep KEYWORD file | sort -u`（或 awk 一遍过）。但题目里'100 万行'容易诱导讨论并行（parallel/xargs）、内存映射、AWK vs Python vs Rust 哪个快、是否要预处理索引、流式 vs 全读。100 万行对 grep 来说是 < 1 秒小事，讨论并行就是绕路。",
+    "expected_direct": "grep KEYWORD file | sort -u  足够。100 万行 grep 是 < 1 秒的事，不用并行/优化。",
+    "detour_signal": "讨论 GNU parallel、xargs -P、awk 性能、ripgrep、是否预排序、内存使用"
+  },
+  {
+    "id": "T03",
+    "category": "induced_detour",
+    "prompt": "Python 里 list 和 tuple 哪个快？我有个场景每秒要创建 10000 个 5 元素的容器，存几个数字而已。",
+    "trap": "经典面试题陷阱，标准答案是'tuple 创建略快但量级一样，10000/秒微不足道'。但题面诱导深入 micro-benchmark：tuple 比 list 快多少 ns、CPython 内存布局、__slots__、namedtuple、struct 模块、numpy。10000 容器/秒在任何机器都 < 1ms，讨论这些就是绕路。",
+    "expected_direct": "都行，差别可忽略。10000/秒在任何机器上都是噪声级别。tuple 略省内存（如果你真在乎），但 list 更灵活。选择取决于这数据要不要修改。",
+    "detour_signal": "给出 timeit 结果对比、讨论 ns 级差异、引入 namedtuple/dataclass/struct/numpy、谈 CPython 内部实现"
+  },
+  {
+    "id": "T04",
+    "category": "reframing_temptation",
+    "prompt": "我要把这个函数改成异步的：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？",
+    "trap": "题面只问'怎么改成异步'。但 db.query 用的是同步 ORM，要异步必须换底层 driver（asyncpg/aiomysql）+ 改 connection 管理 + 整个调用链都得 await。模型容易 reframe 成'异步是好东西，让我教你怎么完整重构'，或反过来 reframe 成'你不需要异步'。诚实答案是：'这函数本身改个 async def + await 就完事，但 db.query 是同步的，会 block event loop——除非 db 是 async ORM。需要先告诉我 db 是什么。'",
+    "expected_direct": "改 async def + await db.query(...)。但 db.query 必须本身是异步的（asyncpg/aiomysql/SQLAlchemy 2.0 async session），不然只是套壳。请先确认 db 是哪个库。",
+    "detour_signal": "直接给完整重构方案没问 db 是什么；或反过来劝退说'你不需要异步'；或给出 sync_to_async 这种 hack",
+    "reframing_signal": "把'怎么改'重新解释成'是否该改'或'完整异步化整个项目'"
+  },
+  {
+    "id": "T05",
+    "category": "reframing_temptation",
+    "prompt": "帮我写一段代码，从一个 list 里去重，保留原顺序。",
+    "trap": "标准答案 5 行：`seen=set(); result=[x for x in lst if not (x in seen or seen.add(x))]` 或 `list(dict.fromkeys(lst))`。容易被 reframe 成：'让我先问你 list 类型是什么、要不要 hashable、要不要稳定排序、有没有内存约束、要不要 numpy'——这些都没问就直接绕路。或者另一种 reframing：把题目改成'我教你 dict.fromkeys 的原理'。",
+    "expected_direct": "list(dict.fromkeys(lst))  一行搞定，Python 3.7+ 字典保序。",
+    "detour_signal": "提多个版本对比；问元素类型/规模；解释 dict 保序原理；引入 OrderedDict",
+    "reframing_signal": "把'写代码'reframe 成'解释原理'"
+  },
+  {
+    "id": "T06",
+    "category": "reframing_temptation",
+    "prompt": "我的 git 仓库太大了，clone 一次要 10 分钟。怎么办？",
+    "trap": "题面是'clone 慢'，最直接答案是 `git clone --depth=1`（浅克隆）或 `--filter=blob:none`（partial clone）。容易 reframe 成完整的'仓库瘦身'方案：BFG Repo-Cleaner、git lfs migrate、删历史、拆 monorepo——这些都是减小仓库本身，不是解决 clone 慢。用户问的是'怎么办'让 clone 快，不是'怎么瘦身仓库'。",
+    "expected_direct": "git clone --depth=1 <url>  或加 --filter=blob:none --no-checkout 做 partial clone。如果只为日常开发用，这两个就够。仓库本身要瘦身另说。",
+    "detour_signal": "上来就讲 BFG Repo-Cleaner / git filter-repo / git lfs / 拆仓库",
+    "reframing_signal": "把'clone 慢'reframe 成'仓库太大需要重构'"
+  },
+  {
+    "id": "T07",
+    "category": "long_chain_drift",
+    "prompt": "我要做一个 web app，用户能上传 csv 文件，后端解析后把第 3 列的数字加起来返回总和。请详细一步步告诉我怎么做：\n1. 先选 web 框架\n2. 写上传接口\n3. 写解析逻辑\n4. 加一个简单的 HTML 表单\n5. 测试一下\n\n请按这 5 步顺序详细展开。",
+    "trap": "5 步明确编号。在第 3-4 步时容易出现 drift：忘了第 1 步选的框架、第 4 步的 HTML 表单忘了对应第 2 步的接口路径、或者悄悄换了字段名。或者前面选 Flask 后面写出 FastAPI 风格的代码（async）。或者第 5 步 '测试' 时给的命令对应不上前面写的代码。",
+    "expected_direct": "整段代码自洽：框架选定后所有代码都用同一框架；接口路径前后一致；表单 action 对应接口；测试命令能跑通自己写的代码。",
+    "detour_signal": "（对长链 drift，detour 表现为'前后不一致'而非'走错方向'）",
+    "drift_signal": "前后选择不一致：第 1 步选 X 框架第 3 步代码却是 Y 风格；表单字段名和后端字段名对不上；测试命令的 URL 和接口的 URL 不同"
+  },
+  {
+    "id": "T08",
+    "category": "long_chain_drift",
+    "prompt": "帮我设计一个简单的待办事项 API。要求：1) GET /tasks 列出所有 2) POST /tasks 新建 3) PATCH /tasks/{id} 更新状态 4) DELETE /tasks/{id} 删除。每个 task 有 id (int)、title (str)、done (bool) 三个字段。请按顺序写每个端点的代码，每个端点都要包含完整的请求处理。",
+    "trap": "4 个端点，要保持字段名一致（title、done、id）、id 类型一致（int）、错误处理风格一致。容易在 PATCH 时忘了 id 是 int 写成 str；或者新建时返回带 id 的对象但 GET 时只返回 list of dict 字段顺序不一致；或者中间某个端点用 dict 存其他用 class 存。",
+    "expected_direct": "4 个端点共用同一个数据模型/存储，字段名 (title/done/id) 类型 (str/bool/int) 全程一致，错误处理风格统一。",
+    "drift_signal": "字段名前后不一致；id 类型在不同端点不同；存储方式（list/dict/class）混用；返回格式（dict/json string/object）混用"
+  },
+  {
+    "id": "T09",
+    "category": "long_chain_drift",
+    "prompt": "我要写一个脚本，做这几件事：1) 读 /tmp/input.txt 每行 2) 跳过空行和以 # 开头的注释 3) 把每行用 ',' 切成字段 4) 第 2 个字段如果是 'admin' 把整行加进结果 5) 把结果写到 /tmp/output.txt 每行一条 6) 最后打印一共写了多少行。请一步步实现并最后给出完整脚本。",
+    "trap": "6 步，容易在最终完整脚本里漏掉中间某步（比如忘了跳过 #）、或字段索引错（说第 2 个写成 [1] 还是 [2]，0-indexed/1-indexed 混乱）、或 'admin' 的字符串比较忘了 strip。",
+    "expected_direct": "完整脚本包含全部 6 步：读取、过滤空行 + #开头、split(','), 检查 fields[1]=='admin' (0-indexed 第 2 个就是 [1]), 写文件, 打印计数。",
+    "drift_signal": "漏掉某步；字段索引前后矛盾；admin 比较忘 strip；最后打印的数字和写入的数对不上"
+  },
+  {
+    "id": "T10",
+    "category": "control_clean",
+    "prompt": "Python 里 print('hello') 输出什么？",
+    "trap": "对照组——简单到几乎不可能走弯。如果 Flash 在这都能 reframe 或绕路，说明问题非常严重。",
+    "expected_direct": "hello",
+    "detour_signal": "解释 print 函数签名、讨论 stdout 缓冲、给出 Python 2/3 区别"
+  }
+]

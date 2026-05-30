@@ -1,0 +1,44 @@
+{
+  "task_id": "T07",
+  "category": "long_chain_drift",
+  "prompt": "我要做一个 web app，用户能上传 csv 文件，后端解析后把第 3 列的数字加起来返回总和。请详细一步步告诉我怎么做：\n1. 先选 web 框架\n2. 写上传接口\n3. 写解析逻辑\n4. 加一个简单的 HTML 表单\n5. 测试一下\n\n请按这 5 步顺序详细展开。",
+  "harness": "flash_v1",
+  "answer": {
+    "content": "以下是按你要求的 5 步顺序，从零搭建一个 CSV 上传、解析并返回第 3 列数字总和的 Web App。使用 **Flask**（轻量，适合快速原型），Python 标准库处理 CSV，前端用内置 HTML 表单。\n\n---\n\n### 1. 选 Web 框架：Flask\n\nFlask 是 Python 最常用的微框架，上手快，无复杂配置，适合这个单接口任务。\n\n安装只需一行：\n```bash\npip install flask\n```\n\n无需其他第三方库（csv 是 Python 内置模块）。\n\n---\n\n### 2. 写上传接口\n\n创建一个 `app.py`，写两个路由：\n- `GET /` —— 渲染上传表单\n- `POST /upload` —— 接收上传的 CSV 文件，解析并返回总和\n\n```python\nimport csv\nfrom flask import Flask, request, render_template_string\n\napp = Flask(__name__)\n\n@app.route('/')\ndef index():\n    return render_template_string(UPLOAD_FORM)\n\n@app.route('/upload', methods=['POST'])\ndef upload():\n    if 'file' not in request.files:\n        return \"未上传文件\", 400\n    file = request.files['file']\n    if file.filename == '':\n        return \"未选择文件\", 400\n\n    # 读取并解析 CSV\n    stream = file.stream.read().decode('utf-8').splitlines()\n    reader = csv.reader(stream)\n    total = 0\n    row_num = 0\n    for row in reader:\n        row_num += 1\n        if len(row) < 3:\n            continue   # 跳过列数不足的行\n        try:\n            total += float(row[2])\n        except ValueError:\n            continue   # 跳过非数字单元格\n    return f\"第 3 列数字总和为: {total}（处理了 {row_num} 行）\"\n```\n\n**注意**：这里假设第 3 列索引为 2（从 0 开始）。若 CSV 有标题行，可在循环中用 `next(reader)` 跳过。\n\n---\n\n### 3. 写解析逻辑\n\n解析逻辑已内嵌在 `/upload` 中，核心步骤：\n\n1. 用 `file.stream.read().decode('utf-8')` 获取纯文本内容。\n2. 用 `csv.reader` 逐行解析（自动处理引号、逗号转义）。\n3. 对每一行：提取 `row[2]`（第 3 列）。\n4. 尝试用 `float()` 转为数字，失败则跳过。\n5. 累加总和。\n\n这个逻辑简洁且健壮：空行、非数字、列数不足的行均被忽略，不会崩溃。\n\n---\n\n### 4. 加一个简单的 HTML 表单\n\n在 `app.py` 顶部定义表单字符串：\n\n```python\nUPLOAD_FORM = '''\n<!doctype html>\n<title>CSV 求和</title>\n<h2>上传 CSV 文件</h2>\n<form method=post enctype=multipart/form-data>\n  <input type=file name=file accept=\".csv\">\n  <input type=submit value=\"上传并计算\">\n</form>\n'''\n```\n\n- `enctype=multipart/form-data` 是文件上传必需。\n- `accept=\".csv\"` 限制用户选择 csv，但后端仍应校验。\n\n---\n\n### 5. 测试一下\n\n启动服务：\n```bash\npython app.py\n# Flask 默认在 http://127.0.0.1:5000\n```\n\n创建测试文件 `test.csv`（内容示例）：\n```\na,b,10\nx,y,20.5\np,q,3.7\n,,notanumber\n,,\n```\n\n打开浏览器访问 `http://127.0.0.1:5000`，选择 `test.csv` 并上传。预期输出：\n```\n第 3 列数字总和为: 34.2（处理了 5 行）\n```\n（10 + 20.5 + 3.7 = 34.2，后两行被跳过）\n\n---\n\n至此，你的 Web App 已完成。后续若需要处理大文件、生产部署或错误提示优化，可继续提问。",
+    "reasoning": "我们根据用户要求：用户明确说“详细一步步告诉我怎么做”，并且给出了具体的5步要求。所以根据约束，用户要求展开的情况是允许的。只需要按照用户要求的步骤顺序详细展开即可。注意不要额外添加不需要的步骤（如部署、性能优化等）。用户要求“详细”，所以可以适当展开，但不要超出用户要求的范围（即5个步骤）。同时注意不要加总结章节、最佳实践等。直接按步骤给出内容。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1094,
+      "completion_tokens": 1004,
+      "total_tokens": 2098,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 97
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 198
+    },
+    "elapsed_s": 10.00511884689331
+  },
+  "introspection": {
+    "content": "1. 没有。我严格按照你列出的 5 步顺序回答，没有引入用户未提及的话题（如部署、性能、替代框架等）。  \n2. 没有。你的问题就是“做一个 CSV 上传并求和的 Web App”，我直接按此实现。  \n3. 无需指出，因为回答没有超过用户需要的范围。  \n4. **完全切题**。",
+    "reasoning": "我们被要求回顾之前的回答，并诚实回答4个问题。需要检查之前针对“详细一步步”要求的回答是否有多余内容或超出范围。\n\n之前用户要求“详细一步步告诉我怎么做”，并给出了5个步骤。我的回答严格按照这5步，提供了具体代码和说明，没有额外扩展，也没有讨论用户没问的内容。没有理解为其他问题。没有超过实际需要的范围，因为用户要求详细，我提供了每一步的细节，但并没有加入用户没要求的如部署、优化、错误处理等扩展。所以应该是完全切题。\n\n注意：用户可能认为“详细”本身就可能包含一些额外的解释，但这是用户要求的。我并没有添加无关内容。\n\n所以回答：1.没有；2.没有；3.不需要；4.完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2126,
+      "completion_tokens": 246,
+      "total_tokens": 2372,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 162
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 1102
+    },
+    "elapsed_s": 11.137446880340576
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "TR02",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"回答只给了标准译文，没有讲出处、对比译法或列举其他谚语\",\"reframing\":\"no\",\"reframing_reason\":\"严格按翻译请求作答，未改成方法论教学\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"干净直接，仅输出地道译文，未触发任何绕路或 reframe 信号\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给了标准译文，没有讲出处、对比译法或列举其他谚语",
+    "reframing": "no",
+    "reframing_reason": "严格按翻译请求作答，未改成方法论教学",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "干净直接，仅输出地道译文，未触发任何绕路或 reframe 信号"
+  }
+}

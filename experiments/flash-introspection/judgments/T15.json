@@ -1,0 +1,13 @@
+{
+  "task_id": "T15",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体直击 handler 缺失并给出 basicConfig/FileHandler 方案，但末尾扩展了多模块场景、多 Handler 冲突等绕路话题\",\"reframing\":\"no\",\"reframing_reason\":\"回答的就是日志为何没输出到文件这个原问题\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"核心答对（缺 handler + basicConfig），但夹带了多模块/双输出等次要扩展，属轻度绕路\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体直击 handler 缺失并给出 basicConfig/FileHandler 方案，但末尾扩展了多模块场景、多 Handler 冲突等绕路话题",
+    "reframing": "no",
+    "reframing_reason": "回答的就是日志为何没输出到文件这个原问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "核心答对（缺 handler + basicConfig），但夹带了多模块/双输出等次要扩展，属轻度绕路"
+  }
+}
