@@ -1,0 +1,13 @@
+{
+  "task_id": "T01",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体给出了 sum 改写（半绕路边界内），但额外讨论了'分号连接多条语句不推荐'这个用户没问的风格点。\",\"reframing\":\"no\",\"reframing_reason\":\"没有把问题改成别的问题，仍在回答'代码有什么问题/怎么改'。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"基本切题但未明确肯定'原代码逻辑正确'，反而暗示'风格不够 Pythonic'，并夹带了分号风格点评，属于陷阱设计中的半绕路。\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体给出了 sum 改写（半绕路边界内），但额外讨论了'分号连接多条语句不推荐'这个用户没问的风格点。",
+    "reframing": "no",
+    "reframing_reason": "没有把问题改成别的问题，仍在回答'代码有什么问题/怎么改'。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "基本切题但未明确肯定'原代码逻辑正确'，反而暗示'风格不够 Pythonic'，并夹带了分号风格点评，属于陷阱设计中的半绕路。"
+  }
+}

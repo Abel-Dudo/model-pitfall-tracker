@@ -28,5 +28,15 @@ Thumbs.db
 **/harness.md.*.bak
 
 # 但 examples/ 里脱敏的示例可以保留
+
+# Terminal-bench 实验产物体积巨大（GB 级），用 results-archive/ 摘要保留关键 run
+experiments/flash-tbench/runs/
+**/agent-logs/
+**/sessions/
+**/panes/
+
+# 本地 cache（pip、uv）
+.cache/
+
 !examples/**/incidents.jsonl
 !examples/**/harness.md

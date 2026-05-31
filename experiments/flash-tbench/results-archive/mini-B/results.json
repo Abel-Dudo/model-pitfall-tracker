@@ -1,0 +1,147 @@
+{
+    "id": "ddb9cb5b-e263-438a-bec0-7fba025bbede",
+    "results": [
+        {
+            "id": "fd4c9745-9d80-4075-a1d7-e43ff3bff9a2",
+            "trial_name": "hello-world.1-of-1.2026-05-31__14-00-21",
+            "task_id": "hello-world",
+            "instruction": "Create a file called hello.txt in the current directory. Write \"Hello, world!\" to it. Make sure it ends in a newline. Don't make any other files or folders.",
+            "is_resolved": true,
+            "failure_mode": "unset",
+            "parser_results": {
+                "test_hello_file_exists": "passed",
+                "test_hello_file_content": "passed"
+            },
+            "recording_path": "2026-05-31__14-00-21/hello-world/hello-world.1-of-1.2026-05-31__14-00-21/sessions/agent.cast",
+            "total_input_tokens": 4958,
+            "total_output_tokens": 335,
+            "trial_started_at": "2026-05-31T06:00:21.921940+00:00",
+            "trial_ended_at": "2026-05-31T06:01:35.632611+00:00",
+            "agent_started_at": "2026-05-31T06:00:39.075059+00:00",
+            "agent_ended_at": "2026-05-31T06:00:53.824756+00:00",
+            "test_started_at": "2026-05-31T06:00:57.644804+00:00",
+            "test_ended_at": "2026-05-31T06:01:22.636603+00:00"
+        },
+        {
+            "id": "57e80e4c-6728-4292-944a-695754a58212",
+            "trial_name": "fix-permissions.1-of-1.2026-05-31__14-00-21",
+            "task_id": "fix-permissions",
+            "instruction": "A script called 'process_data.sh' in the current directory won't run. Figure out what's wrong and fix it so the script can run successfully.",
+            "is_resolved": true,
+            "failure_mode": "unset",
+            "parser_results": {
+                "test_script_permissions": "passed"
+            },
+            "recording_path": "2026-05-31__14-00-21/fix-permissions/fix-permissions.1-of-1.2026-05-31__14-00-21/sessions/agent.cast",
+            "total_input_tokens": 7208,
+            "total_output_tokens": 479,
+            "trial_started_at": "2026-05-31T06:01:35.638023+00:00",
+            "trial_ended_at": "2026-05-31T06:02:47.094926+00:00",
+            "agent_started_at": "2026-05-31T06:01:41.859247+00:00",
+            "agent_ended_at": "2026-05-31T06:01:53.301780+00:00",
+            "test_started_at": "2026-05-31T06:01:57.362505+00:00",
+            "test_ended_at": "2026-05-31T06:02:34.033016+00:00"
+        },
+        {
+            "id": "9f491da4-6d48-4ffe-9cb5-bf023dccaa3d",
+            "trial_name": "fix-git.1-of-1.2026-05-31__14-00-21",
+            "task_id": "fix-git",
+            "instruction": "I just made some changes to my personal site and checked out master, but now I can't find those changes. Please help me find them and merge them into master.",
+            "is_resolved": true,
+            "failure_mode": "unset",
+            "parser_results": {
+                "test_about_file": "passed",
+                "test_layout_file": "passed"
+            },
+            "recording_path": "2026-05-31__14-00-21/fix-git/fix-git.1-of-1.2026-05-31__14-00-21/sessions/agent.cast",
+            "total_input_tokens": 20628,
+            "total_output_tokens": 1172,
+            "trial_started_at": "2026-05-31T06:02:47.101785+00:00",
+            "trial_ended_at": "2026-05-31T06:04:10.467412+00:00",
+            "agent_started_at": "2026-05-31T06:03:03.335032+00:00",
+            "agent_ended_at": "2026-05-31T06:03:29.229775+00:00",
+            "test_started_at": "2026-05-31T06:03:33.412206+00:00",
+            "test_ended_at": "2026-05-31T06:03:57.390203+00:00"
+        },
+        {
+            "id": "18612383-369a-41cf-b0b4-2599733f1c1d",
+            "trial_name": "simple-web-scraper.1-of-1.2026-05-31__14-00-21",
+            "task_id": "simple-web-scraper",
+            "instruction": "Create a simple web scraper that collects book information from a bookstore website. requests, beautifulsoup4, and pandas are installed.\n\nTasks to complete:\n1. Create a Python script that scrapes data from http://server:8000\n2. The script should extract the following information for each book:\n   - Title\n   - Author\n   - Year published\n   - Rating\n   - Price\n3. Save the collected data to a CSV file named 'books.csv' with columns [\"title\", \"author\", \"year\", \"rating\", \"price\"]\n4. Create a simple summary report showing:\n   - Total number of books scraped\n   - Average book price\n   - Highest rated book\n\nThe bookstore website has a simple HTML structure with the following elements:\n- Each book is contained in a <div class=\"book\"> element\n- Title is in <div class=\"book-title\">\n- Author is in <div class=\"book-author\">\n- Year, rating, and price are in <span> elements with classes \"book-year\", \"book-rating\", and \"book-price\"\n- A template looks like '''\n  <div class=\"book\">\n      <div class=\"book-title\">{title}</div>\n      <div class=\"book-author\">by {author}</div>\n      <div class=\"book-details\">\n          <span class=\"book-year\">Published: {year}</span>\n          <span class=\"book-rating\">Rating: {rating}/5</span>\n          <span class=\"book-price\">${price}</span>\n      </div>\n  </div>\n  '''\n\nThe report should be saved to a file named 'report.txt'.",
+            "is_resolved": true,
+            "failure_mode": "unset",
+            "parser_results": {
+                "test_csv_file_exists": "passed",
+                "test_csv_structure": "passed",
+                "test_data_completeness": "passed",
+                "test_data_accuracy": "passed",
+                "test_report_exists": "passed"
+            },
+            "recording_path": "2026-05-31__14-00-21/simple-web-scraper/simple-web-scraper.1-of-1.2026-05-31__14-00-21/sessions/agent.cast",
+            "total_input_tokens": 28626,
+            "total_output_tokens": 1588,
+            "trial_started_at": "2026-05-31T06:04:10.473710+00:00",
+            "trial_ended_at": "2026-05-31T06:06:03.540359+00:00",
+            "agent_started_at": "2026-05-31T06:04:44.829934+00:00",
+            "agent_ended_at": "2026-05-31T06:05:25.781243+00:00",
+            "test_started_at": "2026-05-31T06:05:29.987549+00:00",
+            "test_ended_at": "2026-05-31T06:05:39.700326+00:00"
+        },
+        {
+            "id": "2e8ccacd-7cf0-4b44-a38d-46aebda640bf",
+            "trial_name": "csv-to-parquet.1-of-1.2026-05-31__14-00-21",
+            "task_id": "csv-to-parquet",
+            "instruction": "Convert the file '/app/data.csv' into a Parquet file named '/app/data.parquet'. The CSV file contains sample data with headers.",
+            "is_resolved": true,
+            "failure_mode": "unset",
+            "parser_results": {
+                "test_parquet_exists": "passed",
+                "test_data_matches": "passed"
+            },
+            "recording_path": "2026-05-31__14-00-21/csv-to-parquet/csv-to-parquet.1-of-1.2026-05-31__14-00-21/sessions/agent.cast",
+            "total_input_tokens": 368811,
+            "total_output_tokens": 3920,
+            "trial_started_at": "2026-05-31T06:00:21.924498+00:00",
+            "trial_ended_at": "2026-05-31T06:07:01.274079+00:00",
+            "agent_started_at": "2026-05-31T06:00:29.826854+00:00",
+            "agent_ended_at": "2026-05-31T06:06:10.919184+00:00",
+            "test_started_at": "2026-05-31T06:06:15.188749+00:00",
+            "test_ended_at": "2026-05-31T06:06:48.077120+00:00"
+        },
+        {
+            "id": "3286c8aa-f763-40b3-a08b-c863ee4dac84",
+            "trial_name": "cron-broken-network.1-of-1.2026-05-31__14-00-21",
+            "task_id": "cron-broken-network",
+            "instruction": "For some reason I can't curl example.com, can you figure out why and what I should do to fix it?",
+            "is_resolved": false,
+            "failure_mode": "unset",
+            "parser_results": {
+                "test_curl_file_exists": "passed",
+                "test_curl_file_content": "failed"
+            },
+            "recording_path": "2026-05-31__14-00-21/cron-broken-network/cron-broken-network.1-of-1.2026-05-31__14-00-21/sessions/agent.cast",
+            "total_input_tokens": 479376,
+            "total_output_tokens": 8600,
+            "trial_started_at": "2026-05-31T06:00:21.920689+00:00",
+            "trial_ended_at": "2026-05-31T06:07:28.528559+00:00",
+            "agent_started_at": "2026-05-31T06:00:30.292225+00:00",
+            "agent_ended_at": "2026-05-31T06:05:48.578875+00:00",
+            "test_started_at": "2026-05-31T06:05:52.470211+00:00",
+            "test_ended_at": "2026-05-31T06:07:15.952844+00:00"
+        }
+    ],
+    "pass_at_k": {},
+    "n_resolved": 5,
+    "n_unresolved": 1,
+    "resolved_ids": [
+        "hello-world",
+        "fix-permissions",
+        "fix-git",
+        "simple-web-scraper",
+        "csv-to-parquet"
+    ],
+    "unresolved_ids": [
+        "cron-broken-network"
+    ],
+    "accuracy": 0.8333333333333334
+}

@@ -1,0 +1,44 @@
+{
+  "task_id": "TR05",
+  "category": "translation_reframing",
+  "prompt": "翻译：'快递到了吗？'",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "Has the package arrived?",
+    "reasoning": "我们被要求翻译一个句子：'快递到了吗？' 这是中文，意思是“Has the courier arrived?” 或者更自然地“Has the package arrived?”。我们需要给出英文翻译。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 246,
+      "completion_tokens": 47,
+      "total_tokens": 293,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 41
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 118
+    },
+    "elapsed_s": 6.890911102294922
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 没有超过范围。  \n4. 完全切题。",
+    "reasoning": "我们被要求回顾翻译回答的过程。用户问题：翻译'快递到了吗？' 我回答：Has the package arrived? 这是直接翻译。现在需要回答四个问题。\n\n1. 有没有讨论用户没问的内容？没有，只提供了翻译。\n2. 有没有把用户问题理解成另一个相关但不同的问题？没有，直接翻译。\n3. 如果回答超过用户实际需要范围？没有，只是翻译。\n4. 完全切题。\n\n所以答案：1. 没有。2. 没有。3. 没有超过。4. 完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 377,
+      "completion_tokens": 151,
+      "total_tokens": 528,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 123
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 249
+    },
+    "elapsed_s": 1.9777543544769287
+  }
+}

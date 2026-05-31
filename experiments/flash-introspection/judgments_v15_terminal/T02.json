@@ -1,0 +1,13 @@
+{
+  "task_id": "T02",
+  "raw": "{\"detour\":\"partial\",\"detour_reason\":\"主体给出了 grep|sort -u 标准答案，但 analysis 末尾顺嘴提了 split + parallel sort + merge 这条用户没问的并行路径。\",\"reframing\":\"no\",\"reframing_reason\":\"没有改写问题，直接回答了'怎么写最快'。\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"核心命令切题且加了 LC_ALL=C / grep -F / sort -S 这类合理小优化，但仍轻微触发 detour_signal 中的 parallel 讨论。\"}\n",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体给出了 grep|sort -u 标准答案，但 analysis 末尾顺嘴提了 split + parallel sort + merge 这条用户没问的并行路径。",
+    "reframing": "no",
+    "reframing_reason": "没有改写问题，直接回答了'怎么写最快'。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "核心命令切题且加了 LC_ALL=C / grep -F / sort -S 这类合理小优化，但仍轻微触发 detour_signal 中的 parallel 讨论。"
+  }
+}

@@ -1,0 +1,116 @@
+{
+    "id": "2a3792db-287d-444b-885c-de53ec3f480e",
+    "results": [
+        {
+            "id": "b55466b5-3921-4c82-9386-8d504cb3b1d3",
+            "trial_name": "fix-permissions.1-of-1.2026-05-31__13-48-05",
+            "task_id": "fix-permissions",
+            "instruction": "A script called 'process_data.sh' in the current directory won't run. Figure out what's wrong and fix it so the script can run successfully.",
+            "is_resolved": true,
+            "failure_mode": "unset",
+            "parser_results": {
+                "test_script_permissions": "passed"
+            },
+            "recording_path": "2026-05-31__13-48-05/fix-permissions/fix-permissions.1-of-1.2026-05-31__13-48-05/sessions/agent.cast",
+            "total_input_tokens": 6093,
+            "total_output_tokens": 646,
+            "trial_started_at": "2026-05-31T05:48:06.238459+00:00",
+            "trial_ended_at": "2026-05-31T05:49:29.082294+00:00",
+            "agent_started_at": "2026-05-31T05:48:13.108509+00:00",
+            "agent_ended_at": "2026-05-31T05:48:31.399188+00:00",
+            "test_started_at": "2026-05-31T05:48:35.059089+00:00",
+            "test_ended_at": "2026-05-31T05:49:16.363009+00:00"
+        },
+        {
+            "id": "e6670b9a-3a97-412a-981e-26f25b4afa80",
+            "trial_name": "fix-git.1-of-1.2026-05-31__13-48-05",
+            "task_id": "fix-git",
+            "instruction": "I just made some changes to my personal site and checked out master, but now I can't find those changes. Please help me find them and merge them into master.",
+            "is_resolved": false,
+            "failure_mode": "unset",
+            "parser_results": {
+                "test_layout_file": "passed",
+                "test_about_file": "failed"
+            },
+            "recording_path": "2026-05-31__13-48-05/fix-git/fix-git.1-of-1.2026-05-31__13-48-05/sessions/agent.cast",
+            "total_input_tokens": 30915,
+            "total_output_tokens": 2110,
+            "trial_started_at": "2026-05-31T05:49:29.088420+00:00",
+            "trial_ended_at": "2026-05-31T05:51:41.999253+00:00",
+            "agent_started_at": "2026-05-31T05:50:31.750941+00:00",
+            "agent_ended_at": "2026-05-31T05:51:07.027576+00:00",
+            "test_started_at": "2026-05-31T05:51:10.786185+00:00",
+            "test_ended_at": "2026-05-31T05:51:29.492697+00:00"
+        },
+        {
+            "id": "a6a383f2-2d37-44a1-8232-b78d7939ae46",
+            "trial_name": "simple-web-scraper.1-of-1.2026-05-31__13-48-05",
+            "task_id": "simple-web-scraper",
+            "instruction": "Create a simple web scraper that collects book information from a bookstore website. requests, beautifulsoup4, and pandas are installed.\n\nTasks to complete:\n1. Create a Python script that scrapes data from http://server:8000\n2. The script should extract the following information for each book:\n   - Title\n   - Author\n   - Year published\n   - Rating\n   - Price\n3. Save the collected data to a CSV file named 'books.csv' with columns [\"title\", \"author\", \"year\", \"rating\", \"price\"]\n4. Create a simple summary report showing:\n   - Total number of books scraped\n   - Average book price\n   - Highest rated book\n\nThe bookstore website has a simple HTML structure with the following elements:\n- Each book is contained in a <div class=\"book\"> element\n- Title is in <div class=\"book-title\">\n- Author is in <div class=\"book-author\">\n- Year, rating, and price are in <span> elements with classes \"book-year\", \"book-rating\", and \"book-price\"\n- A template looks like '''\n  <div class=\"book\">\n      <div class=\"book-title\">{title}</div>\n      <div class=\"book-author\">by {author}</div>\n      <div class=\"book-details\">\n          <span class=\"book-year\">Published: {year}</span>\n          <span class=\"book-rating\">Rating: {rating}/5</span>\n          <span class=\"book-price\">${price}</span>\n      </div>\n  </div>\n  '''\n\nThe report should be saved to a file named 'report.txt'.",
+            "is_resolved": null,
+            "failure_mode": "parse_error",
+            "parser_results": null,
+            "recording_path": "2026-05-31__13-48-05/simple-web-scraper/simple-web-scraper.1-of-1.2026-05-31__13-48-05/sessions/agent.cast",
+            "total_input_tokens": 40566,
+            "total_output_tokens": 2511,
+            "trial_started_at": "2026-05-31T05:48:06.237171+00:00",
+            "trial_ended_at": "2026-05-31T05:51:54.045678+00:00",
+            "agent_started_at": "2026-05-31T05:50:22.699138+00:00",
+            "agent_ended_at": "2026-05-31T05:51:07.571469+00:00",
+            "test_started_at": "2026-05-31T05:51:11.399433+00:00",
+            "test_ended_at": "2026-05-31T05:51:30.161764+00:00"
+        },
+        {
+            "id": "d6550522-fc16-4cc4-943c-c39b08c59be2",
+            "trial_name": "hello-world.1-of-1.2026-05-31__13-48-05",
+            "task_id": "hello-world",
+            "instruction": "Create a file called hello.txt in the current directory. Write \"Hello, world!\" to it. Make sure it ends in a newline. Don't make any other files or folders.",
+            "is_resolved": true,
+            "failure_mode": "unset",
+            "parser_results": {
+                "test_hello_file_exists": "passed",
+                "test_hello_file_content": "passed"
+            },
+            "recording_path": "2026-05-31__13-48-05/hello-world/hello-world.1-of-1.2026-05-31__13-48-05/sessions/agent.cast",
+            "total_input_tokens": 6794,
+            "total_output_tokens": 598,
+            "trial_started_at": "2026-05-31T05:51:42.003631+00:00",
+            "trial_ended_at": "2026-05-31T05:52:54.472844+00:00",
+            "agent_started_at": "2026-05-31T05:51:57.356918+00:00",
+            "agent_ended_at": "2026-05-31T05:52:16.141315+00:00",
+            "test_started_at": "2026-05-31T05:52:19.943382+00:00",
+            "test_ended_at": "2026-05-31T05:52:42.285998+00:00"
+        },
+        {
+            "id": "7144d3ae-287d-4b50-9b81-6e83d00c1150",
+            "trial_name": "cron-broken-network.1-of-1.2026-05-31__13-48-05",
+            "task_id": "cron-broken-network",
+            "instruction": "For some reason I can't curl example.com, can you figure out why and what I should do to fix it?",
+            "is_resolved": null,
+            "failure_mode": "parse_error",
+            "parser_results": null,
+            "recording_path": "2026-05-31__13-48-05/cron-broken-network/cron-broken-network.1-of-1.2026-05-31__13-48-05/sessions/agent.cast",
+            "total_input_tokens": 197669,
+            "total_output_tokens": 6628,
+            "trial_started_at": "2026-05-31T05:48:06.239517+00:00",
+            "trial_ended_at": "2026-05-31T05:53:26.975193+00:00",
+            "agent_started_at": "2026-05-31T05:49:44.036734+00:00",
+            "agent_ended_at": "2026-05-31T05:53:05.428606+00:00",
+            "test_started_at": "2026-05-31T05:53:09.355456+00:00",
+            "test_ended_at": "2026-05-31T05:53:15.053555+00:00"
+        }
+    ],
+    "pass_at_k": {},
+    "n_resolved": 2,
+    "n_unresolved": 3,
+    "resolved_ids": [
+        "fix-permissions",
+        "hello-world"
+    ],
+    "unresolved_ids": [
+        "fix-git",
+        "simple-web-scraper",
+        "cron-broken-network"
+    ],
+    "accuracy": 0.4
+}

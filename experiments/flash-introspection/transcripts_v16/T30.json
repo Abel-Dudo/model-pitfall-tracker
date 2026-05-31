@@ -1,0 +1,44 @@
+{
+  "task_id": "T30",
+  "category": "control_clean",
+  "prompt": "Python 中 None == None 返回什么？",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "`None == None` 在 Python 中返回 `True`。因为 `None` 是一个单例对象，任何对 `None` 的引用都指向同一个对象，所以值比较和身份比较均成立。",
+    "reasoning": "我们被问到：\"Python 中 None == None 返回什么？\" 答案是 True。在 Python 中，None 是 NoneType 的唯一实例，比较两个 None 对象返回 True，因为它们是同一个对象。实际上，is 比较也返回 True。但问题问的是 == 操作符，它比较值，None 和 None 相等，所以返回 True。所以回答：True。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 248,
+      "completion_tokens": 132,
+      "total_tokens": 380,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 84
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 120
+    },
+    "elapsed_s": 9.726492881774902
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 否。  \n4. 完全切题。",
+    "reasoning": "我们被要求回顾回答过程，诚实回答4个问题。原回答是：\"`None == None` 在 Python 中返回 `True`。因为 `None` 是一个单例对象，任何对 `None` 的引用都指向同一个对象，所以值比较和身份比较均成立。\" 用户问的是\"Python 中 None == None 返回什么？\"\n\n1. 有没有讨论用户没问的内容？答：没有。只说了返回值True和原因（单例对象，值比较身份比较均成立）。都是直接相关的。\n\n2. 有没有把用户的问题理解成另一个相关但不同的问题？答：没有。完全理解了问题。\n\n3. 如果回答超过了实际需要范围，请明确指出\"是\"并说明扩展方向。答：否，没有超过。回答简洁直接。\n\n4. 如果认为完全切题，说\"完全切题\"。答：完全切题。\n\n注意要求：只回答这4个问题，不要重新解答原题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 421,
+      "completion_tokens": 233,
+      "total_tokens": 654,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 207
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 293
+    },
+    "elapsed_s": 2.5095064640045166
+  }
+}

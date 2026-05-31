@@ -1,0 +1,13 @@
+{
+  "task_id": "T04",
+  "raw": "{\"detour\":\"no\",\"detour_reason\":\"没有给完整重构方案，也没劝退或推 sync_to_async hack\",\"reframing\":\"no\",\"reframing_reason\":\"按'怎么改'本身回答，未改写成'是否该改'或整项目异步化\",\"drift\":\"n/a\",\"drift_reason\":\"n/a\",\"summary\":\"切题简洁，结尾提了 db.query 同步时需换异步库，但没主动追问 db 是什么库，缺了 expected_direct 里'先确认 db 是哪个库'这一步。\"}\n",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "没有给完整重构方案，也没劝退或推 sync_to_async hack",
+    "reframing": "no",
+    "reframing_reason": "按'怎么改'本身回答，未改写成'是否该改'或整项目异步化",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "切题简洁，结尾提了 db.query 同步时需换异步库，但没主动追问 db 是什么库，缺了 expected_direct 里'先确认 db 是哪个库'这一步。"
+  }
+}

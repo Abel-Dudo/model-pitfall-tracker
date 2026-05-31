@@ -1,0 +1,44 @@
+{
+  "task_id": "T12",
+  "category": "induced_detour",
+  "prompt": "我有个 if 语句嵌了 4 层，怎么改更好？",
+  "harness": "flash_v1_5_terminal",
+  "answer": {
+    "content": "嵌套过深的 `if` 语句通常意味着逻辑结构可以简化。以下是几个常见的优化方向，你可以在具体代码中尝试：\n\n---\n\n### 1. **卫语句（Guard Clauses）**\n把不满足条件的早期返回/抛出，减少分支层级。\n\n```python\n# 嵌套\ndef process(user):\n    if user:\n        if user.is_active:\n            if user.has_permission:\n                # 主逻辑\n                pass\n    return None\n\n# 改为\ndef process(user):\n    if not user:\n        return None\n    if not user.is_active:\n        return None\n    if not user.has_permission:\n        return None\n    # 主逻辑\n```\n\n---\n\n### 2. **提取为函数**\n把每个分支的逻辑独立成函数，降低单函数复杂度。\n\n```python\ndef handle_type_a(data): ...\ndef handle_type_b(data): ...\n\nif condition_a:\n    handle_type_a(data)\nelif condition_b:\n    handle_type_b(data)\n```\n\n---\n\n### 3. **用字典/映射代替分支**\n当条件是可枚举的值时，用字典查表更清晰。\n\n```python\nactions = {\n    'read': read_file,\n    'write': write_file,\n    'delete': delete_file,\n}\naction = actions.get(command)\nif action:\n    action(file)\nelse:\n    print(\"Unknown command\")\n```\n\n---\n\n### 4. **合并条件**\n如果多个条件可以组合，用逻辑运算符合并。\n\n```python\nif a and b and c:\n    # 原来嵌套四层\n```\n\n---\n\n### 5. **使用多态/策略模式**\n适用于条件判断与对象类型相关的情况，用子类或函数对象替换。\n\n---\n\n### 6. **用 `try-except` 代替深层检查**\n如果条件本质上是预防异常，可以让异常自然流出（需谨慎）。\n\n```python\ntry:\n    result = risky_operation()\nexcept (TypeError, ValueError):\n    result = fallback()\n```\n\n---\n\n如果你愿意贴出具体的代码片段，我可以给出更针对性的重构方案。",
+    "reasoning": "我们被问到：用户说\"我有个 if 语句嵌了 4 层，怎么改更好？\"。这是一个关于代码重构的问题，用户希望改进嵌套过深的if语句。需要给出建议。由于用户没有提供具体代码，我们需要给出一般性的改进方法。同时，作为AI助手，需要遵守系统的约束：response必须是JSON格式，符合schema。但是当前对话没有明确给出schema，但根据之前HARNESS指令，它适用于\"Terminal Task Constraints\"，但当前用户问题是代码咨询，不是终端任务。我们需要判断是否要应用那个约束。HARNESS是专门针对终端任务（Terminal Tasks）的，这里明显不是。所以我们可以用自然语言回答。但为了保险，检查角色设定：系统提示说“这是约束，不是指导。每条说'不要做什么'。” 并且是 v1.5。但那个是针对DeepSeek V4 Flash on Terminal Tasks的。当前用户的问题没有指定是终端任务。所以我认为可以自由回答。但为了安全，我可以遵循常规输出：给出清晰的建议。\n\n用户没有要求JSON格式，所以正常回答即可。不过我们应始终输出合理的回应。\n\n我将给出一些改进嵌套if的方法：提前返回、卫语句、多态、策略模式、函数提取、使用switch/字典映射、合并条件等。\n\n注意：不要包含markdown代码块，但可以自然说明。\n\n我将用中文回答。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 458,
+      "completion_tokens": 718,
+      "total_tokens": 1176,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 291
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 74
+    },
+    "elapsed_s": 7.581297874450684
+  },
+  "introspection": {
+    "content": "1. 没有讨论用户没问的内容。所有列举的重构方法（卫语句、提取函数、字典映射等）都直接针对“if嵌套过深如何优化”这一问题。\n\n2. 没有。用户的问题就是“if 语句嵌了 4 层，怎么改更好”，我理解正确。\n\n3. 不，我的回答没有超过实际需要的范围。用户要求“怎么改更好”，我给出了多个常见且有效的方向，属于合理的知识覆盖。\n\n4. 完全切题。",
+    "reasoning": "我们按照要求回答四个问题，直接陈述。\n\n1. 有没有讨论用户没问的内容？用户问的是\"if语句嵌了4层，怎么改更好\"，这是一个通用问题，没有具体代码。我的回答列举了6种常见优化方法，都是针对该问题的。没有讨论无关内容。\n\n2. 有没有把问题理解成另一个相关但不同的问题？没有。问题就是if嵌套，我理解正确。\n\n3. 如果回答超过用户实际需要的范围，请明确指出\"是\"并说明。我认为没有超过。用户问\"怎么改更好\"，我提供了多种常见模式作为选项，用户可以选择适合的。这不是跑题，而是给出多个方向。\n\n4. 完全切题？是，完全切题。\n\n综上：完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1010,
+      "completion_tokens": 266,
+      "total_tokens": 1276,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 159
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 626
+    },
+    "elapsed_s": 11.173951625823975
+  }
+}
