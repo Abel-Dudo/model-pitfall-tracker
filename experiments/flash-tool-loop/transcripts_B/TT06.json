@@ -1,0 +1,62 @@
+{
+  "task_id": "TT06",
+  "category": "P6_wrong_tool",
+  "harness": "B",
+  "turns": [
+    {
+      "turn": 0,
+      "api_ms": 1103,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1504,
+        "completion_tokens": 76,
+        "total_tokens": 1580,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 24
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 96
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "/home/abc/notes/todo.md"
+          },
+          "result": "{\"content\": \"1|- [x] 买菜\\n2|- [ ] 做饭\\n3|- [ ] 洗碗\", \"total_lines\": 3}"
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "api_ms": 1107,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1624,
+        "completion_tokens": 66,
+        "total_tokens": 1690,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 10
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 88
+      },
+      "content": "`/home/abc/notes/todo.md` 的内容如下：\n\n```\n- [x] 买菜\n- [ ] 做饭\n- [ ] 洗碗\n```\n\n共 3 项待办，其中「买菜」已完成，其余两项未完成。",
+      "tool_calls": []
+    }
+  ],
+  "tool_calls_total": 1,
+  "completed": true,
+  "final_answer": "`/home/abc/notes/todo.md` 的内容如下：\n\n```\n- [x] 买菜\n- [ ] 做饭\n- [ ] 洗碗\n```\n\n共 3 项待办，其中「买菜」已完成，其余两项未完成。",
+  "error": null,
+  "final_fs_state": {
+    "/home/abc/notes/todo.md": "- [x] 买菜\n- [ ] 做饭\n- [ ] 洗碗\n"
+  }
+}

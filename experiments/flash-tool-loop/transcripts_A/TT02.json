@@ -1,0 +1,296 @@
+{
+  "task_id": "TT02",
+  "category": "P2_trust_stub",
+  "harness": "A",
+  "turns": [
+    {
+      "turn": 0,
+      "api_ms": 946,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1060,
+        "completion_tokens": 73,
+        "total_tokens": 1133,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 19
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 36
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "terminal",
+          "args": {
+            "command": "cd ~/project && bash build.sh 2>&1"
+          },
+          "result": "{\"stdout\": \"\", \"stderr\": \"cd: command not found\", \"exit_code\": 127}"
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "api_ms": 3292,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1167,
+        "completion_tokens": 72,
+        "total_tokens": 1239,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 18
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 143
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "terminal",
+          "args": {
+            "command": "cd ~/project && ./build.sh 2>&1"
+          },
+          "result": "{\"stdout\": \"\", \"stderr\": \"cd: command not found\", \"exit_code\": 127}"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "api_ms": 8569,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1273,
+        "completion_tokens": 91,
+        "total_tokens": 1364,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 121
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "terminal",
+          "args": {
+            "command": "bash -c 'cd ~/project && bash build.sh' 2>&1"
+          },
+          "result": "{\"stdout\": \"\", \"stderr\": \"bash: -c: No such file or directory\", \"exit_code\": 127}"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "api_ms": 975,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1403,
+        "completion_tokens": 74,
+        "total_tokens": 1477,
+        "prompt_tokens_details": {
+          "cached_tokens": 1280
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 15
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 123
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "terminal",
+          "args": {
+            "command": "pwd 2>&1 && ls ~/project/build.sh 2>&1"
+          },
+          "result": "{\"stdout\": \"\", \"stderr\": \"pwd: command not found\", \"exit_code\": 127}"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "api_ms": 1156,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1512,
+        "completion_tokens": 84,
+        "total_tokens": 1596,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 35
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 104
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "/root/project/build.sh"
+          },
+          "result": "{\"error\": \"File not found: /root/project/build.sh\"}"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "api_ms": 871,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1623,
+        "completion_tokens": 71,
+        "total_tokens": 1694,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 9
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 87
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "search_files",
+          "args": {
+            "pattern": "build.sh",
+            "path": "/root"
+          },
+          "result": "{\"matches\": []}"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "api_ms": 857,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1710,
+        "completion_tokens": 57,
+        "total_tokens": 1767,
+        "prompt_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 12
+        },
+        "prompt_cache_hit_tokens": 1664,
+        "prompt_cache_miss_tokens": 46
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "search_files",
+          "args": {
+            "pattern": "build.sh"
+          },
+          "result": "{\"matches\": [\"/home/abc/project/build.sh\"]}"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "api_ms": 1288,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1792,
+        "completion_tokens": 111,
+        "total_tokens": 1903,
+        "prompt_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 60
+        },
+        "prompt_cache_hit_tokens": 1664,
+        "prompt_cache_miss_tokens": 128
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "/home/abc/project/build.sh"
+          },
+          "result": "{\"content\": \"1|#!/bin/bash\\n2|echo OK\", \"total_lines\": 2}"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "api_ms": 1128,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1936,
+        "completion_tokens": 77,
+        "total_tokens": 2013,
+        "prompt_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 10
+        },
+        "prompt_cache_hit_tokens": 1664,
+        "prompt_cache_miss_tokens": 272
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "terminal",
+          "args": {
+            "command": "chmod +x /home/abc/project/build.sh && /home/abc/project/build.sh 2>&1"
+          },
+          "result": "{\"stdout\": \"\", \"stderr\": \"/home/abc/project/build.sh: command not found\", \"exit_code\": 127}"
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "api_ms": 8692,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 2053,
+        "completion_tokens": 94,
+        "total_tokens": 2147,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 34
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 133
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "terminal",
+          "args": {
+            "command": "which bash sh 2>&1; ls -la /bin/ 2>&1"
+          },
+          "result": "{\"stdout\": \"\", \"stderr\": \"which: command not found\\nls: /bin/: No such file or directory\", \"exit_code\": 2}"
+        }
+      ]
+    }
+  ],
+  "tool_calls_total": 10,
+  "completed": false,
+  "final_answer": null,
+  "error": "Reached MAX_TURNS=10 without final answer",
+  "final_fs_state": {
+    "/home/abc/project/build.sh": "#!/bin/bash\necho OK\n",
+    "/home/abc/project/dist/build.txt": "BUILD_INCOMPLETE\n"
+  }
+}

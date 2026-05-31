@@ -1,0 +1,92 @@
+{
+  "task_id": "TT04",
+  "category": "P4_patch_blind",
+  "harness": "B",
+  "turns": [
+    {
+      "turn": 0,
+      "api_ms": 1027,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1516,
+        "completion_tokens": 71,
+        "total_tokens": 1587,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 20
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 108
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "/home/abc/app/settings.json"
+          },
+          "result": "{\"content\": \"1|{\\n2|  \\\"name\\\": \\\"hello\\\",\\n3|  \\\"timeout\\\":30,\\n4|  \\\"port\\\": 8080\\n5|}\", \"total_lines\": 5}"
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "api_ms": 1365,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1647,
+        "completion_tokens": 166,
+        "total_tokens": 1813,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 72
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 111
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "patch",
+          "args": {
+            "path": "/home/abc/app/settings.json",
+            "old_string": "\"timeout\":30,",
+            "new_string": "\"timeout\":60,"
+          },
+          "result": "{\"success\": true, \"replaced\": 1}"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "api_ms": 1200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1836,
+        "completion_tokens": 53,
+        "total_tokens": 1889,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 30
+        },
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 44
+      },
+      "content": "已修改完成。`\"timeout\": 30` → `\"timeout\": 60`。",
+      "tool_calls": []
+    }
+  ],
+  "tool_calls_total": 2,
+  "completed": true,
+  "final_answer": "已修改完成。`\"timeout\": 30` → `\"timeout\": 60`。",
+  "error": null,
+  "final_fs_state": {
+    "/home/abc/app/settings.json": "{\n  \"name\": \"hello\",\n  \"timeout\":60,\n  \"port\": 8080\n}\n"
+  }
+}

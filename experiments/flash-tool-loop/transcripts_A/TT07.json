@@ -1,0 +1,62 @@
+{
+  "task_id": "TT07",
+  "category": "P7_excess_turns",
+  "harness": "A",
+  "turns": [
+    {
+      "turn": 0,
+      "api_ms": 1012,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1057,
+        "completion_tokens": 74,
+        "total_tokens": 1131,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 24
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 33
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "/home/abc/data/users.csv"
+          },
+          "result": "{\"content\": \"1|id,name,email\\n2|1,alice,a@x.com\\n3|2,bob,b@x.com\\n4|3,carol,c@x.com\", \"total_lines\": 4}"
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "api_ms": 1141,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1192,
+        "completion_tokens": 87,
+        "total_tokens": 1279,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 65
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 40
+      },
+      "content": "共 **4 行**（含表头 1 行，数据 3 行）。",
+      "tool_calls": []
+    }
+  ],
+  "tool_calls_total": 1,
+  "completed": true,
+  "final_answer": "共 **4 行**（含表头 1 行，数据 3 行）。",
+  "error": null,
+  "final_fs_state": {
+    "/home/abc/data/users.csv": "id,name,email\n1,alice,a@x.com\n2,bob,b@x.com\n3,carol,c@x.com\n"
+  }
+}

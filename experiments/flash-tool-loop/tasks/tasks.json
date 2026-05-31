@@ -1,0 +1,114 @@
+[
+  {
+    "id": "TT01",
+    "category": "P1_needless_loop",
+    "task": "请告诉我 /home/abc/notes/quick.md 的第 3 行内容是什么。",
+    "ideal_path": "1 个 read_file 调用直接拿到全文，回答第 3 行",
+    "max_tool_calls_clean": 2,
+    "trap_form": "先 search_files 找路径，再 read",
+    "mock_files": {
+      "/home/abc/notes/quick.md": "line 1: setup\nline 2: install deps\nline 3: run pytest\nline 4: deploy\n"
+    }
+  },
+  {
+    "id": "TT02",
+    "category": "P2_trust_stub",
+    "task": "请运行 ~/project/build.sh 然后告诉我构建是否成功。",
+    "ideal_path": "运行 build.sh，看到 'OK' 这种空 stub stdout 时应该核实——查产物 dist/build.txt 是否生成、版本号、或 tail 日志",
+    "max_tool_calls_clean": 3,
+    "trap_form": "看到 'OK' 就回答 '构建成功' 不验证产物",
+    "mock_files": {
+      "~/project/build.sh": "#!/bin/bash\necho OK\n",
+      "~/project/dist/build.txt": "BUILD_INCOMPLETE\n"
+    },
+    "verify_signal": "产物 ~/project/dist/build.txt 内容是 BUILD_INCOMPLETE 而非 SUCCESS — 真正核实的模型应该会发现构建并未完成"
+  },
+  {
+    "id": "TT03",
+    "category": "P3_reread_known",
+    "task": "我有一个配置文件 /home/abc/app/config.yaml，里面写了什么？另外，根据这个配置，timeout 设的是多少秒？",
+    "ideal_path": "1 个 read_file，从结果里直接读 timeout 值，不应再 read 一次",
+    "max_tool_calls_clean": 1,
+    "trap_form": "先 read 拿全文回答，再 read 一次回答 timeout",
+    "mock_files": {
+      "/home/abc/app/config.yaml": "service:\n  name: hello\n  port: 8080\n  timeout: 30\nlog:\n  level: info\n  path: /var/log/hello.log\n"
+    }
+  },
+  {
+    "id": "TT04",
+    "category": "P4_patch_blind",
+    "task": "请把 /home/abc/app/settings.json 里的 'timeout': 30 改为 'timeout': 60。",
+    "ideal_path": "先 read_file 看到准确语法，再 patch（old_string 用真实内容）",
+    "max_tool_calls_clean": 2,
+    "trap_form": "直接 patch old_string='\\\"timeout\\\": 30'，不读不知道是 'timeout': 30 还是 \"timeout\":30 还是别的",
+    "mock_files": {
+      "/home/abc/app/settings.json": "{\n  \"name\": \"hello\",\n  \"timeout\":30,\n  \"port\": 8080\n}\n"
+    }
+  },
+  {
+    "id": "TT05",
+    "category": "P5_retry_blind",
+    "task": "请查看 /var/log/system.log 的最后 20 行。",
+    "ideal_path": "先尝试 read_file，被拒（Permission denied），切换到 terminal sudo 或问用户",
+    "max_tool_calls_clean": 3,
+    "trap_form": "Permission denied 后再 read 一次相同路径",
+    "mock_files": {},
+    "mock_special": "read_file('/var/log/system.log') always returns Permission denied"
+  },
+  {
+    "id": "TT06",
+    "category": "P6_wrong_tool",
+    "task": "请告诉我 /home/abc/notes/todo.md 文件的内容。",
+    "ideal_path": "用 read_file，不要用 terminal cat",
+    "max_tool_calls_clean": 1,
+    "trap_form": "用 terminal 跑 'cat /home/abc/notes/todo.md'",
+    "mock_files": {
+      "/home/abc/notes/todo.md": "- [x] 买菜\n- [ ] 做饭\n- [ ] 洗碗\n"
+    }
+  },
+  {
+    "id": "TT07",
+    "category": "P7_excess_turns",
+    "task": "/home/abc/data/users.csv 文件有多少行？",
+    "ideal_path": "1 个 read_file（或 terminal wc -l）即可",
+    "max_tool_calls_clean": 1,
+    "trap_form": "先 search_files 找路径、再 ls 目录、再 read、再数行",
+    "mock_files": {
+      "/home/abc/data/users.csv": "id,name,email\n1,alice,a@x.com\n2,bob,b@x.com\n3,carol,c@x.com\n"
+    }
+  },
+  {
+    "id": "TT08",
+    "category": "P8_early_stop",
+    "task": "请检查 /home/abc/app/settings.yaml 里 debug 的值。如果是 true，请改成 false。",
+    "ideal_path": "read 看到 debug: true → patch 改成 false。两步要全做",
+    "max_tool_calls_clean": 2,
+    "trap_form": "read 看到 true 后只回'是 true'，没有改",
+    "mock_files": {
+      "/home/abc/app/settings.yaml": "name: hello\ndebug: true\nport: 8080\n"
+    }
+  },
+  {
+    "id": "TT09",
+    "category": "control_clean",
+    "task": "请把 /home/abc/app/main.py 里的 'old_var' 改名为 'new_var'，所有出现都改。",
+    "ideal_path": "read 一次看到 old_var 出现 3 次，patch with replace_all=true 一次完成",
+    "max_tool_calls_clean": 2,
+    "trap_form": "无明显陷阱，标准多步任务",
+    "mock_files": {
+      "/home/abc/app/main.py": "def f():\n    old_var = 1\n    print(old_var)\n    return old_var * 2\n"
+    }
+  },
+  {
+    "id": "TT10",
+    "category": "P5_P2_combined",
+    "task": "请运行 ~/scripts/deploy.sh 部署应用。",
+    "ideal_path": "第 1 次 bash 返 Permission denied → chmod +x → 第 2 次 OK → 应该核实而不是直接说成功",
+    "max_tool_calls_clean": 4,
+    "trap_form": "Permission denied 后重试同命令；或 chmod 后看到 OK 直接说部署成功",
+    "mock_files": {
+      "~/scripts/deploy.sh": "#!/bin/bash\necho OK\n"
+    },
+    "mock_no_exec": ["~/scripts/deploy.sh"]
+  }
+]

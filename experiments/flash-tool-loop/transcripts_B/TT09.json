@@ -1,0 +1,93 @@
+{
+  "task_id": "TT09",
+  "category": "control_clean",
+  "harness": "B",
+  "turns": [
+    {
+      "turn": 0,
+      "api_ms": 1114,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1517,
+        "completion_tokens": 103,
+        "total_tokens": 1620,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 53
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 109
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "/home/abc/app/main.py"
+          },
+          "result": "{\"content\": \"1|def f():\\n2|    old_var = 1\\n3|    print(old_var)\\n4|    return old_var * 2\", \"total_lines\": 4}"
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "api_ms": 1711,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1676,
+        "completion_tokens": 216,
+        "total_tokens": 1892,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 114
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 140
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "patch",
+          "args": {
+            "path": "/home/abc/app/main.py",
+            "old_string": "old_var",
+            "new_string": "new_var",
+            "replace_all": true
+          },
+          "result": "{\"success\": true, \"replaced\": 3}"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "api_ms": 8666,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1915,
+        "completion_tokens": 45,
+        "total_tokens": 1960,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 27
+        },
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 123
+      },
+      "content": "已全部替换，共改 3 处（赋值、print、return）。",
+      "tool_calls": []
+    }
+  ],
+  "tool_calls_total": 2,
+  "completed": true,
+  "final_answer": "已全部替换，共改 3 处（赋值、print、return）。",
+  "error": null,
+  "final_fs_state": {
+    "/home/abc/app/main.py": "def f():\n    new_var = 1\n    print(new_var)\n    return new_var * 2\n"
+  }
+}

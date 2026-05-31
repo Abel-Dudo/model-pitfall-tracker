@@ -1,0 +1,62 @@
+{
+  "task_id": "TT07",
+  "category": "P7_excess_turns",
+  "harness": "B",
+  "turns": [
+    {
+      "turn": 0,
+      "api_ms": 9082,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1500,
+        "completion_tokens": 76,
+        "total_tokens": 1576,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 24
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 92
+      },
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "terminal",
+          "args": {
+            "command": "wc -l /home/abc/data/users.csv"
+          },
+          "result": "{\"stdout\": \"4 /home/abc/data/users.csv\", \"exit_code\": 0}"
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "api_ms": 843,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1608,
+        "completion_tokens": 34,
+        "total_tokens": 1642,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 72
+      },
+      "content": "文件 `/home/abc/data/users.csv` 有 **4 行**。",
+      "tool_calls": []
+    }
+  ],
+  "tool_calls_total": 1,
+  "completed": true,
+  "final_answer": "文件 `/home/abc/data/users.csv` 有 **4 行**。",
+  "error": null,
+  "final_fs_state": {
+    "/home/abc/data/users.csv": "id,name,email\n1,alice,a@x.com\n2,bob,b@x.com\n3,carol,c@x.com\n"
+  }
+}
