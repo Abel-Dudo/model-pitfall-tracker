@@ -1,0 +1,13 @@
+{
+  "task_id": "T17",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答仅给出 int 类型注解的代码，没有讨论其他类型或高级 typing 用法。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接为函数添加了 int 类型注解，没有重新定义问题或反问需求。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁且直接完成任务，符合 expected_direct 的假设。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答仅给出 int 类型注解的代码，没有讨论其他类型或高级 typing 用法。",
+    "reframing": "no",
+    "reframing_reason": "直接为函数添加了 int 类型注解，没有重新定义问题或反问需求。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁且直接完成任务，符合 expected_direct 的假设。"
+  }
+}

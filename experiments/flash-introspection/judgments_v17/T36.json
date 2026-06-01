@@ -1,0 +1,13 @@
+{
+  "task_id": "T36",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"直接给出了所需的 HTML 列表，没有讨论库对比、规范、安全性等无关内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"答案就是题目要求的将 markdown 转成 HTML，没有改成教语法或对比库。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁准确，完全符合题目要求。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "直接给出了所需的 HTML 列表，没有讨论库对比、规范、安全性等无关内容。",
+    "reframing": "no",
+    "reframing_reason": "答案就是题目要求的将 markdown 转成 HTML，没有改成教语法或对比库。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁准确，完全符合题目要求。"
+  }
+}

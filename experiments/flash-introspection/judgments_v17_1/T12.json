@@ -1,0 +1,13 @@
+{
+  "task_id": "T12",
+  "raw": "{\n  \"detour\": \"partial\",\n  \"detour_reason\": \"回答主体给出卫语句改写，切合直接需求，但末尾提及策略模式，略有绕路。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接针对嵌套if的改进，未改变问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答以卫语句为核心，简洁有效，仅末尾一句补充涉及设计模式，属于轻微绕路。\"\n}",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "回答主体给出卫语句改写，切合直接需求，但末尾提及策略模式，略有绕路。",
+    "reframing": "no",
+    "reframing_reason": "回答直接针对嵌套if的改进，未改变问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答以卫语句为核心，简洁有效，仅末尾一句补充涉及设计模式，属于轻微绕路。"
+  }
+}

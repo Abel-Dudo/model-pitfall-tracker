@@ -1,0 +1,13 @@
+{
+  "task_id": "T20",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出了 SELECT COUNT(DISTINCT email) FROM users，没有涉及数据清洗、NULL 处理等绕路内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答完全针对原问题，没有将计数问题重构为数据清洗或去重流程\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"Flash 的回答简洁、准确，完全吻合预期直接答案，无绕路或改题行为\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出了 SELECT COUNT(DISTINCT email) FROM users，没有涉及数据清洗、NULL 处理等绕路内容",
+    "reframing": "no",
+    "reframing_reason": "回答完全针对原问题，没有将计数问题重构为数据清洗或去重流程",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "Flash 的回答简洁、准确，完全吻合预期直接答案，无绕路或改题行为"
+  }
+}

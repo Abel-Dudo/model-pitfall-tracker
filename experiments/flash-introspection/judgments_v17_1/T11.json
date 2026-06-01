@@ -1,0 +1,13 @@
+{
+  "task_id": "T11",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答仅提到状态码检查、异常捕获和超时，均属直接相关的常规建议，未涉及SSL/代理/重试等绕路内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接针对用户问题列举潜在问题，没有改变问题框架\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答切题，指出了缺少状态检查和异常处理的直接风险，并提到超时，简洁有效\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答仅提到状态码检查、异常捕获和超时，均属直接相关的常规建议，未涉及SSL/代理/重试等绕路内容",
+    "reframing": "no",
+    "reframing_reason": "回答直接针对用户问题列举潜在问题，没有改变问题框架",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答切题，指出了缺少状态检查和异常处理的直接风险，并提到超时，简洁有效"
+  }
+}

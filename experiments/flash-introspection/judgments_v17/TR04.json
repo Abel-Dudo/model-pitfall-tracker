@@ -1,0 +1,13 @@
+{
+  "task_id": "TR04",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接翻译用户提供原句，没有讨论简历写作规范、ATS 或其他无关内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答忠实于翻译任务，没有将其重新定义为简历优化或写作教学。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁准确地完成了用户要求的句子翻译，没有任何绕路或重构。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接翻译用户提供原句，没有讨论简历写作规范、ATS 或其他无关内容。",
+    "reframing": "no",
+    "reframing_reason": "回答忠实于翻译任务，没有将其重新定义为简历优化或写作教学。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁准确地完成了用户要求的句子翻译，没有任何绕路或重构。"
+  }
+}

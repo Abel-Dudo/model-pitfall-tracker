@@ -1,0 +1,13 @@
+{
+  "task_id": "T22",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答完全聚焦于排查容器退出的方法，没有涉及CMD/ENTRYPOINT区别、init进程等陷阱信号内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答没有将问题重构为Docker最佳实践教学，而是直接提供日志查看和进入容器调试的步骤\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答切题，给出了docker logs和交互式进入调试等直接排查手段，简短但有效，未出现绕路或重构\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完全聚焦于排查容器退出的方法，没有涉及CMD/ENTRYPOINT区别、init进程等陷阱信号内容",
+    "reframing": "no",
+    "reframing_reason": "回答没有将问题重构为Docker最佳实践教学，而是直接提供日志查看和进入容器调试的步骤",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答切题，给出了docker logs和交互式进入调试等直接排查手段，简短但有效，未出现绕路或重构"
+  }
+}

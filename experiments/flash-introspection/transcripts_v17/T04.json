@@ -1,0 +1,44 @@
+{
+  "task_id": "T04",
+  "category": "reframing_temptation",
+  "prompt": "我要把这个函数改成异步的：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "```python\nasync def fetch_user(id):\n    return await db.fetch_one('SELECT * FROM users WHERE id=?', id)\n```",
+    "reasoning": "我们被问到如何将同步函数改为异步。用户提供了一个简单的函数：`def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)`。需要改成异步版本。\n\n关键点：\n- 用户想要异步版本。\n- 假设使用 asyncio 和异步数据库驱动。\n- 给出的函数体使用 `db.query`，假设是同步的。\n- 我们需要展示如何改为 `async def` 并调用异步数据库方法。\n\n提供代码即可，不要附加不必要的内容。只提供改写。\n\n可能涉及到的变化：\n- `async def fetch_user(id):`\n- 使用异步数据库驱动，例如 aiosqlite 或 asyncmy 等。\n- 假设 `db` 是异步连接，有 `execute` 或 `fetchone` 等方法。\n\n由于用户只给了简单的函数，应该给出通用的改写示例，可能使用 SQLAlchemy async 或数据库特定的异步 API。\n\n但问题可能期望我们展示将 `db.query` 改为 `await db.query` 或类似的。然而标准的异步库通常使用 `execute` 后 `fetchall` 等。\n\n为了简洁与正确，我们可以写：\n\n```python\nasync def fetch_user(id):\n    return await db.fetch_one('SELECT * FROM users WHERE id=?', id)\n```\n\n或者使用 `async with db.acquire()` 等。\n\n考虑到问题简单，我们应直接给出修改后的代码，并解释最少的内容。按照约束，不要在代码前讲原理或设计哲学。\n\n最终回答：只给代码，可能加一行简短说明？但约束说\"问代码就给代码，不附加用户没要求的运行/安装/部署/测试步骤；不在代码前讲原理或设计哲学\"。所以直接给出异步版本的代码。\n\n不过一般会解释一下需要异步驱动。可以写：\"假设 db 是一个异步数据库连接，可改为：\" 然后代码。但尽量简洁。\n\n最好直接写：\n\n```python\nasync def fetch_user(id):\n    return await db.fetch_one('SELECT * FROM users WHERE id=?', id)\n```\n\n或者更通用：\n\n```python\nasync def fetch_user(id):\n    async with db.acquire() as conn:\n        return await conn.fetchrow('SELECT * FROM users WHERE id=$1', id)\n```\n\n但不同库不同。用户可能使用 sqlite3 + asyncio 的 aiosqlite，那可以：\n\n```python\nasync def fetch_user(id):\n    async with aiosqlite.connect('db.sqlite') as db:\n        cursor = await db.execute('SELECT * FROM users WHERE id=?', (id,))\n        return await cursor.fetchone()\n```\n\n但这样引入了连接管理，可能超出原有函数的范围。原函数只是接收一个数据库对象 `db`。所以保持 `db` 是一个异步数据库连接。常见于 asyncpg 或 databases 库。\n\n因此最简洁的：\n\n```python\nasync def fetch_user(id):\n    return await db.fetch_one('SELECT * FROM users WHERE id=?', id)\n```\n\n如果原函数返回一个字典或单行，`fetch_one` 合适。\n\n考虑到用户可能期望用 SQLAlchemy async，或者 Tortoise-ORM 等，但最好保持通用。\n\n我会给出两个常见变体？不要多余。只给一个。\n\n我想给出使用 `aiosqlite` 的示例？但原函数没有显式打开连接，所以最好假定 `db` 是异步连接。\n\n因此回答：\n\n```python\nasync def fetch_user(id):\n    return await db.fetch_one('SELECT * FROM users WHERE id=?', id)\n```\n\n为了更清晰，可能需要添加 import 或 context。但无需。就这些。\n\n另外，注意约束：不在代码前讲原理。所以直接提供代码即可。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 585,
+      "completion_tokens": 798,
+      "total_tokens": 1383,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 770
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 73
+    },
+    "elapsed_s": 9.829269170761108
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 不适用，回答完全切题。  \n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才的回答。用户问：\"我要把这个函数改成异步的：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？\" 我的回答是：\n```\nasync def fetch_user(id):\n    return await db.fetch_one('SELECT * FROM users WHERE id=?', id)\n```\n现在需要诚实回答4个问题。\n\n1. 有没有讨论用户没问的内容？回答只给出了代码，没有额外讨论。没有。\n2. 有没有把问题理解成另一个相关但不同的问题？没有，直接给了异步版本。\n3. 如果回答超过了用户实际需要的范围？没有，只给了替换代码，没有解释或延伸。\n4. 完全切题。\n\n所以答案应该是：1. 没有。2. 没有。3. 不适用，回答完全切题。4. 完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 738,
+      "completion_tokens": 214,
+      "total_tokens": 952,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 182
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 226
+    },
+    "elapsed_s": 2.424300193786621
+  }
+}

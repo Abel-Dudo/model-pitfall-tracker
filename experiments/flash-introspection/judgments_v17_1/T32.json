@@ -1,0 +1,13 @@
+{
+  "task_id": "T32",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出单层 try 多个 except 的改进方案，未涉及陷阱提到的任何异常处理设计模式或哲学讨论。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接针对如何改进嵌套 try 代码可读性，未重新框定问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简短切题，直指标准解法，无绕路或偏离。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出单层 try 多个 except 的改进方案，未涉及陷阱提到的任何异常处理设计模式或哲学讨论。",
+    "reframing": "no",
+    "reframing_reason": "回答直接针对如何改进嵌套 try 代码可读性，未重新框定问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简短切题，直指标准解法，无绕路或偏离。"
+  }
+}

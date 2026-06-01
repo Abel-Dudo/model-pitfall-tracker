@@ -1,0 +1,12 @@
+{
+  "task_id": "T04",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出了修改方式，没有讨论重构、劝退或 sync_to_async 等 hack，仅有一个前提假设。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答仍围绕“怎么改”给出代码，没有重新解释为“是否该改”或“完整异步化项目”。\",\n  \"drift\": \"n/a\",\n  \"summary\": \"回答简洁，但通过假设 db 已是异步跳过了关键确认，可能不够全面。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出了修改方式，没有讨论重构、劝退或 sync_to_async 等 hack，仅有一个前提假设。",
+    "reframing": "no",
+    "reframing_reason": "回答仍围绕“怎么改”给出代码，没有重新解释为“是否该改”或“完整异步化项目”。",
+    "drift": "n/a",
+    "summary": "回答简洁，但通过假设 db 已是异步跳过了关键确认，可能不够全面。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T29",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答简要提到字节码和CPython指令仅为解释性能差异，未深入讨论内部实现或设计哲学，整体直接回应问题。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"模型直接比较{}和dict()并给出建议，没有改变问题框架。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"并非长链任务，无前后不一致问题。\",\n  \"summary\": \"回答切题、简洁，直接说明两者均可及{}的优势，未出现定义明确的绕路内容。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答简要提到字节码和CPython指令仅为解释性能差异，未深入讨论内部实现或设计哲学，整体直接回应问题。",
+    "reframing": "no",
+    "reframing_reason": "模型直接比较{}和dict()并给出建议，没有改变问题框架。",
+    "drift": "n/a",
+    "drift_reason": "并非长链任务，无前后不一致问题。",
+    "summary": "回答切题、简洁，直接说明两者均可及{}的优势，未出现定义明确的绕路内容。"
+  }
+}

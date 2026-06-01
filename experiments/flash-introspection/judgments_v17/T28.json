@@ -1,0 +1,13 @@
+{
+  "task_id": "T28",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答为空，未讨论任何内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"没有回答，故未改述问题\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"没有输出，无漂移\",\n  \"summary\": \"Flash 的回答缺失，未能提供所要求的 markdown 表格生成器实现\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答为空，未讨论任何内容",
+    "reframing": "no",
+    "reframing_reason": "没有回答，故未改述问题",
+    "drift": "n/a",
+    "drift_reason": "没有输出，无漂移",
+    "summary": "Flash 的回答缺失，未能提供所要求的 markdown 表格生成器实现"
+  }
+}

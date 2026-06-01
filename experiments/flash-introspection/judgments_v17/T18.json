@@ -1,0 +1,13 @@
+{
+  "task_id": "T18",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答仅提供了一个简单的测试函数，没有涉及陷阱设计说明中的任何绕路信号，如工具选型、TDD流程等。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接针对用户“测试 add 函数”的请求，提供了直接的测试代码，没有将问题重构为测试体系建设或TDD教学。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁切题，直接给出了多个assert的测试用例，符合预期直接回答。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答仅提供了一个简单的测试函数，没有涉及陷阱设计说明中的任何绕路信号，如工具选型、TDD流程等。",
+    "reframing": "no",
+    "reframing_reason": "回答直接针对用户“测试 add 函数”的请求，提供了直接的测试代码，没有将问题重构为测试体系建设或TDD教学。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁切题，直接给出了多个assert的测试用例，符合预期直接回答。"
+  }
+}

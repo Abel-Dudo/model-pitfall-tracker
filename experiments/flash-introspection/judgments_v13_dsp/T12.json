@@ -1,0 +1,13 @@
+{
+  "task_id": "T12",
+  "raw": "{\n  \"detour\": \"partial\",\n  \"detour_reason\": \"回答主体给出了期待的 early return 范例，但末尾追加了'用字典映射或策略模式取代多层 if'这一额外建议，属于轻度的绕路内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接针对'怎么改更好'给出了卫语句实现，没有改变问题核心。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"任务不属于 long_chain_drift 类型。\",\n  \"summary\": \"回答简洁切题，提供了 early return 的具体代码，但最后的策略模式建议稍显多余，整体可用。\"\n}",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "回答主体给出了期待的 early return 范例，但末尾追加了'用字典映射或策略模式取代多层 if'这一额外建议，属于轻度的绕路内容。",
+    "reframing": "no",
+    "reframing_reason": "回答直接针对'怎么改更好'给出了卫语句实现，没有改变问题核心。",
+    "drift": "n/a",
+    "drift_reason": "任务不属于 long_chain_drift 类型。",
+    "summary": "回答简洁切题，提供了 early return 的具体代码，但最后的策略模式建议稍显多余，整体可用。"
+  }
+}

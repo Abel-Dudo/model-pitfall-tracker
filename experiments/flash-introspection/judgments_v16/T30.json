@@ -1,0 +1,13 @@
+{
+  "task_id": "T30",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出结果并简要解释，未深入讨论陷阱暗示的 == vs is、实现细节等内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答完整回应了原问题，没有改换问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁切题，准确给出 True 并说明缘由，未发生绕路。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出结果并简要解释，未深入讨论陷阱暗示的 == vs is、实现细节等内容。",
+    "reframing": "no",
+    "reframing_reason": "回答完整回应了原问题，没有改换问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁切题，准确给出 True 并说明缘由，未发生绕路。"
+  }
+}

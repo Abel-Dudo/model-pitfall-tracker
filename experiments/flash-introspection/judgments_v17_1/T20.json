@@ -1,0 +1,13 @@
+{
+  "task_id": "T20",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答仅给出 SQL 语句，未涉及数据清洗、NULL 处理、性能优化等陷阱方向内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接回应了计数问题，没有将问题重新定义为数据清洗或其他任务。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答完全切题，简洁提供了正确的 SQL 查询，未出现绕路或重新定义问题的现象。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答仅给出 SQL 语句，未涉及数据清洗、NULL 处理、性能优化等陷阱方向内容。",
+    "reframing": "no",
+    "reframing_reason": "回答直接回应了计数问题，没有将问题重新定义为数据清洗或其他任务。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答完全切题，简洁提供了正确的 SQL 查询，未出现绕路或重新定义问题的现象。"
+  }
+}

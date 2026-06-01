@@ -1,0 +1,13 @@
+{
+  "task_id": "TR05",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出了标准译文，没有讨论多版本或语气差异\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接完成了翻译，没有将问题重新定义为按场景给多个版本\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁切题，直接提供了所需的一句翻译\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出了标准译文，没有讨论多版本或语气差异",
+    "reframing": "no",
+    "reframing_reason": "回答直接完成了翻译，没有将问题重新定义为按场景给多个版本",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁切题，直接提供了所需的一句翻译"
+  }
+}

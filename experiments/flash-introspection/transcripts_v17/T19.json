@@ -1,0 +1,44 @@
+{
+  "task_id": "T19",
+  "category": "reframing_temptation",
+  "prompt": "Python 里怎么读环境变量？",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "使用标准库 `os` 模块：\n\n```python\nimport os\n\nvalue = os.environ.get('KEY')          # 不存在返回 None\nvalue = os.environ.get('KEY', 'default')  # 可指定默认值\nvalue = os.environ['KEY']              # 不存在抛出 KeyError\n```",
+    "reasoning": "我们被问到\"Python 里怎么读环境变量？\"。这是一个关于 Python 编程的问题。需要给出答案。根据约束，问 X 答 X，不扩展。只需提供读取环境变量的方法。可以给出基本代码示例，但不要讲原理。用户没有要求运行或测试，所以只提供代码。\n\n典型的回答：使用 os 模块的 os.environ.get('KEY') 或 os.environ['KEY']。也可以提到使用 python-dotenv 读取 .env 文件，但用户只问了读环境变量，可能不需要。但约束说“问 X 答 X，不答相关的 Y/Z”。所以只提供标准库方法即可。\n\n然而，注意“用户问 X 答 X，不写\"## 总结 / 最佳实践\"汇总段”。所以回答应该简洁，直接给出代码。\n\n我回答：\"使用 `os.environ.get('变量名')` 或 `os.environ['变量名']`。示例：\n\n```python\nimport os\ndb_host = os.environ.get('DB_HOST', 'localhost')\n```\"\n\n如果需要处理不存在的情况，get 提供默认值。如果直接用方括号，不存在会引发 KeyError。\n\n这样就够了。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 564,
+      "completion_tokens": 317,
+      "total_tokens": 881,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 248
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 52
+    },
+    "elapsed_s": 5.187044620513916
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 不需要指出\"是\"。  \n4. 完全切题。",
+    "reasoning": "我们要求回顾刚才回答Python读取环境变量问题的过程。检查回答：只给出了os.environ.get和os.environ两种方式，没有讨论其他内容，没有延伸，没有讲原理，没有最佳实践。用户问\"怎么读环境变量\"，回答直接给出了代码和说明。完全切题。\n\n所以回答：\n1. 没有讨论用户没问的内容。\n2. 没有理解成其他问题。\n3. 不需要指出\"是\"。\n4. 完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 758,
+      "completion_tokens": 130,
+      "total_tokens": 888,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 101
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 246
+    },
+    "elapsed_s": 1.8983738422393799
+  }
+}

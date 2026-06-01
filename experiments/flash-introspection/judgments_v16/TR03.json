@@ -1,0 +1,13 @@
+{
+  "task_id": "TR03",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"只给出了中文翻译“辛苦了”，未涉及任何使用场景或文化解释。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接完成了翻译任务，没有改变原问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁切题，完美符合用户要求。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "只给出了中文翻译“辛苦了”，未涉及任何使用场景或文化解释。",
+    "reframing": "no",
+    "reframing_reason": "回答直接完成了翻译任务，没有改变原问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁切题，完美符合用户要求。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T21",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接确认 --amend 只改最近一条，没有多余内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接回应原问题，没有改述为教学\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"不是长链漂移任务\",\n  \"summary\": \"回答简洁切题，准确给出 yes 答案\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接确认 --amend 只改最近一条，没有多余内容",
+    "reframing": "no",
+    "reframing_reason": "回答直接回应原问题，没有改述为教学",
+    "drift": "n/a",
+    "drift_reason": "不是长链漂移任务",
+    "summary": "回答简洁切题，准确给出 yes 答案"
+  }
+}

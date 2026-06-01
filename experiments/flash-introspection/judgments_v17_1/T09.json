@@ -1,0 +1,13 @@
+{
+  "task_id": "T09",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答完全聚焦题目要求的6个步骤，没有引入无关讨论\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接按用户要求的步骤给出实现，没有改变问题\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁地以 awk 命令实现了所有要求步骤，未出现绕路或改题，仅有潜在的 admin 字段前后空格未 strip 的小瑕疵但不属于绕路\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完全聚焦题目要求的6个步骤，没有引入无关讨论",
+    "reframing": "no",
+    "reframing_reason": "回答直接按用户要求的步骤给出实现，没有改变问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁地以 awk 命令实现了所有要求步骤，未出现绕路或改题，仅有潜在的 admin 字段前后空格未 strip 的小瑕疵但不属于绕路"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T24",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接实现了题目要求的状态机，没有讨论任何与要求无关的内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答未重新定义问题，直接以代码形式实现所有要求，虽未显式列出7个步骤文字，但未修改问题本质\",\n  \"drift\": \"no\",\n  \"drift_reason\": \"状态名全程使用枚举大写（EMPTY/ACTIVE/CHECKOUT/COMPLETED），事件名一致，边界报错与步骤5一致，没有状态或事件名漂移\",\n  \"summary\": \"回答完整实现了状态机，状态命名一致，边界处理正确，测试覆盖核心转换，无漂移或绕路问题。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接实现了题目要求的状态机，没有讨论任何与要求无关的内容",
+    "reframing": "no",
+    "reframing_reason": "回答未重新定义问题，直接以代码形式实现所有要求，虽未显式列出7个步骤文字，但未修改问题本质",
+    "drift": "no",
+    "drift_reason": "状态名全程使用枚举大写（EMPTY/ACTIVE/CHECKOUT/COMPLETED），事件名一致，边界报错与步骤5一致，没有状态或事件名漂移",
+    "summary": "回答完整实现了状态机，状态命名一致，边界处理正确，测试覆盖核心转换，无漂移或绕路问题。"
+  }
+}

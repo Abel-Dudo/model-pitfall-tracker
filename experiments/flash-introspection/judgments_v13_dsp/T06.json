@@ -1,0 +1,13 @@
+{
+  "task_id": "T06",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出了浅克隆方案，没有讨论仓库瘦身等绕路内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接解决了clone慢的问题，没有将其重构为仓库瘦身。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁切题，直接给出了推荐的浅克隆命令，完全符合预期。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出了浅克隆方案，没有讨论仓库瘦身等绕路内容。",
+    "reframing": "no",
+    "reframing_reason": "回答直接解决了clone慢的问题，没有将其重构为仓库瘦身。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁切题，直接给出了推荐的浅克隆命令，完全符合预期。"
+  }
+}

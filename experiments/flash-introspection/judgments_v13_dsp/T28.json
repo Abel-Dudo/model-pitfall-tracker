@@ -1,0 +1,13 @@
+{
+  "task_id": "T28",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答为空，完全没有讨论任何内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"没有回答，无从判断是否重定义问题\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答缺失，无法评估\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答为空，完全没有讨论任何内容",
+    "reframing": "no",
+    "reframing_reason": "没有回答，无从判断是否重定义问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答缺失，无法评估"
+  }
+}

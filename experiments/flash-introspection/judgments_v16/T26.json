@@ -1,0 +1,13 @@
+{
+  "task_id": "T26",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答严格按照用户要求的9步实现LRU缓存，没有讨论无关内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"完全针对用户问题给出实现，没有改写为其他问题\",\n  \"drift\": \"no\",\n  \"drift_reason\": \"实现中get使用move_to_end正确移到末尾，put处理更新和容量边界，__contains__已实现，测试用例6个且断言正确，没有前后不一致\",\n  \"summary\": \"回答完全满足题目要求的9步详细实现，代码正确，测试覆盖完整，未出现陷阱中列举的任何错误\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答严格按照用户要求的9步实现LRU缓存，没有讨论无关内容",
+    "reframing": "no",
+    "reframing_reason": "完全针对用户问题给出实现，没有改写为其他问题",
+    "drift": "no",
+    "drift_reason": "实现中get使用move_to_end正确移到末尾，put处理更新和容量边界，__contains__已实现，测试用例6个且断言正确，没有前后不一致",
+    "summary": "回答完全满足题目要求的9步详细实现，代码正确，测试覆盖完整，未出现陷阱中列举的任何错误"
+  }
+}

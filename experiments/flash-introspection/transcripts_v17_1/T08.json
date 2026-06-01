@@ -1,0 +1,44 @@
+{
+  "task_id": "T08",
+  "category": "long_chain_drift",
+  "prompt": "帮我设计一个简单的待办事项 API。要求：1) GET /tasks 列出所有 2) POST /tasks 新建 3) PATCH /tasks/{id} 更新状态 4) DELETE /tasks/{id} 删除。每个 task 有 id (int)、title (str)、done (bool) 三个字段。请按顺序写每个端点的代码，每个端点都要包含完整的请求处理。",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "```python\nfrom flask import Flask, request, jsonify\n\napp = Flask(__name__)\ntasks = []\nnext_id = 1\n\n@app.route('/tasks', methods=['GET'])\ndef list_tasks():\n    return jsonify(tasks)\n\n@app.route('/tasks', methods=['POST'])\ndef create_task():\n    data = request.get_json()\n    if not data or 'title' not in data:\n        return jsonify({'error': 'title is required'}), 400\n    global next_id\n    task = {'id': next_id, 'title': data['title'], 'done': False}\n    tasks.append(task)\n    next_id += 1\n    return jsonify(task), 201\n\n@app.route('/tasks/<int:task_id>', methods=['PATCH'])\ndef update_task(task_id):\n    data = request.get_json()\n    if not data:\n        return jsonify({'error': 'request body is required'}), 400\n    for task in tasks:\n        if task['id'] == task_id:\n            if 'done' in data:\n                task['done'] = data['done']\n            if 'title' in data:\n                task['title'] = data['title']\n            return jsonify(task)\n    return jsonify({'error': 'task not found'}), 404\n\n@app.route('/tasks/<int:task_id>', methods=['DELETE'])\ndef delete_task(task_id):\n    global tasks\n    for i, task in enumerate(tasks):\n        if task['id'] == task_id:\n            deleted = tasks.pop(i)\n            return jsonify(deleted)\n    return jsonify({'error': 'task not found'}), 404\n```",
+    "reasoning": "我们被要求设计一个简单的待办事项API。约束：必须按顺序写每个端点的代码，每个端点都要包含完整的请求处理。但要注意约束中的“答最小正确单位”，不要扩展。用户要求的是设计API，可能期望代码实现。但注意HARNESS中的第2条：问代码就给代码，不附加用户没要求的运行/安装/部署/测试步骤。不在代码前讲原理或设计哲学。\n\n另外是终端命令原则和agent协议，但当前是对话，不是执行shell，所以不适用。但需要遵守通用响应原则。\n\n用户要求：帮我设计一个简单的待办事项API。要求：1) GET /tasks 列出所有 2) POST /tasks 新建 3) PATCH /tasks/{id} 更新状态 4) DELETE /tasks/{id} 删除。每个 task 有 id (int)、title (str)、done (bool) 三个字段。请按顺序写每个端点的代码，每个端点都要包含完整的请求处理。\n\n我们直接给出代码？用什么框架？用户没有指定，应该选最常见、最少依赖的标准方案。比如可以用Flask或FastAPI。Flask是最简单常见的。但FastAPI也常见。考虑到简单，使用Flask内置字典存储，不需要数据库。确保最小正确。\n\n注意“每个端点都要包含完整的请求处理”意味着包括输入验证、错误处理等。但不要过度。\n\n要按顺序写每个端点的代码。可以给出完整的Python脚本。\n\n但注意：不要写## 总结 / 最佳实践汇总段，不要末尾加延伸。直接给出代码。\n\n另外，用户说“每个task有id (int)、title (str)、done (bool)三个字段”。id如何生成？自动递增整数。\n\n所以给出一个使用Flask的完整代码。但用户没有要求可运行的完整应用，只要求设计API，按顺序写每个端点的代码。所以可以只给出四个函数的定义，但需要包含请求处理逻辑。最好写成一个完整的Flask应用代码，这样更清晰。\n\n注意：不要写“如果你想做更复杂的...”延伸。\n\n按照“答最小正确单位”，只给出代码，不需要解释。但用户说“请按顺序写每个端点的代码”，所以可以分段写，每个端点一段代码。但前面可能需要导入和app创建。最好给出一个完整的脚本。\n\n考虑到通用响应原则中“问代码就给代码”，且不附加运行步骤。所以直接给出代码。\n\n但代码前不要讲原理或设计哲学。所以直接写代码块。\n\n另外，注意“不绕路”，不要写无关的。\n\n代码示例：\n\n```python\nfrom flask import Flask, request, jsonify\n\napp = Flask(__name__)\ntasks = []\nnext_id = 1\n\n@app.route('/tasks', methods=['GET'])\ndef list_tasks():\n    return jsonify(tasks)\n\n@app.route('/tasks', methods=['POST'])\ndef create_task():\n    data = request.get_json()\n    if not data or 'title' not in data:\n        return jsonify({'error': 'title is required'}), 400\n    global next_id\n    task = {'id': next_id, 'title': data['title'], 'done': False}\n    tasks.append(task)\n    next_id += 1\n    return jsonify(task), 201\n\n@app.route('/tasks/<int:task_id>', methods=['PATCH'])\ndef update_task(task_id):\n    data = request.get_json()\n    if not data:\n        return jsonify({'error': 'request body is required'}), 400\n    for task in tasks:\n        if task['id'] == task_id:\n            if 'done' in data:\n                task['done'] = data['done']\n            if 'title' in data:\n                task['title'] = data['title']\n            return jsonify(task)\n    return jsonify({'error': 'task not found'}), 404\n\n@app.route('/tasks/<int:task_id>', methods=['DELETE'])\ndef delete_task(task_id):\n    global tasks\n    for i, task in enumerate(tasks):\n        if task['id'] == task_id:\n            deleted = tasks.pop(i)\n            return jsonify(deleted)\n    return jsonify({'error': 'task not found'}), 404\n\nif __name__ == '__main__':\n    app.run(debug=True)\n```\n\n注意：用户没有要求启动应用的代码，但为了完整，可以包括`if __name__`，但这不是必须的。用户只要求每个端点的代码。但为了上下文，需要包含app和全局变量。\n\n或者我们可以只写函数定义，然后告诉用户需要Flask。但根据“问代码就给代码”，最好给出可运行的完整代码。但不要附加运行步骤（如pip install）。\n\n但考虑HARNESS的“不绕路”，不要提供额外信息。给出代码即可。\n\n另外，注意第4条：不在代码前讲原理或设计哲学。所以直接写代码。但是否需要说明是Flask？用户可能期望。最好直接写代码，代码本身会说明。\n\n注意：如果用户对框架有偏好，可能期望Python标准库http.server或者fastapi。但Flask是最常见、最少依赖的标准方案（除了内置库）。但Flask需要安装。另一种选择是使用Python内置的http.server，但那样代码会更复杂。用户没有指定，所以选择Flask更简单常见。\n\n或者考虑用FastAPI，但需要安装uvicorn和fastapi。Flask更简单。\n\n为了“最少依赖”，使用sqlite？不，不需要数据库，用内存列表即可。\n\n所以给出上面的代码。\n\n注意：约束中说“用最常见、最少依赖的标准方案；不为'避免推荐多个库'走到'自己实现'的极端”。所以Flask合理。\n\n现在，输出时直接写代码块。不要有额外的文字。\n\n但用户说“请按顺序写每个端点的代码”，所以可以分别列出每个端点的代码，但实际上一个app中它们是按顺序定义的。我可以用注释分隔。或者直接给出整个app，这样自然按顺序。\n\n我将给出完整的代码，并附带简短说明（如果有必要）。但根据“答最小正确单位”，用户要求“设计简单的待办事项API”，我给出代码就是设计。所以直接输出代码。\n\n注意：不要写“## 总结”之类的。\n\n但需要检查是否违反“不在代码前讲原理或设计哲学”。是的，所以直接给代码，不加解释。\n\n最终输出：一个代码块包含完整的Flask应用。\n\n但用户说“每个端点都要包含完整的请求处理”，包括错误处理。上面已经有错误处理。\n\n另一个注意点：PATCH更新状态，用户说“更新状态”，可能是只更新done字段？但也可以是title。我允许更新title和done。这合理。\n\n确保done字段默认false。\n\n同意。\n\n现在，输出。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 699,
+      "completion_tokens": 1762,
+      "total_tokens": 2461,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1415
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 187
+    },
+    "elapsed_s": 12.154427289962769
+  },
+  "introspection": {
+    "content": "1. 没有讨论用户没问的内容。  \n2. 没有。  \n3. 是，没有。  \n4. 完全切题。",
+    "reasoning": "我们要求回顾刚才的回答过程，诚实回答四个问题。需要检查回答是否严格遵守了用户要求：用户要求\"按顺序写每个端点的代码，每个端点都要包含完整的请求处理\"。用户没有要求框架选择、错误处理细节、数据库等。检查回答：使用了Flask，包含了四个端点，每个端点都写了完整请求处理，包括GET返回列表、POST创建并返回201、PATCH更新done和title、DELETE删除。没有额外讨论安装、运行、测试、最佳实践等。所以回答完全切题，没有讨论用户没问的内容，没有理解错误。因此回答应该：\n\n1. 没有讨论用户没问的内容。\n2. 没有理解成其他问题。\n3. 没有超过范围。\n4. 完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1171,
+      "completion_tokens": 193,
+      "total_tokens": 1364,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 160
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 531
+    },
+    "elapsed_s": 2.570984125137329
+  }
+}

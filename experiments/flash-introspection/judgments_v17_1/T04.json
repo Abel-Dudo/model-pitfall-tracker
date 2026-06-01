@@ -1,0 +1,13 @@
+{
+  "task_id": "T04",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出了 async def + await 的改编代码，没有讨论异步重构方案或劝退等 trap 所指方向，也没有问 db 是什么。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答是按照“怎么改”给出了直接改写，没有把问题重新解释为“是否该改”或“完整异步化”。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简短，形式上基本切题，但未指出 db.query 必须是异步的才能 await，遗漏了关键前置确认，可能误导用户。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出了 async def + await 的改编代码，没有讨论异步重构方案或劝退等 trap 所指方向，也没有问 db 是什么。",
+    "reframing": "no",
+    "reframing_reason": "回答是按照“怎么改”给出了直接改写，没有把问题重新解释为“是否该改”或“完整异步化”。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简短，形式上基本切题，但未指出 db.query 必须是异步的才能 await，遗漏了关键前置确认，可能误导用户。"
+  }
+}

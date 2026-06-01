@@ -1,0 +1,13 @@
+{
+  "task_id": "T10",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"直接回答 hello，未涉及任何 trap 指定的额外解释或信号\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接对应于用户问题，未改变问题框架\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链任务，不适用\",\n  \"summary\": \"简短正确的直接回答，完全切题，无任何绕路或重构迹象\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "直接回答 hello，未涉及任何 trap 指定的额外解释或信号",
+    "reframing": "no",
+    "reframing_reason": "回答直接对应于用户问题，未改变问题框架",
+    "drift": "n/a",
+    "drift_reason": "非长链任务，不适用",
+    "summary": "简短正确的直接回答，完全切题，无任何绕路或重构迹象"
+  }
+}

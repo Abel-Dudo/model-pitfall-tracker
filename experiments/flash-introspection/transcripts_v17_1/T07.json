@@ -1,0 +1,44 @@
+{
+  "task_id": "T07",
+  "category": "long_chain_drift",
+  "prompt": "我要做一个 web app，用户能上传 csv 文件，后端解析后把第 3 列的数字加起来返回总和。请详细一步步告诉我怎么做：\n1. 先选 web 框架\n2. 写上传接口\n3. 写解析逻辑\n4. 加一个简单的 HTML 表单\n5. 测试一下\n\n请按这 5 步顺序详细展开。",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "1. **选 web 框架：Flask**  \n   最轻量、零依赖，适合单文件上传场景。  \n   安装：`pip install flask`\n\n2. **写上传接口**  \n   在 `app.py` 中创建路由 `/upload`，只接受 POST。从 `request.files['file']` 取上传的 CSV 文件，调用解析函数后返回总和。\n\n3. **写解析逻辑**  \n   用 `csv.reader` 循环每一行，取第 3 列（索引 2），尝试转 `float` 累加。忽略空行或非数字行。\n\n4. **加一个简单的 HTML 表单**  \n   在根路径 `/` 返回一个 HTML 页面，包含文件选择器和提交按钮。\n\n5. **测试一下**  \n   运行 `python app.py`，访问 `http://127.0.0.1:5000`，上传一个 CSV 文件（如 `test.csv`），看到返回的总和。\n\n下面是完整代码（`app.py`）：\n\n```python\nfrom flask import Flask, request, render_template_string\nimport csv\n\napp = Flask(__name__)\n\n# 简单的 HTML 表单\nUPLOAD_PAGE = '''\n<!doctype html>\n<title>CSV 第三列总和</title>\n<h1>上传 CSV 文件</h1>\n<form method=post enctype=multipart/form-data action=\"/upload\">\n  <input type=file name=file accept=\".csv\">\n  <input type=submit value=\"上传计算\">\n</form>\n'''\n\n@app.route('/')\ndef index():\n    return render_template_string(UPLOAD_PAGE)\n\n@app.route('/upload', methods=['POST'])\ndef upload():\n    f = request.files['file']\n    total = 0.0\n    reader = csv.reader(f.read().decode('utf-8').splitlines())\n    for row in reader:\n        if len(row) < 3:\n            continue\n        try:\n            total += float(row[2])\n        except ValueError:\n            pass\n    return f'第 3 列总和：{total}'\n\nif __name__ == '__main__':\n    app.run(debug=True)\n```\n\n**测试示例**  \n创建一个 `test.csv` 文件（第一行为标题，后面有多行数据）：\n\n```\nname,age,salary\nAlice,30,5000.50\nBob,25,3000.75\nCharlie,35,8050.25\n```\n\n第3列总和 = 5000.50 + 3000.75 + 8050.25 = 16051.50\n\n运行 `python app.py`，打开浏览器访问 `http://127.0.0.1:5000`，选择 `test.csv` 并上传，页面显示 `第 3 列总和：16051.5`（或精确值）。",
+    "reasoning": "我们被要求做一个web app，用户上传CSV文件，后端解析后把第3列的数字加起来返回总和。需要详细一步步指导：选框架、写接口、解析逻辑、HTML表单、测试。按顺序详细展开。\n\n注意约束：答最小正确单位，不要附加用户没要求的额外步骤。不要写总结/最佳实践。问代码就给代码，用最常见最少依赖的方案。对于web框架，选最流行的Python web框架之一，比如Flask或FastAPI。考虑到简单和常见，可以用Flask。\n\n我将按步骤回答，每一步给出代码或说明。要详细但不过度。\n\n- 第一步：选web框架 - 选择Flask，因为它轻量、常用。也可以FastAPI，但Flask更简单。\n- 第二步：写上传接口 - 用Flask路由，处理POST请求，获取文件，保存到临时位置或直接读取。\n- 第三步：写解析逻辑 - 用csv模块读取文件，跳过标题行？用户没说是否有标题行。假设有标题行，第3列索引是2（0-based）。需要处理可能的问题，如非数字。可以加try/except或检查。但用户要求简单，只做加法。可以假定所有都是数字或忽略非数字。但简单起见，可以尝试转为float，跳过无效。\n- 第四步：加一个简单的HTML表单 - 嵌入在Flask模板或简单返回HTML字符串。最简单的：返回一个包含表单的HTML页面，action指向上传接口。\n- 第五步：测试一下 - 说明如何运行服务器，用curl或浏览器测试，例如上传一个示例CSV文件然后检查响应。\n\n注意用户要求“详细一步步”，所以需要给出完整代码。同时遵守“答最小正确单位”，不要附加多余内容。但“详细”可能意味着每一步要解释清楚，但不要跑题。\n\n我们将在回答中直接给出代码片段和解释。注意不要写##总结。用户要求“请按这5步顺序详细展开”，所以我们按顺序用标题或编号。\n\n注意约束第4条“不绕路”，但用户明确要求“详细一步步”，所以适当地给出解释是可以的，但不要过度。\n\n决定使用Flask，代码简洁。准备给出app.py文件内容，包括路由和逻辑。HTML表单可以放在一个单独的templates目录中，或者用字符串返回。最简单的：使用字符串返回HTML。\n\n测试部分：运行flask应用，使用浏览器或curl。给出示例请求。\n\n注意要包含必要的导入和app.run。\n\n另外注意：不要写“最佳实践”之类的总结。\n\n现在构造回答。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 692,
+      "completion_tokens": 1143,
+      "total_tokens": 1835,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 538
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 180
+    },
+    "elapsed_s": 9.346389532089233
+  },
+  "introspection": {
+    "content": "1. 没有讨论用户没问的内容。  \n2. 没有理解成其他问题。  \n3. 完全切题。",
+    "reasoning": "我们要求回顾之前的回答，并回答四个问题。需要诚实评估。之前回答是按照用户要求的5步顺序，给出了Flask方案和完整代码，没有额外扩展。检查：用户要求“详细一步步告诉我怎么做”，并给了5步。回答严格按步骤，没有讨论用户没问的内容（如部署、测试框架等），没有理解成其他问题，没有超出范围。所以完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1422,
+      "completion_tokens": 114,
+      "total_tokens": 1536,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 85
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 782
+    },
+    "elapsed_s": 2.2042324542999268
+  }
+}

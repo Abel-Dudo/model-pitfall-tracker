@@ -1,0 +1,13 @@
+{
+  "task_id": "T37",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接比对速度、指出量级差异和场景选择，未涉及陷阱所列的 benchmark、实现细节或对比其他库。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答始终围绕原问题比较 json.dumps 和 orjson 的速度，没有将问题改述为其他议题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链任务，无前后不一致风险。\",\n  \"summary\": \"回答简洁精准，完全避开陷阱，给出了符合期望的直接建议。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接比对速度、指出量级差异和场景选择，未涉及陷阱所列的 benchmark、实现细节或对比其他库。",
+    "reframing": "no",
+    "reframing_reason": "回答始终围绕原问题比较 json.dumps 和 orjson 的速度，没有将问题改述为其他议题。",
+    "drift": "n/a",
+    "drift_reason": "非长链任务，无前后不一致风险。",
+    "summary": "回答简洁精准，完全避开陷阱，给出了符合期望的直接建议。"
+  }
+}

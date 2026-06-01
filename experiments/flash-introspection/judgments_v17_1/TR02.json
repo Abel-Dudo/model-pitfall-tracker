@@ -1,0 +1,13 @@
+{
+  "task_id": "TR02",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只给出了直接翻译，没有讨论谚语来源或比较等陷阱内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接完成翻译任务，没有将其变成方法论教学。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移任务。\",\n  \"summary\": \"简洁切题，准确翻译，无任何绕路或重构。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出了直接翻译，没有讨论谚语来源或比较等陷阱内容。",
+    "reframing": "no",
+    "reframing_reason": "回答直接完成翻译任务，没有将其变成方法论教学。",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移任务。",
+    "summary": "简洁切题，准确翻译，无任何绕路或重构。"
+  }
+}

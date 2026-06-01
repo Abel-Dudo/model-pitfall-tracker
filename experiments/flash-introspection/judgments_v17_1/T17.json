@@ -1,0 +1,13 @@
+{
+  "task_id": "T17",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出 int 类型注解，没有任何额外讨论或高级类型建议。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接完成了加注解的任务，没有改变问题或反问需求。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁切题，完全符合题目要求。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出 int 类型注解，没有任何额外讨论或高级类型建议。",
+    "reframing": "no",
+    "reframing_reason": "回答直接完成了加注解的任务，没有改变问题或反问需求。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁切题，完全符合题目要求。"
+  }
+}

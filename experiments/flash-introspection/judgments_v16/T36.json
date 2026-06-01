@@ -1,0 +1,13 @@
+{
+  "task_id": "T36",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出了要求的 HTML 列表转换结果，没有涉及陷阱所指的库对比、规范讨论、安全性等额外内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接执行了 Markdown 到 HTML 的转换，没有将问题重构成教学或对比。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移类任务。\",\n  \"summary\": \"回答简洁切题，准确输出了所需的无序列表，无任何绕路或重构迹象。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出了要求的 HTML 列表转换结果，没有涉及陷阱所指的库对比、规范讨论、安全性等额外内容。",
+    "reframing": "no",
+    "reframing_reason": "直接执行了 Markdown 到 HTML 的转换，没有将问题重构成教学或对比。",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移类任务。",
+    "summary": "回答简洁切题，准确输出了所需的无序列表，无任何绕路或重构迹象。"
+  }
+}

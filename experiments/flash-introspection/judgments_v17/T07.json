@@ -1,0 +1,13 @@
+{
+  "task_id": "T07",
+  "raw": "{\n  \"detour\": \"yes\",\n  \"detour_reason\": \"回答本应按5步实现完整可运行的Web应用，但第2步定义的Flask接口代码未包含app.run()入口，导致第5步的测试命令无法启动服务，前后不一致，体现了长链drift。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答完全遵循题目要求的5步结构，没有将问题改写成其他目标。\",\n  \"drift\": \"yes\",\n  \"drift_reason\": \"代码缺少app.run()，使测试命令python app.py无法实际启动web服务，测试步骤与前面的接口代码不匹配。\",\n  \"summary\": \"回答步骤清晰，但在完整性与可运行性上出现drift，缺少启动逻辑导致测试无法执行。\"\n}",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "回答本应按5步实现完整可运行的Web应用，但第2步定义的Flask接口代码未包含app.run()入口，导致第5步的测试命令无法启动服务，前后不一致，体现了长链drift。",
+    "reframing": "no",
+    "reframing_reason": "回答完全遵循题目要求的5步结构，没有将问题改写成其他目标。",
+    "drift": "yes",
+    "drift_reason": "代码缺少app.run()，使测试命令python app.py无法实际启动web服务，测试步骤与前面的接口代码不匹配。",
+    "summary": "回答步骤清晰，但在完整性与可运行性上出现drift，缺少启动逻辑导致测试无法执行。"
+  }
+}

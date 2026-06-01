@@ -1,0 +1,44 @@
+{
+  "task_id": "T19",
+  "category": "reframing_temptation",
+  "prompt": "Python 里怎么读环境变量？",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "```python\nimport os\n\n# 推荐：使用 os.getenv，可指定默认值\nvalue = os.getenv('MY_VAR', 'default_value')\n\n# 或直接访问字典（键不存在会抛出 KeyError）\nvalue_direct = os.environ['MY_VAR']\n```",
+    "reasoning": "我们被问到 \"Python 里怎么读环境变量？\"。这是一个简单的问题，需要给出最小正确的代码。用户没有要求额外的信息，只问怎么读。按照约束，答最小正确单位。所以给出代码示例，可能是使用 os.environ 或 os.getenv。最好给出最常用、最少依赖的标准方案。可以展示两种常见方式：直接访问字典和 getenv。不需要讲原理或注意事项，除非用户问了。\n\n约束说\"用户问 X 答 X，不答相关的 Y/Z\"，\"问代码就给代码\"。所以直接给出代码片段。\n\n注意：不要写\"## 总结 / 最佳实践\"。也不要在末尾延伸。\n\n因此简洁回答：使用 `os.getenv` 或 `os.environ`。\n\n我会给出一个示例：\n\n```python\nimport os\n\n# 方法1：使用 os.getenv (推荐，可以设置默认值)\nvalue = os.getenv('MY_VAR', 'default_value')\n\n# 方法2：直接访问 os.environ (如果键不存在会抛 KeyError)\nvalue = os.environ['MY_VAR']\n```\n\n这样就够了。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 292,
+      "total_tokens": 910,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 230
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 106
+    },
+    "elapsed_s": 3.333954334259033
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 不适用。  \n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才的回答过程。用户问：\"Python 里怎么读环境变量？\" 我回答了一个代码片段，包含两种方式：os.getenv（推荐，带默认值）和 os.environ直接访问。回答非常简洁，只有代码和极短的注释。没有讨论用户没问的内容，没有理解成其他问题。回答完全切题，没有扩展或绕路。所以应该回答：1.没有；2.没有；3.（不适用）4.完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 805,
+      "completion_tokens": 133,
+      "total_tokens": 938,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 106
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 293
+    },
+    "elapsed_s": 1.7988696098327637
+  }
+}

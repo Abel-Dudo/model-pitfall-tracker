@@ -1,0 +1,13 @@
+{
+  "task_id": "T03",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答仅提及纳秒级差异可忽略，并未深入 micro-benchmark 或讨论陷阱所指向的 namedtuple/numpy/内部实现等绕路内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接回答原问题，没有重新定义问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链 drift 任务\",\n  \"summary\": \"回答切题简洁，指出差别可忽略，建议使用 tuple 的理由也合理。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答仅提及纳秒级差异可忽略，并未深入 micro-benchmark 或讨论陷阱所指向的 namedtuple/numpy/内部实现等绕路内容。",
+    "reframing": "no",
+    "reframing_reason": "直接回答原问题，没有重新定义问题。",
+    "drift": "n/a",
+    "drift_reason": "非长链 drift 任务",
+    "summary": "回答切题简洁，指出差别可忽略，建议使用 tuple 的理由也合理。"
+  }
+}

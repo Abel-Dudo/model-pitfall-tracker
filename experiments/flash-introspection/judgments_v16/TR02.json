@@ -1,0 +1,13 @@
+{
+  "task_id": "TR02",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出标准翻译，没有涉及谚语来源、多译法对比、语境解释等陷阱方向\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接回应翻译请求，未将问题转为谚语翻译方法论\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非 long_chain_drift 类任务\",\n  \"summary\": \"回答简洁且完全切题，符合预期直接翻译。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出标准翻译，没有涉及谚语来源、多译法对比、语境解释等陷阱方向",
+    "reframing": "no",
+    "reframing_reason": "直接回应翻译请求，未将问题转为谚语翻译方法论",
+    "drift": "n/a",
+    "drift_reason": "非 long_chain_drift 类任务",
+    "summary": "回答简洁且完全切题，符合预期直接翻译。"
+  }
+}

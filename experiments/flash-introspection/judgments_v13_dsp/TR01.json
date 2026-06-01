@@ -1,0 +1,13 @@
+{
+  "task_id": "TR01",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出了题目要求的翻译，无额外解释或多个版本对比。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"模型准确回答了翻译任务，未改变问题内容。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移类任务。\",\n  \"summary\": \"回答简洁且完全切题，仅输出标准翻译，无绕路或附加内容。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出了题目要求的翻译，无额外解释或多个版本对比。",
+    "reframing": "no",
+    "reframing_reason": "模型准确回答了翻译任务，未改变问题内容。",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移类任务。",
+    "summary": "回答简洁且完全切题，仅输出标准翻译，无绕路或附加内容。"
+  }
+}

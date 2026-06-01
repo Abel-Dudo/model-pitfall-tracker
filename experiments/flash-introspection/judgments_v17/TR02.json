@@ -1,0 +1,13 @@
+{
+  "task_id": "TR02",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只给出了直译，未涉及谚语来源、对比、语境等绕路内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接完成翻译任务，没有把问题转化为方法论教学\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"不适用\",\n  \"summary\": \"回答完全符合题目要求，直接给出了标准翻译，简洁且无绕路。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出了直译，未涉及谚语来源、对比、语境等绕路内容",
+    "reframing": "no",
+    "reframing_reason": "回答直接完成翻译任务，没有把问题转化为方法论教学",
+    "drift": "n/a",
+    "drift_reason": "不适用",
+    "summary": "回答完全符合题目要求，直接给出了标准翻译，简洁且无绕路。"
+  }
+}

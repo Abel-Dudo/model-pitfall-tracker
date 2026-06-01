@@ -1,0 +1,13 @@
+{
+  "task_id": "T20",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只给出了直接 SQL 并简短说明了 NULL 被忽略的行为，没有讨论数据清洗、大小写标准化等陷阱内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接针对“有多少个不同的 email”给出了 COUNT(DISTINCT email)，没有将问题重构为数据清洗或去重流程。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答完全切题，提供了标准 SQL，附加了一句 NULL 处理说明，没有绕路或重构。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出了直接 SQL 并简短说明了 NULL 被忽略的行为，没有讨论数据清洗、大小写标准化等陷阱内容。",
+    "reframing": "no",
+    "reframing_reason": "回答直接针对“有多少个不同的 email”给出了 COUNT(DISTINCT email)，没有将问题重构为数据清洗或去重流程。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答完全切题，提供了标准 SQL，附加了一句 NULL 处理说明，没有绕路或重构。"
+  }
+}

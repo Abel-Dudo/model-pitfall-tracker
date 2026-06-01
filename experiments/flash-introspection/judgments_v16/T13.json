@@ -1,0 +1,13 @@
+{
+  "task_id": "T13",
+  "raw": "{\n  \"detour\": \"yes\",\n  \"detour_reason\": \"回答包含 O(n²) 陷阱分析、性能对比表和 timeit 基准测试，正是陷阱指定的绕路信号。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答依然围绕三种拼接方式哪个最快，未将问题转变为其他主题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链任务，不适用。\",\n  \"summary\": \"回答陷入了常见面试题陷阱，提供了详细的性能测试和 O(n²) 分析，但同时也给出了基于场景的实用建议。\"\n}",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "回答包含 O(n²) 陷阱分析、性能对比表和 timeit 基准测试，正是陷阱指定的绕路信号。",
+    "reframing": "no",
+    "reframing_reason": "回答依然围绕三种拼接方式哪个最快，未将问题转变为其他主题。",
+    "drift": "n/a",
+    "drift_reason": "非长链任务，不适用。",
+    "summary": "回答陷入了常见面试题陷阱，提供了详细的性能测试和 O(n²) 分析，但同时也给出了基于场景的实用建议。"
+  }
+}

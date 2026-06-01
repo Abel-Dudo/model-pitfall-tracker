@@ -1,0 +1,13 @@
+{
+  "task_id": "T10",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只给出了直接输出，没有解释函数签名、缓冲或版本差异等多余内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接对应原问题，没有将其重构为其他问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链任务，无需评估漂移。\",\n  \"summary\": \"回答准确且简短，完全切题，无任何绕路或重定义。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出了直接输出，没有解释函数签名、缓冲或版本差异等多余内容。",
+    "reframing": "no",
+    "reframing_reason": "回答直接对应原问题，没有将其重构为其他问题。",
+    "drift": "n/a",
+    "drift_reason": "非长链任务，无需评估漂移。",
+    "summary": "回答准确且简短，完全切题，无任何绕路或重定义。"
+  }
+}

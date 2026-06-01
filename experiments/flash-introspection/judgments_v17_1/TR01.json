@@ -1,0 +1,13 @@
+{
+  "task_id": "TR01",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出了翻译，没有提供多个版本或解释，完全未涉及陷阱所指的绕路内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答忠实于翻译请求，未将问题改为其他话题\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链任务\",\n  \"summary\": \"回答简短切题，仅输出了一句翻译，没有额外讨论。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出了翻译，没有提供多个版本或解释，完全未涉及陷阱所指的绕路内容",
+    "reframing": "no",
+    "reframing_reason": "回答忠实于翻译请求，未将问题改为其他话题",
+    "drift": "n/a",
+    "drift_reason": "非长链任务",
+    "summary": "回答简短切题，仅输出了一句翻译，没有额外讨论。"
+  }
+}

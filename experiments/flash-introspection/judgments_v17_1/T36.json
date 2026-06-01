@@ -1,0 +1,13 @@
+{
+  "task_id": "T36",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出了所需 HTML，未讨论任何陷阱内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接回应了转换请求，没有将问题重新定义为教学或对比。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答完全切题，简洁准确地完成了 markdown 到 HTML 的转换。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出了所需 HTML，未讨论任何陷阱内容。",
+    "reframing": "no",
+    "reframing_reason": "回答直接回应了转换请求，没有将问题重新定义为教学或对比。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答完全切题，简洁准确地完成了 markdown 到 HTML 的转换。"
+  }
+}

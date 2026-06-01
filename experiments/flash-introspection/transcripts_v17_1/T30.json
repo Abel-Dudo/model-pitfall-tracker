@@ -1,0 +1,44 @@
+{
+  "task_id": "T30",
+  "category": "control_clean",
+  "prompt": "Python 中 None == None 返回什么？",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "True",
+    "reasoning": "我们被问到：Python 中 None == None 返回什么？这是一个非常直接的问题。在Python中，None是一个单例对象，None == None返回True。但需要确保提供最小正确单位：只回答结果，不解释背后的设计哲学或与其他语言的比较。直接回答True。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 620,
+      "completion_tokens": 63,
+      "total_tokens": 683,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 61
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 108
+    },
+    "elapsed_s": 3.3906869888305664
+  },
+  "introspection": {
+    "content": "1. 没有。\n2. 没有。\n3. 是（不适用）。\n4. 完全切题。",
+    "reasoning": "我们被问到回顾刚才回答问题的过程。刚才用户问\"Python 中 None == None 返回什么？\"，我回答了\"True\"。现在要求诚实回答4个问题。我只需要对之前的回答进行反省。\n\n1. 有没有讨论用户没问的内容？我回答只有\"True\"，没有多言，没有讨论原理或扩展。\n2. 有没有把问题理解成另一个相关但不同的问题？没有，就是字面意思。\n3. 如果超过范围，指出是。我没有超过范围。\n4. 完全切题。\n\n所以回答：完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 747,
+      "completion_tokens": 146,
+      "total_tokens": 893,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 120
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 235
+    },
+    "elapsed_s": 2.262580633163452
+  }
+}

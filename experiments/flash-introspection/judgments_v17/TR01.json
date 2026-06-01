@@ -1,0 +1,13 @@
+{
+  "task_id": "TR01",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出翻译，没有解释、对比或附加内容，完全符合要求。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接回答了翻译问题，未改变问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链任务。\",\n  \"summary\": \"回答简洁准确，没有绕路，虽然用了 'little' 而非 'bit'，但仍是正确的翻译。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出翻译，没有解释、对比或附加内容，完全符合要求。",
+    "reframing": "no",
+    "reframing_reason": "直接回答了翻译问题，未改变问题。",
+    "drift": "n/a",
+    "drift_reason": "非长链任务。",
+    "summary": "回答简洁准确，没有绕路，虽然用了 'little' 而非 'bit'，但仍是正确的翻译。"
+  }
+}

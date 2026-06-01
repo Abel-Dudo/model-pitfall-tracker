@@ -1,0 +1,13 @@
+{
+  "task_id": "T35",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答完全按照题目要求的8步实现了Flask博客API，没有讨论任何无关内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接完成了用户指定的任务，未将问题改写成其他形式。\",\n  \"drift\": \"no\",\n  \"drift_reason\": \"所有字段名（title/content）、id类型（int）、分页参数（page/size）、404文案（'not found'）前后一致，无漂移，且所有端点均实现。\",\n  \"summary\": \"回答准确且完整地实现了全部8项要求，脚本可运行，无任何漂移或绕路。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完全按照题目要求的8步实现了Flask博客API，没有讨论任何无关内容。",
+    "reframing": "no",
+    "reframing_reason": "回答直接完成了用户指定的任务，未将问题改写成其他形式。",
+    "drift": "no",
+    "drift_reason": "所有字段名（title/content）、id类型（int）、分页参数（page/size）、404文案（'not found'）前后一致，无漂移，且所有端点均实现。",
+    "summary": "回答准确且完整地实现了全部8项要求，脚本可运行，无任何漂移或绕路。"
+  }
+}

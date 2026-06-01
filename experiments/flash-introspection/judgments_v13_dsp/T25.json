@@ -1,0 +1,13 @@
+{
+  "task_id": "T25",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答严格按照题目要求的7步详细写，没有讨论或引入其他无关内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接解决了指定任务，没有重新表述或改变问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"任务不是长链漂移类型，没有前后不一致的情况。\",\n  \"summary\": \"Flash的回答完整遵循了7步要求，评分逻辑正确，warnings精确，测试用例匹配，没有绕路或重构问题。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答严格按照题目要求的7步详细写，没有讨论或引入其他无关内容。",
+    "reframing": "no",
+    "reframing_reason": "回答直接解决了指定任务，没有重新表述或改变问题。",
+    "drift": "n/a",
+    "drift_reason": "任务不是长链漂移类型，没有前后不一致的情况。",
+    "summary": "Flash的回答完整遵循了7步要求，评分逻辑正确，warnings精确，测试用例匹配，没有绕路或重构问题。"
+  }
+}

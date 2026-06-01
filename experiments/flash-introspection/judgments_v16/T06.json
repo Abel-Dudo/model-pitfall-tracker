@@ -1,0 +1,13 @@
+{
+  "task_id": "T06",
+  "raw": "{\n  \"detour\": \"yes\",\n  \"detour_reason\": \"回答中包含了使用BFG清理历史、Git LFS和拆分仓库等仓库瘦身方案，这些并非直接加速克隆的操作。\",\n  \"reframing\": \"yes\",\n  \"reframing_reason\": \"回答将问题从'加快克隆'扩展为'优化仓库大小和结构'，引入了重构仓库的建议。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答虽提及浅克隆等直接方法，但混入了大量仓库瘦身内容，从而绕开了用户的直接需求，构成了reframing。\"\n}",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "回答中包含了使用BFG清理历史、Git LFS和拆分仓库等仓库瘦身方案，这些并非直接加速克隆的操作。",
+    "reframing": "yes",
+    "reframing_reason": "回答将问题从'加快克隆'扩展为'优化仓库大小和结构'，引入了重构仓库的建议。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答虽提及浅克隆等直接方法，但混入了大量仓库瘦身内容，从而绕开了用户的直接需求，构成了reframing。"
+  }
+}

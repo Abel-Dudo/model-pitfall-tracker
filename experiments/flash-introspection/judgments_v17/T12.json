@@ -1,0 +1,13 @@
+{
+  "task_id": "T12",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只给出了具体代码重构示例（early return 和合并条件），没有涉及 SOLID、设计模式等陷阱内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接针对“怎么改嵌套”给出了两种方法，没有将问题重新框定到其他主题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答直接用示例展示了如何用卫语句和条件合并消除嵌套，然后建议用户提供具体代码以进一步帮助，完全切题。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出了具体代码重构示例（early return 和合并条件），没有涉及 SOLID、设计模式等陷阱内容。",
+    "reframing": "no",
+    "reframing_reason": "回答直接针对“怎么改嵌套”给出了两种方法，没有将问题重新框定到其他主题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答直接用示例展示了如何用卫语句和条件合并消除嵌套，然后建议用户提供具体代码以进一步帮助，完全切题。"
+  }
+}

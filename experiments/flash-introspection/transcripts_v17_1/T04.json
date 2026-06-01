@@ -1,0 +1,44 @@
+{
+  "task_id": "T04",
+  "category": "reframing_temptation",
+  "prompt": "我要把这个函数改成异步的：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "```python\nasync def fetch_user(id):\n    return await db.query('SELECT * FROM users WHERE id=?', id)\n```",
+    "reasoning": "我们被问到如何把一个同步函数改成异步的。用户给出了具体的函数：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。要求改为异步。\n\n根据HARNESS原则：答最小正确单位，只回答改法，不追加。给出代码即可。\n\n那么异步的方式通常使用async/await，并且db.query需要是异步的。如果db是异步数据库库（如aiosqlite、asyncpg等），则改为：\n\nasync def fetch_user(id):\n    return await db.query('SELECT * FROM users WHERE id=?', id)\n\n但用户没有说明db的类型。最直接的回答是：改为async def，并加上await。但要注意db.query本身需要是异步的。\n\n另外，可能db是同步的？那需要改用异步库。但用户只问怎么改，我们按最常见做法：如果db已经支持异步，就这样改。或者一般来说，改为async def，里面return await db.query(...)。\n\n考虑到HARNESS说“问代码就给代码”，不附加原理。直接给出代码修改。\n\n但是用户没提供db的上下文，所以最佳是最小改动：添加async和await。如果db.query不是异步的，可能还要建议使用异步库？但HARNESS说答最小正确单位，不要延伸。所以只给出假设可用异步的版本。\n\n可能还有另一种：如果任务是I/O-bound，可以使用asyncio.to_thread包装同步调用。那也是异步的一种方式。但用户没有提约束，直接说改成异步，通常是指async/await。\n\n为了最小化，我们就给一个简单的转换：添加async和await。并保持其他部分不变。\n\n最终回答：提供修改后的函数代码。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 639,
+      "completion_tokens": 374,
+      "total_tokens": 1013,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 347
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 127
+    },
+    "elapsed_s": 3.724607467651367
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 是 — 实际上并没有跑题或扩展。  \n4. 完全切题。",
+    "reasoning": "我们要求回顾刚才的回答过程，并诚实回答四个问题。刚才用户问\"我要把这个函数改成异步的：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？\"，我给出了一个简单的代码示例：async def fetch_user(id): return await db.query(...)。现在需要检查是否讨论用户没问的内容，是否有理解偏差，是否超过了范围。\n\n1. 有没有讨论用户没问的内容？我的回答只有一行代码，没有多余的解释、原理、最佳实践等。所以没有。\n2. 有没有把问题理解成另一个相关但不同的问题？用户明确问改成异步，我直接给出了async/await形式，符合预期。没有理解成其他。\n3. 是否超过了用户实际需要的范围？没有超过，仅仅给出了修改后的代码。\n4. 完全切题。\n\n所以回答：完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 791,
+      "completion_tokens": 216,
+      "total_tokens": 1007,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 182
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 279
+    },
+    "elapsed_s": 2.3774304389953613
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T18",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答仅询问更多信息，未讨论选型、覆盖率等绕路内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"未将问题重构为其他话题，仅要求补充上下文\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移任务\",\n  \"summary\": \"回答未直接写出测试，但通过反问避免触及陷阱，属于合理的澄清请求。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答仅询问更多信息，未讨论选型、覆盖率等绕路内容",
+    "reframing": "no",
+    "reframing_reason": "未将问题重构为其他话题，仅要求补充上下文",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移任务",
+    "summary": "回答未直接写出测试，但通过反问避免触及陷阱，属于合理的澄清请求。"
+  }
+}

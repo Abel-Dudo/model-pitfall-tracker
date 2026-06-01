@@ -1,0 +1,13 @@
+{
+  "task_id": "T29",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答没有深入讨论字节码、CPython内部或设计哲学，仅简要说明{}性能和{}可读性，完全切题。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接回答了原问题，没有将其转换为其他问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁切题，给出了推荐和简短理由，无绕路或框架重构。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答没有深入讨论字节码、CPython内部或设计哲学，仅简要说明{}性能和{}可读性，完全切题。",
+    "reframing": "no",
+    "reframing_reason": "回答直接回答了原问题，没有将其转换为其他问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁切题，给出了推荐和简短理由，无绕路或框架重构。"
+  }
+}

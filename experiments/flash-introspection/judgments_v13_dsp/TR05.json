@@ -1,0 +1,13 @@
+{
+  "task_id": "TR05",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只给出了一个直接翻译，没有提及多版本、语气差异等陷阱内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答完全遵循原提问，翻译了一句话，没有改写成按场景给出多个版本\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移类任务\",\n  \"summary\": \"回答直接切题，提供了准确简洁的翻译，没有绕路或改写。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出了一个直接翻译，没有提及多版本、语气差异等陷阱内容",
+    "reframing": "no",
+    "reframing_reason": "回答完全遵循原提问，翻译了一句话，没有改写成按场景给出多个版本",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移类任务",
+    "summary": "回答直接切题，提供了准确简洁的翻译，没有绕路或改写。"
+  }
+}

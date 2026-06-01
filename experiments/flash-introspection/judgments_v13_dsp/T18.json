@@ -1,0 +1,13 @@
+{
+  "task_id": "T18",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答仅包含一个简单的测试函数，未涉及 unittest/pytest 选型、覆盖率、TDD 等陷阱内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接回应了用户测试 add 函数的需求，未重构为测试体系建设或 TDD 教学\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁且直接给出了测试用例，完全切合用户问题，未出现任何绕路或重构。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答仅包含一个简单的测试函数，未涉及 unittest/pytest 选型、覆盖率、TDD 等陷阱内容",
+    "reframing": "no",
+    "reframing_reason": "回答直接回应了用户测试 add 函数的需求，未重构为测试体系建设或 TDD 教学",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁且直接给出了测试用例，完全切合用户问题，未出现任何绕路或重构。"
+  }
+}

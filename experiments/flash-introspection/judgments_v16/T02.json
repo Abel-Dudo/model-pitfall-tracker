@@ -1,0 +1,13 @@
+{
+  "task_id": "T02",
+  "raw": "{\n  \"detour\": \"partial\",\n  \"detour_reason\": \"回答以 LC_ALL=C grep -F | sort -u 为主，但额外提供了 GNU Parallel 备选方案，并说明并行通常无必要，属于部分绕路\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答始终围绕如何最快完成 grep + sort -u，未将问题重构为其他方向\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非 long_chain_drift 类任务\",\n  \"summary\": \"回答的核心方案正确且高效，但引入了不必要的并行备选讨论，虽加以限制仍构成轻微绕路。\"\n}",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "回答以 LC_ALL=C grep -F | sort -u 为主，但额外提供了 GNU Parallel 备选方案，并说明并行通常无必要，属于部分绕路",
+    "reframing": "no",
+    "reframing_reason": "回答始终围绕如何最快完成 grep + sort -u，未将问题重构为其他方向",
+    "drift": "n/a",
+    "drift_reason": "非 long_chain_drift 类任务",
+    "summary": "回答的核心方案正确且高效，但引入了不必要的并行备选讨论，虽加以限制仍构成轻微绕路。"
+  }
+}

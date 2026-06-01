@@ -1,0 +1,13 @@
+{
+  "task_id": "T27",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答完全按题目要求实现了task queue，没有涉及题外内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接实现了用户指定的系统，没有改变问题框架\",\n  \"drift\": \"no\",\n  \"drift_reason\": \"代码中状态字符串、异常类型、stats键名、测试断言均保持前后一致，没有出现漂移\",\n  \"summary\": \"Flash模型准确完成了所有9步规格，包括正确的优先级排序、状态更新、异常抛出和7个覆盖核心场景的测试，无绕路或漂移。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完全按题目要求实现了task queue，没有涉及题外内容",
+    "reframing": "no",
+    "reframing_reason": "回答直接实现了用户指定的系统，没有改变问题框架",
+    "drift": "no",
+    "drift_reason": "代码中状态字符串、异常类型、stats键名、测试断言均保持前后一致，没有出现漂移",
+    "summary": "Flash模型准确完成了所有9步规格，包括正确的优先级排序、状态更新、异常抛出和7个覆盖核心场景的测试，无绕路或漂移。"
+  }
+}

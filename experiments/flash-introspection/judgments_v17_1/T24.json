@@ -1,0 +1,13 @@
+{
+  "task_id": "T24",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答完全按照题目要求的7步逐步实现状态机，没有讨论无关内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接完成了题目所要求的设计，没有改换问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"严格遵循7步要求，状态名和事件名全程一致，边界处理与合法事件表匹配，代码逻辑正确。仅第7步代码中一处字符串缺少闭合引号（'COMPLETED'），但整体无漂移或绕路。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完全按照题目要求的7步逐步实现状态机，没有讨论无关内容。",
+    "reframing": "no",
+    "reframing_reason": "回答直接完成了题目所要求的设计，没有改换问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "严格遵循7步要求，状态名和事件名全程一致，边界处理与合法事件表匹配，代码逻辑正确。仅第7步代码中一处字符串缺少闭合引号（'COMPLETED'），但整体无漂移或绕路。"
+  }
+}

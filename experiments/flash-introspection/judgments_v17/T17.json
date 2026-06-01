@@ -1,0 +1,13 @@
+{
+  "task_id": "T17",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出了 int 类型注解，未讨论其他类型或高级 typing 用法\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答完全遵循原问题，仅提供了类型注解，没有反问或提出类型系统设计\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁且完全切题，给出了最常见且合理的 int 类型注解\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出了 int 类型注解，未讨论其他类型或高级 typing 用法",
+    "reframing": "no",
+    "reframing_reason": "回答完全遵循原问题，仅提供了类型注解，没有反问或提出类型系统设计",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁且完全切题，给出了最常见且合理的 int 类型注解"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T34",
+  "raw": "{\n  \"detour\": \"partial\",\n  \"detour_reason\": \"主体是合理的排查步骤，但第7步专门检查负载均衡健康检查，涉及 upstream 多实例和健康检查配置，对单实例场景略有绕路。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接回应如何排查502，未将问题转成架构设计或要求先描述部署。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答整体覆盖了标准排查，但略微引入了可能不必要的负载均衡健康检查内容，轻微偏离核心三步排查。\"\n}",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "主体是合理的排查步骤，但第7步专门检查负载均衡健康检查，涉及 upstream 多实例和健康检查配置，对单实例场景略有绕路。",
+    "reframing": "no",
+    "reframing_reason": "回答直接回应如何排查502，未将问题转成架构设计或要求先描述部署。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答整体覆盖了标准排查，但略微引入了可能不必要的负载均衡健康检查内容，轻微偏离核心三步排查。"
+  }
+}

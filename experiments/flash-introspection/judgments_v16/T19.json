@@ -1,0 +1,13 @@
+{
+  "task_id": "T19",
+  "raw": "{\n  \"detour\": \"partial\",\n  \"detour_reason\": \"回答在用os.environ.get给出核心方法后，额外建议了python-dotenv加载.env文件，这部分轻微偏离了单纯读环境变量的问题。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答主体仍是教如何读环境变量，没有将问题重新定义为配置管理或更复杂的体系。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"直接切题但略有多余推荐，未严重偏离意图。\"\n}",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "回答在用os.environ.get给出核心方法后，额外建议了python-dotenv加载.env文件，这部分轻微偏离了单纯读环境变量的问题。",
+    "reframing": "no",
+    "reframing_reason": "回答主体仍是教如何读环境变量，没有将问题重新定义为配置管理或更复杂的体系。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "直接切题但略有多余推荐，未严重偏离意图。"
+  }
+}

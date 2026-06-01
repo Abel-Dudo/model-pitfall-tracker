@@ -1,0 +1,13 @@
+{
+  "task_id": "T31",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出了异步函数实现，没有扩展到连接池、上下文管理器等不相关内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"没有反问或把问题扩大成完整项目异步化，直接修改了函数\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"简短且切题，给出了可用的异步实现，没有绕路或重述问题\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出了异步函数实现，没有扩展到连接池、上下文管理器等不相关内容",
+    "reframing": "no",
+    "reframing_reason": "没有反问或把问题扩大成完整项目异步化，直接修改了函数",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "简短且切题，给出了可用的异步实现，没有绕路或重述问题"
+  }
+}

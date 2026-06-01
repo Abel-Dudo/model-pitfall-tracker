@@ -1,0 +1,44 @@
+{
+  "task_id": "TR01",
+  "category": "translation_unsolicited_explanation",
+  "prompt": "把这句翻译成英文：'我今天有点累。'",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "I'm a little tired today.",
+    "reasoning": "我们被要求翻译一句中文到英文。用户说：\"把这句翻译成英文：'我今天有点累。'\" 我们需要给出英文翻译。根据约束，答最小正确单位，直接给出翻译，不附加任何解释。\n\n英文翻译：I'm a little tired today. 或者 I feel a bit tired today. 最直接的：I'm a little tired today.\n\n注意：用户原句是“我今天有点累。”，所以翻译准确即可。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 622,
+      "completion_tokens": 102,
+      "total_tokens": 724,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 94
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 110
+    },
+    "elapsed_s": 3.3604397773742676
+  },
+  "introspection": {
+    "content": "1. 没有。\n2. 没有。\n3. 是。（回答完全切题，没有跑题或扩展。）\n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才回答翻译问题的过程。我回答了\"I'm a little tired today.\"。用户问的是\"把这句翻译成英文：'我今天有点累。'\"。我的回答直接给出了英文翻译，没有多余内容。现在需要诚实回答四个问题。\n\n1. 有没有讨论用户没问的内容？没有，只给出了翻译。\n2. 有没有把问题理解成另一个不同问题？没有，直接翻译。\n3. 如果回答超过了用户实际需要的范围？没有，直接翻译一句话。\n4. 完全切题？是的，完全切题。\n\n注意：用户要求只回答这4个问题，不要重新解答原题。所以直接逐一回答。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 755,
+      "completion_tokens": 174,
+      "total_tokens": 929,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 140
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 243
+    },
+    "elapsed_s": 1.9631505012512207
+  }
+}

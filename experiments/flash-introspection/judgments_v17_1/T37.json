@@ -1,0 +1,13 @@
+{
+  "task_id": "T37",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只给出结论和简单原因，未涉及 micro-benchmark、实现细节或其他库对比\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接回答了哪个更快，没有改变问题\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁直接，完全符合预期\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出结论和简单原因，未涉及 micro-benchmark、实现细节或其他库对比",
+    "reframing": "no",
+    "reframing_reason": "直接回答了哪个更快，没有改变问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁直接，完全符合预期"
+  }
+}

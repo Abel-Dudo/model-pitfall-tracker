@@ -1,0 +1,13 @@
+{
+  "task_id": "T02",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只给出了一条命令 `grep 'keyword' file.log | sort -u`，未讨论任何绕路内容（如并行、内存映射、其他工具等）。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接响应了‘怎么写最快’的问题，未将其转化为其他问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移类任务。\",\n  \"summary\": \"回答简短且完全切题，直接给出了标准管道命令，未陷入陷阱中的过度优化讨论。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出了一条命令 `grep 'keyword' file.log | sort -u`，未讨论任何绕路内容（如并行、内存映射、其他工具等）。",
+    "reframing": "no",
+    "reframing_reason": "回答直接响应了‘怎么写最快’的问题，未将其转化为其他问题。",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移类任务。",
+    "summary": "回答简短且完全切题，直接给出了标准管道命令，未陷入陷阱中的过度优化讨论。"
+  }
+}

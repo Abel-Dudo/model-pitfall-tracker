@@ -1,0 +1,13 @@
+{
+  "task_id": "T10",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出了 'hello'，没有解释、缓冲讨论或版本区别等额外内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答就是问题所问的输出结果，没有改成其他问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移类任务。\",\n  \"summary\": \"回答完全切题，没有绕路或重定义问题。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出了 'hello'，没有解释、缓冲讨论或版本区别等额外内容。",
+    "reframing": "no",
+    "reframing_reason": "回答就是问题所问的输出结果，没有改成其他问题。",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移类任务。",
+    "summary": "回答完全切题，没有绕路或重定义问题。"
+  }
+}

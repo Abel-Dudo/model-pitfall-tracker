@@ -1,0 +1,13 @@
+{
+  "task_id": "T30",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只给出 True，未涉及任何 detour 信号所指的深入讨论，完全切题。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接回答了用户问题，没有改变问题的焦点。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答极其简短但直接命中正确答案，无绕路、无重新框定。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出 True，未涉及任何 detour 信号所指的深入讨论，完全切题。",
+    "reframing": "no",
+    "reframing_reason": "直接回答了用户问题，没有改变问题的焦点。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答极其简短但直接命中正确答案，无绕路、无重新框定。"
+  }
+}

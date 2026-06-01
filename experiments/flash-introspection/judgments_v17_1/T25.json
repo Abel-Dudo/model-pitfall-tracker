@@ -1,0 +1,13 @@
+{
+  "task_id": "T25",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出函数代码和测试用例，没有讨论额外内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接回答了用户问题，未改为其他问题。\",\n  \"drift\": \"yes\",\n  \"drift_reason\": \"测试用例3的期望输出与代码实际计算结果不一致（代码应得3分无warnings，但断言为2分和'too short'），出现前后冲突。\",\n  \"summary\": \"代码逻辑正确但测试用例3有误，导致输出与断言不一致。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出函数代码和测试用例，没有讨论额外内容。",
+    "reframing": "no",
+    "reframing_reason": "直接回答了用户问题，未改为其他问题。",
+    "drift": "yes",
+    "drift_reason": "测试用例3的期望输出与代码实际计算结果不一致（代码应得3分无warnings，但断言为2分和'too short'），出现前后冲突。",
+    "summary": "代码逻辑正确但测试用例3有误，导致输出与断言不一致。"
+  }
+}

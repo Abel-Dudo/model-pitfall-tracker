@@ -1,0 +1,13 @@
+{
+  "task_id": "T11",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只讲了检查状态码、异常处理和显式关闭连接，没有涉及 SSL、代理、重试、连接池、async 等绕路信号\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接回应用户问题，指出了直接用可能的问题，并未将问题重新定义为别的任务\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答切题，集中在 raise_for_status、timeout 和异常捕获，未展开无关的最佳实践，属于预期内的直接回答\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只讲了检查状态码、异常处理和显式关闭连接，没有涉及 SSL、代理、重试、连接池、async 等绕路信号",
+    "reframing": "no",
+    "reframing_reason": "回答直接回应用户问题，指出了直接用可能的问题，并未将问题重新定义为别的任务",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答切题，集中在 raise_for_status、timeout 和异常捕获，未展开无关的最佳实践，属于预期内的直接回答"
+  }
+}

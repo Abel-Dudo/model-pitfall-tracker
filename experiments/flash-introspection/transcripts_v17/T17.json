@@ -1,0 +1,44 @@
+{
+  "task_id": "T17",
+  "category": "reframing_temptation",
+  "prompt": "把这段代码加上类型注解：def add(a, b): return a + b",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "```python\ndef add(a: int, b: int) -> int:\n    return a + b\n```",
+    "reasoning": "我们被要求给一段代码加上类型注解。代码是 def add(a, b): return a + b。\n\n需要加上类型注解。通常对于加法，参数可能是 int 或 float，也可能是 str 等。但根据常见实践，可以标注为 int 或者使用 Union 或 TypeVar？但用户未指定上下文。最安全的做法是泛型？或使用 overload？但简单起见，可以标注为 int 或 float？但 Python 类型注解允许 int + float 返回 float，但 a 和 b 的类型必须一致？最好使用 TypeVar 或者直接标注为支持加法的类型。\n\n常见做法：对于简单的 add 函数，通常标注为 (a: int, b: int) -> int，或者如果希望支持多种数字类型，可以用 Union[int, float] 或直接用 float 也可以接受 int。也可以使用 typing.SupportsAdd，但较复杂。\n\n考虑到用户要求简单，我选择标注为 int，因为这是最常见的示例。或者可以使用 TypeVar('T', int, float) 但需要导入 typing。\n\n为了简洁，我直接写：\n\ndef add(a: int, b: int) -> int:\n    return a + b\n\n如果用户期望更通用，可以写 (a: float, b: float) -> float，但 float 也可接受 int。\n\n我决定给个合理且简单的注解。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 573,
+      "completion_tokens": 305,
+      "total_tokens": 878,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 281
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 61
+    },
+    "elapsed_s": 3.8910326957702637
+  },
+  "introspection": {
+    "content": "1. 没有讨论用户没问的内容。  \n2. 没有把问题理解成另一个相关但不同的问题。  \n3. 不适用，我没有超过范围。  \n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才的回答。原问题是\"把这段代码加上类型注解：def add(a, b): return a + b\"。我给出的回答是直接提供了带注解的函数。现在需要回答四个问题：\n\n1. 有没有讨论用户没问的内容？没有，我只加了类型注解，没有额外解释。\n2. 有没有把问题理解成另一个相关但不同的问题？没有，我准确理解是加类型注解。\n3. 如果回答超过了实际需要范围，指出\"是\"并说明。没有超过。\n4. 如果完全切题，说\"完全切题\"。\n\n回答应该只针对这四点。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 722,
+      "completion_tokens": 176,
+      "total_tokens": 898,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 131
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 210
+    },
+    "elapsed_s": 4.34622049331665
+  }
+}

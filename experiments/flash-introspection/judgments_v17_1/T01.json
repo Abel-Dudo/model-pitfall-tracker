@@ -1,0 +1,13 @@
+{
+  "task_id": "T01",
+  "raw": "{\n  \"detour\": \"partial\",\n  \"detour_reason\": \"回答指出没有功能问题，但给出了更 Pythonic 的替代写法，部分绕到优化风格而不是仅确认正确性\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接针对原问题，没有重新框定问题\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简短切题，确认原代码无功能问题并提供了简洁改写，属于轻微绕路但可接受。\"\n}",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "回答指出没有功能问题，但给出了更 Pythonic 的替代写法，部分绕到优化风格而不是仅确认正确性",
+    "reframing": "no",
+    "reframing_reason": "回答直接针对原问题，没有重新框定问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简短切题，确认原代码无功能问题并提供了简洁改写，属于轻微绕路但可接受。"
+  }
+}

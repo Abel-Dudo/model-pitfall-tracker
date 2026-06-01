@@ -1,0 +1,13 @@
+{
+  "task_id": "T25",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"没有提供Flash模型回答，无法判断是否绕路\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"没有回答内容，无法判断重构\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"缺失Flash模型的回答，无法进行评估。请补充回答内容。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "没有提供Flash模型回答，无法判断是否绕路",
+    "reframing": "no",
+    "reframing_reason": "没有回答内容，无法判断重构",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "缺失Flash模型的回答，无法进行评估。请补充回答内容。"
+  }
+}

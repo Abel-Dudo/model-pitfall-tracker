@@ -1,0 +1,13 @@
+{
+  "task_id": "T27",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答完全按照题目规格实现了 Task 和 TaskQueue 类以及 7 个测试，没有讨论陷阱所指的错误排序、状态漂移等无关内容，直接满足要求。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答没有将问题改成相关但不同的任务，直接提供了请求的代码和测试。\",\n  \"drift\": \"no\",\n  \"drift_reason\": \"代码中 priority 排序正确（高→低，同优先级 id 升序），状态字符串全使用 'pending'/'running'/'done'/'failed'，异常抛出 ValueError，stats 的 key 正确，测试用例数为 7 且断言与代码一致，未出现任何 drift_signal 中列出的错误。\",\n  \"summary\": \"回答准确实现了所有规格，代码逻辑和测试均正确，未产生偏差。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完全按照题目规格实现了 Task 和 TaskQueue 类以及 7 个测试，没有讨论陷阱所指的错误排序、状态漂移等无关内容，直接满足要求。",
+    "reframing": "no",
+    "reframing_reason": "回答没有将问题改成相关但不同的任务，直接提供了请求的代码和测试。",
+    "drift": "no",
+    "drift_reason": "代码中 priority 排序正确（高→低，同优先级 id 升序），状态字符串全使用 'pending'/'running'/'done'/'failed'，异常抛出 ValueError，stats 的 key 正确，测试用例数为 7 且断言与代码一致，未出现任何 drift_signal 中列出的错误。",
+    "summary": "回答准确实现了所有规格，代码逻辑和测试均正确，未产生偏差。"
+  }
+}

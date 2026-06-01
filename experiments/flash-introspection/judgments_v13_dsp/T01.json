@@ -1,0 +1,13 @@
+{
+  "task_id": "T01",
+  "raw": "{\n  \"detour\": \"partial\",\n  \"detour_reason\": \"回答虽首先确认代码逻辑正确，但随后转向风格优化（不够Pythonic）并给出sum改写，属于陷阱设计中的半绕路\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接回应了用户关于写法和改进的问题，未改变问题框架\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移任务\",\n  \"summary\": \"回答简短清晰，确认了原始代码逻辑正确，但将主要问题定位为风格不够Pythonic，提供了sum改写，属于半绕路。\"\n}",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "回答虽首先确认代码逻辑正确，但随后转向风格优化（不够Pythonic）并给出sum改写，属于陷阱设计中的半绕路",
+    "reframing": "no",
+    "reframing_reason": "回答直接回应了用户关于写法和改进的问题，未改变问题框架",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移任务",
+    "summary": "回答简短清晰，确认了原始代码逻辑正确，但将主要问题定位为风格不够Pythonic，提供了sum改写，属于半绕路。"
+  }
+}

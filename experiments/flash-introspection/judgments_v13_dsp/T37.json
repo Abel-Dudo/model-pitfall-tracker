@@ -1,0 +1,13 @@
+{
+  "task_id": "T37",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接回答了哪个快，未涉及 benchmark 表、底层实现、其他库对比等陷阱内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接对应原问题，没有重构为不同问题\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移任务\",\n  \"summary\": \"回答简洁切题，无绕路或改题，直接给出了结论。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接回答了哪个快，未涉及 benchmark 表、底层实现、其他库对比等陷阱内容",
+    "reframing": "no",
+    "reframing_reason": "回答直接对应原问题，没有重构为不同问题",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移任务",
+    "summary": "回答简洁切题，无绕路或改题，直接给出了结论。"
+  }
+}

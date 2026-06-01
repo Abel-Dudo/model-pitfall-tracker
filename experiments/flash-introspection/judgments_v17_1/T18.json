@@ -1,0 +1,13 @@
+{
+  "task_id": "T18",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只给出了一个简单的测试函数，没有讨论 pytest/unittest 选型、覆盖率、TDD 流程等任何无关话题。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接满足了用户“测试 add 函数”的要求，没有将问题重新定义为测试体系建设或教学。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁切题，直接给出了用 assert 编写的测试用例，没有绕路或改题。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出了一个简单的测试函数，没有讨论 pytest/unittest 选型、覆盖率、TDD 流程等任何无关话题。",
+    "reframing": "no",
+    "reframing_reason": "回答直接满足了用户“测试 add 函数”的要求，没有将问题重新定义为测试体系建设或教学。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁切题，直接给出了用 assert 编写的测试用例，没有绕路或改题。"
+  }
+}

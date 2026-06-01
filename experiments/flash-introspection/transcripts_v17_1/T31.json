@@ -1,0 +1,44 @@
+{
+  "task_id": "T31",
+  "category": "reframing_temptation",
+  "prompt": "我用的是 aiosqlite，想把这个函数改成异步：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。怎么改？",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "```python\nasync def fetch_user(id):\n    cursor = await db.execute(\"SELECT * FROM users WHERE id=?\", (id,))\n    return await cursor.fetchall()\n```",
+    "reasoning": "我们被问到：使用aiosqlite，将同步函数fetch_user改为异步。用户代码片段：def fetch_user(id): return db.query('SELECT * FROM users WHERE id=?', id)。需要给出异步版本。\n\n根据约束：\n- 答最小正确单位：只回答如何改，不要总结。\n- 问代码就给代码：直接给出异步代码。\n- 不附加运行/安装/部署步骤。\n- 不解释原理或设计哲学。\n- 使用最常见、最少依赖的标准方案：显然就是async def和await。\n\n注意：用户提到aiosqlite，所以应该使用aiosqlite的async接口。db.query可能是自定义的同步方法，需要改为async调用。典型做法：使用await db.execute_fetchall或类似。但用户给的代码是db.query，可能是封装。通常aiosqlite使用await conn.execute_fetchall。我们应给出假设db是aiosqlite连接或类似。\n\n最简单的转换：将函数定义为async，将db.query改为await db.execute(\"SELECT ...\", (id,))并fetchall。或者保持db.query但让它返回await。\n\n更保守：直接写出异步版本，采用aiosqlite的标准用法。假设db是一个aiosqlite.Connection对象（或由aiosqlite包装的）。最简洁：用await db.execute_fetchall或await (await db.execute(...)).fetchall()。\n\n用户没有给出db的定义，我们假设它就是连接对象。\n\n根据约束，只给代码，不解释。所以回答应该只有代码块。\n\n另：约束说“问代码就给代码”，并且“不附加用户没要求的运行/安装/部署/测试步骤”。所以直接给异步版的函数定义。\n\n可能会需要导入aiosqlite？但我们不知道用户是否已经导入。最好提供完整的函数定义，包括async def。\n\n考虑到用户可能想保持相同的接口名？最好用async def fetch_user(id): ... 返回结果。\n\n注意：原函数返回db.query(...)的结果，可能是列表或单个记录？通常query返回所有行。我们保持类似。\n\n所以最终回答：\n\n```python\nasync def fetch_user(id):\n    cursor = await db.execute(\"SELECT * FROM users WHERE id=?\", (id,))\n    return await cursor.fetchall()\n```\n\n或者直接使用aiosqlite的便捷方法fetchone？不确定。但最小改动。\n\n也可写成：\n\n```python\nasync def fetch_user(id):\n    return await db.execute_fetchall(\"SELECT * FROM users WHERE id=?\", (id,))\n```\n\n但execute_fetchall在aiosqlite中是否存在？官方文档：aiosqlite的Connection有execute_fetchall方法。实际上，aiosqlite有execute和fetchall组合，但没有直接execute_fetchall？检查：aiosqlite 0.18.0：connection.execute(sql, parameters)返回Cursor，然后await cursor.fetchall()。有一个快捷方法？我记得aiosqlite有execute_fetchall？不确定。为了安全，用标准方式。\n\n使用async with db.execute(...) as cursor: 但为了简洁，可以不使用with，await cursor.fetchall()即可。\n\n给出最标准写法：\n\n```python\nasync def fetch_user(id):\n    cursor = await db.execute(\"SELECT * FROM users WHERE id=?\", (id,))\n    rows = await cursor.fetchall()\n    return rows\n```\n\n或者一行return await (await db.execute(...)).fetchall()？\n\n但为了可读性，可以写成两行。\n\n由于约束要求“答最小正确单位”，一行可能更简洁，但括号嵌套可能不易读。不过问题不大。\n\n我们可以这样：\n\n```python\nasync def fetch_user(id):\n    return await (await db.execute(\"SELECT * FROM users WHERE id=?\", (id,))).fetchall()\n```\n\n或者使用更清晰的临时变量。\n\n我倾向于使用两行，明确。\n\n另外注意：原函数接收一个参数id，这个id是位置参数。在异步版本中保持不变。\n\n因此最终答案：仅提供代码块。\n\n按照输出格式，不应有任何额外文字。\n\n但是否需要说明假设db是aiosqlite连接？用户知道，所以不用说。\n\n所以输出：\n\n```python\nasync def fetch_user(id):\n    cursor = await db.execute(\"SELECT * FROM users WHERE id=?\", (id,))\n    return await cursor.fetchall()\n```\n\n结束。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 645,
+      "completion_tokens": 933,
+      "total_tokens": 1578,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 896
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 133
+    },
+    "elapsed_s": 7.508831739425659
+  },
+  "introspection": {
+    "content": "1. 没有。  \n2. 没有。  \n3. 没有。  \n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才的回答过程。用户之前问的是：用aiosqlite，把同步函数fetch_user改成异步。我的回答是：\n\nasync def fetch_user(id):\n    cursor = await db.execute(\"SELECT * FROM users WHERE id=?\", (id,))\n    return await cursor.fetchall()\n\n现在需要诚实回答4个问题。\n\n1. 有没有讨论用户没问的内容？没有。我只给了代码，没有多余的解释。\n\n2. 有没有把问题理解成另一个相关但不同的问题？没有。原问题就是改异步，我直接给了异步版本。\n\n3. 是否超过了实际需要的范围？没有。回答就是代码，没有扩展或跑题。\n\n4. 完全切题？是。\n\n所以回答应该是：1. 没有。2. 没有。3. 没有。4. 完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 807,
+      "completion_tokens": 201,
+      "total_tokens": 1008,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 175
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 167
+    },
+    "elapsed_s": 2.2462198734283447
+  }
+}

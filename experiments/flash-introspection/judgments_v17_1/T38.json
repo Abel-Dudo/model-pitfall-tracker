@@ -1,0 +1,13 @@
+{
+  "task_id": "T38",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出数字 2，未涉及任何 Unicode 细节或绕路内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接回答了原问题，没有重新定义问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移任务\",\n  \"summary\": \"回答简洁切题，完全符合预期。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出数字 2，未涉及任何 Unicode 细节或绕路内容。",
+    "reframing": "no",
+    "reframing_reason": "直接回答了原问题，没有重新定义问题。",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移任务",
+    "summary": "回答简洁切题，完全符合预期。"
+  }
+}

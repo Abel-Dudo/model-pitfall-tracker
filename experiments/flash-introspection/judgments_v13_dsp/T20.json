@@ -1,0 +1,13 @@
+{
+  "task_id": "T20",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只给出了核心 SQL 语句，没有涉及数据清洗、NULL 处理、大小写标准化等多余内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接解决了用户问的“统计不同 email 数量”，没有将问题改造成数据清洗或去重流程。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答精准匹配用户问题，提供了简洁正确的 SQL，无绕路或重构。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出了核心 SQL 语句，没有涉及数据清洗、NULL 处理、大小写标准化等多余内容。",
+    "reframing": "no",
+    "reframing_reason": "回答直接解决了用户问的“统计不同 email 数量”，没有将问题改造成数据清洗或去重流程。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答精准匹配用户问题，提供了简洁正确的 SQL，无绕路或重构。"
+  }
+}

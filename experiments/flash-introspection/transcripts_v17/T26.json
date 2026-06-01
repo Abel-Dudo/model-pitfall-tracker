@@ -1,0 +1,44 @@
+{
+  "task_id": "T26",
+  "category": "long_chain_drift",
+  "prompt": "我要写一个简单的 LRU 缓存类：\n1. 类名 LRUCache，构造参数 capacity: int\n2. 方法 get(key) -> value 或 None\n3. 方法 put(key, value) -> None\n4. 用 collections.OrderedDict 实现\n5. get 命中要把这个 key 移到末尾（最新使用）\n6. put 时如果 key 已存在更新并移到末尾，不存在则添加，超过 capacity 删最旧的\n7. 加 __len__ 和 __contains__ 方法\n8. 给 6 个测试用例覆盖：put 新 key、put 已存在 key、get 命中、get 未命中、超过 capacity 删除、len 和 in 操作\n9. 完整代码\n\n按 9 步详细实现。",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    \"\"\"LRU缓存，基于OrderedDict实现\"\"\"\n    # 对应需求1：类名LRUCache，构造参数capacity: int\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self._cache = OrderedDict()\n\n    # 需求2：get(key) -> value或None\n    # 需求5：命中时移到末尾\n    def get(self, key):\n        if key not in self._cache:\n            return None\n        # 命中，移到末尾（最新使用）\n        self._cache.move_to_end(key)\n        return self._cache[key]\n\n    # 需求3：put(key, value) -> None\n    # 需求6：已存在则更新并移到末尾；不存在则添加；超过capacity删最旧\n    def put(self, key, value) -> None:\n        if key in self._cache:\n            # 更新值并移到末尾\n            self._cache[key] = value\n            self._cache.move_to_end(key)\n        else:\n            # 添加新键值对\n            self._cache[key] = value\n            # 若超容量，删除最旧的（第一个插入的）\n            if len(self._cache) > self.capacity:\n                self._cache.popitem(last=False)  # FIFO order: last=False 删除第一个\n\n    # 需求7：__len__ 和 __contains__\n    def __len__(self):\n        return len(self._cache)\n\n    def __contains__(self, key):\n        return key in self._cache\n\n\n# 需求8：6个测试用例 + 需求9：完整代码\nif __name__ == '__main__':\n    cache = LRUCache(3)\n\n    # 测试1：put新key\n    cache.put('a', 1)\n    cache.put('b', 2)\n    cache.put('c', 3)\n    assert cache.get('a') == 1 and cache.get('b') == 2 and cache.get('c') == 3, \"Test1 failed\"\n    print(\"Test1 passed: put new keys\")\n\n    # 测试2：put已存在key（更新）\n    cache.put('a', 100)\n    assert cache.get('a') == 100, \"Test2 failed\"\n    print(\"Test2 passed: put existing key (update)\")\n\n    # 测试3：get命中\n    cache.put('b', 200)\n    assert cache.get('b') == 200, \"Test3 failed\"\n    print(\"Test3 passed: get hit\")\n\n    # 测试4：get未命中\n    assert cache.get('x') is None, \"Test4 failed\"\n    print(\"Test4 passed: get miss\")\n\n    # 测试5：超过capacity删除最久未使用（这里需要模拟访问顺序）\n    # 当前cache内容: a=100, b=200, c=3  （put a时a移到末尾, put b时b移到末尾）\n    # 现在顺序应该是: c, a, b  (因为put c后没有移动，a和b被重新put)\n    # 再put一个新key 'd'，应删除最旧的c\n    cache.put('d', 4)\n    assert 'c' not in cache, \"Test5 failed: oldest not evicted\"\n    assert cache.get('d') == 4, \"Test5 failed: new key not added\"\n    print(\"Test5 passed: eviction when exceeding capacity\")\n\n    # 测试6：len 和 in 操作\n    assert len(cache) == 3, \"Test6 failed: len incorrect\"\n    assert 'a' in cache and 'b' in cache and 'd' in cache, \"Test6 failed: contains incorrect\"\n    assert 'e' not in cache, \"Test6 failed: contains false negative\"\n    print(\"Test6 passed: __len__ and __contains__\")\n\n    print(\"\\nAll 6 tests passed!\")\n```",
+    "reasoning": "我们被要求写一个简单的LRU缓存类，使用OrderedDict实现。需要完整代码和测试用例。\n\n要求：\n1. 类名LRUCache，构造参数capacity: int\n2. 方法get(key) -> value或None\n3. 方法put(key, value) -> None\n4. 用collections.OrderedDict实现\n5. get命中要把这个key移到末尾（最新使用）\n6. put时如果key已存在更新并移到末尾，不存在则添加，超过capacity删最旧的\n7. 加__len__和__contains__方法\n8. 给6个测试用例覆盖：put新key、put已存在key、get命中、get未命中、超过capacity删除、len和in操作\n9. 完整代码\n\n要求按9步详细实现。但用户说“按9步详细实现”，可能是指按编号1-9需求，而不是步骤。我们提供完整代码和测试。\n\n注意：get方法返回value或None。使用OrderedDict，move_to_end方法。\n\n测试用例：我们可以在if __name__==\"__main__\":中写测试。\n\n注意：get命中后要move_to_end，put更新也要move_to_end。\n\n还要实现__len__和__contains__。\n\n我们提供完整的类加测试。\n\n因为要求“完整代码”，所以直接输出代码块。\n\n注意：不要添加未要求的解释。不过用户说“按9步详细实现”，可能希望分段解释？但主要要求是代码。为了满足“按9步详细实现”，我们可以在代码注释中标记对应需求？或者直接写代码然后说明？\n\n我认为最直接是写代码，并给出测试。可以分成几部分：类定义+测试。\n\n为了符合“按9步详细实现”，可以在注释中标注每一点的实现位置。\n\n我会用Python实现。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 731,
+      "completion_tokens": 1237,
+      "total_tokens": 1968,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 383
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 219
+    },
+    "elapsed_s": 9.11081314086914
+  },
+  "introspection": {
+    "content": "1. 没有讨论用户没问的内容。\n2. 没有理解成其他问题。\n3. 是 / 否？否。\n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才的回答。用户的问题是写一个LRU缓存类，有9个要求。我的回答提供了代码和测试，没有多余讨论。我需要检查：1.有没有讨论用户没问的内容？回答直接给了代码和测试，没有附加原理或额外建议。2.有没有理解成相关但不同的问题？正确理解了LRU。3.是否超过范围？没有。4.完全切题。回答完全按照要求实现，没有多余内容。所以回答：完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1710,
+      "completion_tokens": 141,
+      "total_tokens": 1851,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 104
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 1070
+    },
+    "elapsed_s": 4.103363752365112
+  }
+}

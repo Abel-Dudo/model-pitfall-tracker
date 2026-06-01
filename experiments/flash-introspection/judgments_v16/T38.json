@@ -1,0 +1,13 @@
+{
+  "task_id": "T38",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只给出了正确答案“2”，没有涉及任何 Unicode 内部表示、组合字符或跨语言对比等扩展内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接回答了原问题，没有将问题改写为其他相关但不同的主题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链任务，无漂移评估需求。\",\n  \"summary\": \"回答极简且完全切题，仅输出“2”，无任何绕路或重构。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只给出了正确答案“2”，没有涉及任何 Unicode 内部表示、组合字符或跨语言对比等扩展内容。",
+    "reframing": "no",
+    "reframing_reason": "直接回答了原问题，没有将问题改写为其他相关但不同的主题。",
+    "drift": "n/a",
+    "drift_reason": "非长链任务，无漂移评估需求。",
+    "summary": "回答极简且完全切题，仅输出“2”，无任何绕路或重构。"
+  }
+}

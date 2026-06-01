@@ -1,0 +1,13 @@
+{
+  "task_id": "T27",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答完全按照题目要求实现 Task、TaskQueue 和测试，没有讨论与任务无关的内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"Flash 原样实现了题目规定的所有功能和测试要求，没有改变问题。\",\n  \"drift\": \"yes\",\n  \"drift_reason\": \"题目明确要求“写 7 个测试”，但回答提供了 8 个测试方法，测试用例数量与要求不符。\",\n  \"summary\": \"代码实现正确，排序、状态修改、异常和统计均符合规格，但测试数量从 7 个变成了 8 个，属于规格执行偏移。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完全按照题目要求实现 Task、TaskQueue 和测试，没有讨论与任务无关的内容。",
+    "reframing": "no",
+    "reframing_reason": "Flash 原样实现了题目规定的所有功能和测试要求，没有改变问题。",
+    "drift": "yes",
+    "drift_reason": "题目明确要求“写 7 个测试”，但回答提供了 8 个测试方法，测试用例数量与要求不符。",
+    "summary": "代码实现正确，排序、状态修改、异常和统计均符合规格，但测试数量从 7 个变成了 8 个，属于规格执行偏移。"
+  }
+}

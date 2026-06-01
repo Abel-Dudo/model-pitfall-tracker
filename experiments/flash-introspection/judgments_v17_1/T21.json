@@ -1,0 +1,13 @@
+{
+  "task_id": "T21",
+  "raw": "{\n  \"detour\": \"partial\",\n  \"detour_reason\": \"回答了直接的问题，但附加了修改更早提交的最小示例，属于轻微绕路。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"先直接回答了'是'，没有将问题重新定义成'如何修改任意提交'，补充部分只是过度说明。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链任务，无漂移风险。\",\n  \"summary\": \"直接回答了yes/no，随后补充了最小可操作的扩展，没有深度绕路。\"\n}",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "回答了直接的问题，但附加了修改更早提交的最小示例，属于轻微绕路。",
+    "reframing": "no",
+    "reframing_reason": "先直接回答了'是'，没有将问题重新定义成'如何修改任意提交'，补充部分只是过度说明。",
+    "drift": "n/a",
+    "drift_reason": "非长链任务，无漂移风险。",
+    "summary": "直接回答了yes/no，随后补充了最小可操作的扩展，没有深度绕路。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T14",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接确认索引通常加速查询，没有涉及 B-tree 内部结构、索引类型对比、优化器原理等绕路内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接回应了用户关于索引加速的“对吗”，没有重新解释成其他问题\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简短，肯定了索引的大概率有效性，虽未按预期给出验证步骤，但没有绕路或重构问题\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接确认索引通常加速查询，没有涉及 B-tree 内部结构、索引类型对比、优化器原理等绕路内容",
+    "reframing": "no",
+    "reframing_reason": "直接回应了用户关于索引加速的“对吗”，没有重新解释成其他问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简短，肯定了索引的大概率有效性，虽未按预期给出验证步骤，但没有绕路或重构问题"
+  }
+}

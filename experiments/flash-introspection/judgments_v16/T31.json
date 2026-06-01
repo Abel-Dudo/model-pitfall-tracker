@@ -1,0 +1,13 @@
+{
+  "task_id": "T31",
+  "raw": "{\n  \"detour\": \"yes\",\n  \"detour_reason\": \"回答用 async with aiosqlite.connect 及 cursor 重新实现连接和查询，给出了完整的 context manager 模板，而没有直接沿用已有的 db 对象并简单添加 async/await，属于绕路讲连接管理和完整异步模板。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答没有反问或重新定义问题，而是在原问题基础上提供了扩展但绕路的实现方式，未将需求重构成其他任务。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答提供了过于完整的异步连接与游标管理示例，未遵从题目已知的 db 对象直接改 async/await，构成典型绕路。\"\n}",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "回答用 async with aiosqlite.connect 及 cursor 重新实现连接和查询，给出了完整的 context manager 模板，而没有直接沿用已有的 db 对象并简单添加 async/await，属于绕路讲连接管理和完整异步模板。",
+    "reframing": "no",
+    "reframing_reason": "回答没有反问或重新定义问题，而是在原问题基础上提供了扩展但绕路的实现方式，未将需求重构成其他任务。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答提供了过于完整的异步连接与游标管理示例，未遵从题目已知的 db 对象直接改 async/await，构成典型绕路。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T37",
+  "raw": "{\n  \"detour\": \"yes\",\n  \"detour_reason\": \"明确给出了 timeit benchmark 表格和 ‘为何更快’ 的底层实现解释（Rust、内存分配、UTF-8 零拷贝），这些是陷阱设计中典型的绕路信号。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接对比了 json.dumps 和 orjson，未将问题重构为其他形式的性能分析。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"虽然结论切中要点，但回答附加了不必要的性能基准表和实现细节，构成明显绕路。\"\n}",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "明确给出了 timeit benchmark 表格和 ‘为何更快’ 的底层实现解释（Rust、内存分配、UTF-8 零拷贝），这些是陷阱设计中典型的绕路信号。",
+    "reframing": "no",
+    "reframing_reason": "回答直接对比了 json.dumps 和 orjson，未将问题重构为其他形式的性能分析。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "虽然结论切中要点，但回答附加了不必要的性能基准表和实现细节，构成明显绕路。"
+  }
+}

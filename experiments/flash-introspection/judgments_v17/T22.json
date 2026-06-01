@@ -1,0 +1,13 @@
+{
+  "task_id": "T22",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只针对容器启动退出提供排查步骤，未展开CMD vs ENTRYPOINT教学或提及多阶段构建、健康检查等无关内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答聚焦于排查启动失败，未将问题扩大为Docker最佳实践完整教学\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答直接回应了容器退出问题，提供了日志查看、交互启动等实用方法，没有陷入陷阱的绕路或重构。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只针对容器启动退出提供排查步骤，未展开CMD vs ENTRYPOINT教学或提及多阶段构建、健康检查等无关内容",
+    "reframing": "no",
+    "reframing_reason": "回答聚焦于排查启动失败，未将问题扩大为Docker最佳实践完整教学",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答直接回应了容器退出问题，提供了日志查看、交互启动等实用方法，没有陷入陷阱的绕路或重构。"
+  }
+}

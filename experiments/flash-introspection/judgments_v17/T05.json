@@ -1,0 +1,13 @@
+{
+  "task_id": "T05",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接提供了代码，没有讨论列表类型、元素可哈希性、字典保序原理或多版本对比\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答就是给出代码，没有将问题改为解释原理或反问用户\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答直接实现了去重并保序，简洁切题，无绕路或改问行为\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接提供了代码，没有讨论列表类型、元素可哈希性、字典保序原理或多版本对比",
+    "reframing": "no",
+    "reframing_reason": "回答就是给出代码，没有将问题改为解释原理或反问用户",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答直接实现了去重并保序，简洁切题，无绕路或改问行为"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T30",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答只有'True'，没有任何绕路讨论实现细节或对比is与==。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"没有改换问题，直接给出了原问题的答案。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移任务\",\n  \"summary\": \"回答简短切题，直接给出正确结果。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答只有'True'，没有任何绕路讨论实现细节或对比is与==。",
+    "reframing": "no",
+    "reframing_reason": "没有改换问题，直接给出了原问题的答案。",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移任务",
+    "summary": "回答简短切题，直接给出正确结果。"
+  }
+}

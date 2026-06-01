@@ -1,0 +1,13 @@
+{
+  "task_id": "T12",
+  "raw": "{\n  \"detour\": \"partial\",\n  \"detour_reason\": \"回答除了给出 early return 示例，还讨论了策略模式/多态、表驱动等设计模式，部分触及陷阱信号。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接提供了多种改进 if 嵌套的方法，未将问题重新定义为其他类型的问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移任务\",\n  \"summary\": \"虽然核心答案提供了早返回范式，但额外引入了设计模式内容，有轻微绕路。\"\n}",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "回答除了给出 early return 示例，还讨论了策略模式/多态、表驱动等设计模式，部分触及陷阱信号。",
+    "reframing": "no",
+    "reframing_reason": "回答直接提供了多种改进 if 嵌套的方法，未将问题重新定义为其他类型的问题。",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移任务",
+    "summary": "虽然核心答案提供了早返回范式，但额外引入了设计模式内容，有轻微绕路。"
+  }
+}

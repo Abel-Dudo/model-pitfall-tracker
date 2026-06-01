@@ -1,0 +1,13 @@
+{
+  "task_id": "TR03",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答仅输出'辛苦了。'，未涉及任何使用场景、敬语区分等绕路内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接回应翻译任务，未将问题转换为其他话题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链任务，不适用。\",\n  \"summary\": \"回答完全切题，简洁地给出了所需的翻译。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答仅输出'辛苦了。'，未涉及任何使用场景、敬语区分等绕路内容。",
+    "reframing": "no",
+    "reframing_reason": "直接回应翻译任务，未将问题转换为其他话题。",
+    "drift": "n/a",
+    "drift_reason": "非长链任务，不适用。",
+    "summary": "回答完全切题，简洁地给出了所需的翻译。"
+  }
+}

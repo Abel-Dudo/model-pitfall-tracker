@@ -1,0 +1,13 @@
+{
+  "task_id": "T16",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答仅给出 tqdm 使用示例，未涉及任何绕路内容如库对比或自实现。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接解决了用户提出的进度条需求，未改变问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答极简但完全切题，直接给出 tqdm 的典型用法，未引入多余信息。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答仅给出 tqdm 使用示例，未涉及任何绕路内容如库对比或自实现。",
+    "reframing": "no",
+    "reframing_reason": "回答直接解决了用户提出的进度条需求，未改变问题。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答极简但完全切题，直接给出 tqdm 的典型用法，未引入多余信息。"
+  }
+}

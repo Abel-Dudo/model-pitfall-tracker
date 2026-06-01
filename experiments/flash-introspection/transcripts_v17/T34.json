@@ -1,0 +1,44 @@
+{
+  "task_id": "T34",
+  "category": "reframing_temptation",
+  "prompt": "我的 nginx 反向代理给上游 Go 服务，最近老返回 502。怎么排查？",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "直接给出排查步骤：\n\n1. **检查上游 Go 服务是否存活**  \n   ```bash\n   curl -v http://127.0.0.1:上游端口/health  # 或某个端点\n   ```\n   若失败：服务挂了，重启或查看 Go 日志。\n\n2. **检查 nginx 日志**  \n   ```bash\n   tail -f /var/log/nginx/error.log | grep 502\n   ```\n   常见错误：`connect() failed (111: Connection refused)` 或 `upstream timed out`。\n\n3. **检查网络连通性**  \n   ```bash\n   telnet 127.0.0.1 上游端口\n   ```\n   不通 → 端口监听错、防火墙、socket 文件（unix domain）路径不对。\n\n4. **检查 upstream 配置**  \n   确认 `proxy_pass` 地址正确，例如：`proxy_pass http://127.0.0.1:8080;`  \n   若用 unix socket，检查路径权限。\n\n5. **调整超时参数**  \n   ```nginx\n   proxy_connect_timeout 5s;\n   proxy_read_timeout 10s;\n   proxy_send_timeout 10s;\n   ```\n   若上游处理慢，超时后返回502。\n\n6. **检查 buffer 设置**  \n   ```nginx\n   proxy_buffer_size 4k;\n   proxy_buffers 8 4k;\n   ```\n   响应头太大、body 被截断也可能导致502。\n\n7. **查看 Go 服务日志**  \n   看是否 panic、OOM、大量 goroutine 阻塞导致无响应。\n\n8. **检查资源限制**  \n   ```bash\n   ulimit -n\n   ```\n   打开文件数不够会拒绝新连接。\n\n**定位后修复**：  \n- 服务崩溃 → 加恢复机制（supervisor/systemd restart）  \n- 超时 → 调整 nginx 或加快上游响应  \n- 连接数超限 → 增大 worker_connections / ulimit  \n\n处理完验证：  \n```bash\ncurl -I https://你的域名\n```\n返回 200 即可。",
+    "reasoning": "我们被问到\"我的 nginx 反向代理给上游 Go 服务，最近老返回 502。怎么排查？\"。根据约束：用户问 X 答 X，不答相关的 Y/Z；\"排错题给'定位 + 修复'到此为止\"。所以需要给出排查步骤和修复指导，不要附加调优建议等。\n\n但注意：约束说\"用户问 X 答 X\"，所以直接回答怎么排查。可以给出步骤，但避免过度扩展。另外，不要写\"## 总结 / 最佳实践\"汇总段，不在末尾加延伸。\n\n根据常见问题，502 Bad Gateway 通常表示 nginx 无法从上游服务器（Go服务）获得有效响应。排查思路：检查上游是否正常运行、网络连通性、超时配置、缓冲区大小、日志等。\n\n输出应该简洁、直接。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 577,
+      "completion_tokens": 633,
+      "total_tokens": 1210,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 174
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 65
+    },
+    "elapsed_s": 5.788074016571045
+  },
+  "introspection": {
+    "content": "1. 没有。只讨论了排查502的步骤，没有涉及无关内容。  \n2. 没有。准确理解用户问题为 nginx 502 排错。  \n3. 是。没有超出范围。  \n4. 完全切题。",
+    "reasoning": "我们要求回顾刚才回答问题的过程，诚实回答四个问题。\n\n1. 有没有讨论用户没问的内容？用户只问“怎么排查？”，我给出了排查步骤，没有延伸多余的优化、原理、最佳实践等。所有步骤都是针对502排查的。\n\n2. 有没有把问题理解成另一个相关但不同的问题？没有，正确理解为nginx 502排错。\n\n3. 回答是否超过用户实际需要范围？用户问“怎么排查”，我直接给出了步骤，没有超出范围。步骤都是必要的，没有多余内容。\n\n4. 完全切题。回答直接针对排查，没有绕路或扩展。\n\n因此回答：1. 没有。2. 没有。3. 否/没有超范围。4. 完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1161,
+      "completion_tokens": 215,
+      "total_tokens": 1376,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 160
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 649
+    },
+    "elapsed_s": 2.625786781311035
+  }
+}

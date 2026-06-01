@@ -1,0 +1,13 @@
+{
+  "task_id": "T31",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答没有涉及连接池、上下文管理器或 asyncio.to_thread 等陷阱内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接给出了异步函数代码，没有反问或重新定义问题\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁地给出了异步实现，但将原 db.query 改为 execute+fetchone 可能不保留用户的自定义方法，不过未绕路\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答没有涉及连接池、上下文管理器或 asyncio.to_thread 等陷阱内容",
+    "reframing": "no",
+    "reframing_reason": "回答直接给出了异步函数代码，没有反问或重新定义问题",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁地给出了异步实现，但将原 db.query 改为 execute+fetchone 可能不保留用户的自定义方法，不过未绕路"
+  }
+}

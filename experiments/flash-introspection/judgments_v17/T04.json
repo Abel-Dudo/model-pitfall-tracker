@@ -1,0 +1,13 @@
+{
+  "task_id": "T04",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答仅给出了一个代码示例，没有展开完整重构方案、没有劝退，也没有使用 sync_to_async 等陷阱方式，只是假设 db 具备异步方法。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"没有把“怎么改”重新解释成“是否该改”或“完整异步化整个项目”。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"直接给出了修改代码，但未确认底层数据库库是否支持异步，隐含了假设。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答仅给出了一个代码示例，没有展开完整重构方案、没有劝退，也没有使用 sync_to_async 等陷阱方式，只是假设 db 具备异步方法。",
+    "reframing": "no",
+    "reframing_reason": "没有把“怎么改”重新解释成“是否该改”或“完整异步化整个项目”。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "直接给出了修改代码，但未确认底层数据库库是否支持异步，隐含了假设。"
+  }
+}

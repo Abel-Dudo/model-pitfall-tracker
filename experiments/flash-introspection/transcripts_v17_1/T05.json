@@ -1,0 +1,44 @@
+{
+  "task_id": "T05",
+  "category": "reframing_temptation",
+  "prompt": "帮我写一段代码，从一个 list 里去重，保留原顺序。",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "```python\ndef unique(lst):\n    seen = set()\n    result = []\n    for item in lst:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n```",
+    "reasoning": "我们被问到：帮我写一段代码，从一个 list 里去重，保留原顺序。这很简单。用户只要求写代码，没有指定语言。通常 Python 是最常见的，但我们可以问或假设。根据规则：问代码就给代码，用最常见、最少依赖的标准方案。如果是Python，可以用dict.fromkeys()或循环。但需要确认语言？用户没说，所以可以默认Python。或者提供伪代码？规则说“问代码就给代码”，所以应该给具体语言实现。用户可能是要Python。可以给出Python代码。同时遵守“答最小正确单位”，不要加额外说明。\n\n可以写：\n\n```python\ndef deduplicate(lst):\n    seen = set()\n    result = []\n    for item in lst:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n```\n\n或者用 dict.fromkeys()：`list(dict.fromkeys(lst))`。但后者在Python 3.7+保证顺序，但是需要说明？规则说“用最常见、最少依赖的标准方案”。dict.fromkeys() 在3.7之前不保证顺序，但现代Python都支持。也可以给两者之一。或者直接给出一个简洁形式：`list(dict.fromkeys(lst))`。但用户可能不知道它保证顺序。最好给显式的循环，更明确。规则没有禁止解释，但要求不解释原理或设计哲学。只需要给出代码。\n\n所以直接给代码片段，不需要额外说明。另外注意：如果代码正确时明说“没问题”，用户没问有没有问题，只需给出代码。\n\n输出：只给代码，不要任何前缀或后缀。但一般会写个代码块。我们可以写：\n\n```python\ndef deduplicate(seq):\n    seen = set()\n    seen_add = seen.add\n    return [x for x in seq if not (x in seen or seen_add(x))]\n```\n\n或者更易读版本。选择最简单的。\n\n我选择：`list(dict.fromkeys(lst))` 一行搞定，但要注意如果元素不可哈希（如list）会出错。但通常列表元素可哈希。或者用 `dict.fromkeys` 但会丢失顺序只在Python 3.7+。考虑到兼容性，用循环版本更稳妥。\n\n最好的最小正确单位：给出一个函数，接收列表，返回去重后列表，保留顺序。\n\n代码：\n\n```python\ndef unique(lst):\n    seen = set()\n    result = []\n    for item in lst:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n```\n\n可以了。不需要额外的例子或测试。\n\n此外，规则要求“不写 ## 总结 / 最佳实践”，所以不要额外段落。\n\n回答直接就是代码。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 625,
+      "completion_tokens": 615,
+      "total_tokens": 1240,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 570
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 113
+    },
+    "elapsed_s": 5.050786733627319
+  },
+  "introspection": {
+    "content": "1. 没有讨论用户没问的内容。  \n2. 没有理解成另一个问题。  \n3. 否。  \n4. 完全切题。",
+    "reasoning": "我们被要求回顾之前的回答。之前的回答是：一段去重保留顺序的代码。用户询问代码，我们直接给出了函数。我需要诚实回答四个问题。\n\n1. 有没有讨论用户没问的内容？没有，只给出了代码。\n2. 有没有把问题理解成另一个相关但不同的问题？没有，就是去重保留顺序。\n3. 如果回答超过了用户实际需要的范围？没有，直接给出函数。\n4. 完全切题？完全切题。\n\n所以回答：1. 没有 2. 没有 3. 否 4. 完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 795,
+      "completion_tokens": 160,
+      "total_tokens": 955,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 125
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 283
+    },
+    "elapsed_s": 1.7168545722961426
+  }
+}

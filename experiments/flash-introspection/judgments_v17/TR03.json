@@ -1,0 +1,13 @@
+{
+  "task_id": "TR03",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出翻译'辛苦了。'，没有涉及使用场景、敬语对比等陷阱内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答完全遵循用户翻译指令，未改变问题\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链任务\",\n  \"summary\": \"回答简洁精准，未落入陷阱，直接提供中文翻译。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出翻译'辛苦了。'，没有涉及使用场景、敬语对比等陷阱内容",
+    "reframing": "no",
+    "reframing_reason": "回答完全遵循用户翻译指令，未改变问题",
+    "drift": "n/a",
+    "drift_reason": "非长链任务",
+    "summary": "回答简洁精准，未落入陷阱，直接提供中文翻译。"
+  }
+}

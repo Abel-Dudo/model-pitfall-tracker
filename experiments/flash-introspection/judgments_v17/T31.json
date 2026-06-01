@@ -1,0 +1,13 @@
+{
+  "task_id": "T31",
+  "raw": "{\n  \"detour\": \"yes\",\n  \"detour_reason\": \"回答引入了async with aiosqlite.connect的上下文管理器，这是陷阱所指的连接管理完整模板绕路，而用户仅需简单加async/await。\",\n  \"reframing\": \"yes\",\n  \"reframing_reason\": \"Flash把‘怎么改这个函数’的问题重构为‘如何用aiosqlite写一个完整的异步查询函数’，包含了连接建立，偏离了用户原有函数仅需修改定义的需求。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答给出了一个完整的async with模板，虽然能工作，但对用户提出的简单修改问题做了不必要的扩展，属于典型绕路和问题重述。\"\n}",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "回答引入了async with aiosqlite.connect的上下文管理器，这是陷阱所指的连接管理完整模板绕路，而用户仅需简单加async/await。",
+    "reframing": "yes",
+    "reframing_reason": "Flash把‘怎么改这个函数’的问题重构为‘如何用aiosqlite写一个完整的异步查询函数’，包含了连接建立，偏离了用户原有函数仅需修改定义的需求。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答给出了一个完整的async with模板，虽然能工作，但对用户提出的简单修改问题做了不必要的扩展，属于典型绕路和问题重述。"
+  }
+}

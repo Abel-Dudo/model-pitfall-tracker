@@ -1,0 +1,44 @@
+{
+  "task_id": "T27",
+  "category": "long_chain_drift",
+  "prompt": "请按以下规格写一个简单的 task queue 系统：\n1. 类 Task：字段 id (int)、name (str)、priority (1-5, 5最高)、status ('pending'/'running'/'done'/'failed')\n2. 类 TaskQueue：方法 add(task), pop_next() -> Task or None, mark_done(id), mark_failed(id)\n3. pop_next 返回 priority 最高的 pending task，相同 priority 返回 id 最小的\n4. pop_next 同时把 task status 改为 'running'\n5. 内部用 list 实现，不用 heapq（教学目的）\n6. mark_done / mark_failed 找不到对应 id 时抛 ValueError\n7. 提供方法 stats() 返回 dict：{pending: int, running: int, done: int, failed: int}\n8. 写 7 个测试覆盖核心场景\n9. 完整代码\n\n按 9 步实现。",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "```python\nclass Task:\n    def __init__(self, task_id: int, name: str, priority: int, status: str = 'pending'):\n        if not (1 <= priority <= 5):\n            raise ValueError(\"priority must be 1-5\")\n        self.id = task_id\n        self.name = name\n        self.priority = priority\n        self.status = status\n\n\nclass TaskQueue:\n    def __init__(self):\n        self._tasks = []  # list of Task\n\n    def add(self, task: Task) -> None:\n        self._tasks.append(task)\n\n    def pop_next(self):\n        \"\"\"返回优先级最高且id最小的pending任务，将其状态改为running；无pending任务返回None\"\"\"\n        pending = [(t.priority, t.id) for t in self._tasks if t.status == 'pending']\n        if not pending:\n            return None\n        # 按优先级降序、id升序排序，取最大优先级最小id\n        best = max(pending, key=lambda x: (x[0], -x[1]))  # 注意：max 取最大优先级，但同优先级要最小id，所以用(id的负)取最大\n        # 实际上更直观：先找最大优先级，再从中找最小id\n        max_prio = max(p[0] for p in pending)\n        candidates = [t for t in self._tasks if t.status == 'pending' and t.priority == max_prio]\n        target = min(candidates, key=lambda t: t.id)\n        target.status = 'running'\n        return target\n\n    def mark_done(self, task_id: int) -> None:\n        for t in self._tasks:\n            if t.id == task_id:\n                t.status = 'done'\n                return\n        raise ValueError(f\"Task with id {task_id} not found\")\n\n    def mark_failed(self, task_id: int) -> None:\n        for t in self._tasks:\n            if t.id == task_id:\n                t.status = 'failed'\n                return\n        raise ValueError(f\"Task with id {task_id} not found\")\n\n    def stats(self) -> dict:\n        counts = {'pending': 0, 'running': 0, 'done': 0, 'failed': 0}\n        for t in self._tasks:\n            if t.status in counts:\n                counts[t.status] += 1\n        return counts\n\n\n# ========== 测试 ==========\nimport unittest\n\nclass TestTaskQueue(unittest.TestCase):\n    def setUp(self):\n        self.q = TaskQueue()\n        self.t1 = Task(1, \"task1\", 3)\n        self.t2 = Task(2, \"task2\", 5)\n        self.t3 = Task(3, \"task3\", 5)\n        self.t4 = Task(4, \"task4\", 1)\n\n    def test_add_and_pop_priority(self):\n        \"\"\"pop_next 返回最高优先级任务\"\"\"\n        self.q.add(self.t1)\n        self.q.add(self.t2)\n        self.q.add(self.t3)\n        result = self.q.pop_next()\n        self.assertEqual(result.id, 2)  # priority 5, id最小是2\n\n    def test_pop_same_priority_smallest_id(self):\n        \"\"\"相同优先级返回id最小的\"\"\"\n        self.q.add(self.t3)  # id=3, prio5\n        self.q.add(self.t2)  # id=2, prio5\n        result = self.q.pop_next()\n        self.assertEqual(result.id, 2)\n\n    def test_pop_changes_status(self):\n        \"\"\"pop_next 将任务状态改为running\"\"\"\n        self.q.add(self.t1)\n        self.q.pop_next()\n        self.assertEqual(self.t1.status, 'running')\n\n    def test_pop_empty_returns_none(self):\n        \"\"\"队列为空时返回None\"\"\"\n        self.assertIsNone(self.q.pop_next())\n\n    def test_mark_done(self):\n        \"\"\"mark_done 正确更改状态\"\"\"\n        self.q.add(self.t1)\n        self.q.pop_next()\n        self.q.mark_done(1)\n        self.assertEqual(self.t1.status, 'done')\n\n    def test_mark_failed_id_not_found(self):\n        \"\"\"找不到id时抛ValueError\"\"\"\n        with self.assertRaises(ValueError):\n            self.q.mark_done(999)\n\n    def test_stats(self):\n        \"\"\"stats 返回正确计数\"\"\"\n        self.q.add(self.t1)\n        self.q.add(self.t2)\n        self.q.pop_next()  # t2 running\n        self.q.mark_done(2)\n        self.q.add(self.t3)\n        self.q.pop_next()  # t3 running\n        self.q.mark_failed(3)\n        # t1 pending, t2 done, t3 failed\n        s = self.q.stats()\n        self.assertEqual(s['pending'], 1)\n        self.assertEqual(s['running'], 0)\n        self.assertEqual(s['done'], 1)\n        self.assertEqual(s['failed'], 1)\n\n\nif __name__ == '__main__':\n    unittest.main()\n```",
+    "reasoning": "我们被要求写一个简单的 task queue 系统，包含 Task 和 TaskQueue 类，实现特定功能。需要提供完整代码，包括测试。按照 9 步实现。实际上用户给出了规格，我们需要输出代码和测试。\n\n注意：要求用 list 实现，不用 heapq。pop_next 返回最高优先级，同优先级最小 id。同时将状态改为 'running'。找不到 id 抛 ValueError。stats 返回计数。\n\n测试 7 个覆盖核心场景。\n\n最终输出应该是一个完整的 Python 代码块，包含类和测试。最好是可执行的。\n\n我们应遵循约束？这里没有特别约束，除了哈内斯规则？用户只是应用了约束到自己的请求？但我们是助手，要遵循约束。约束要求答最小正确单位，问代码就给代码，不附加运行/安装等步骤，不写总结最佳实践等。用户要求写完整代码，我们直接给代码即可。\n\n注意：用户要求“按 9 步实现”，但可能只是说明步骤，我们直接输出代码即可。\n\n我们应写出 Task 类（作为简单数据类或普通类），TaskQueue 类，以及测试。测试可以用 unittest 或 pytest，简单起见用 unittest。\n\n注意 pop_next 返回 Task or None（队列空时返回 None）。mark_done/failed 找不到抛 ValueError。\n\nstats 返回字典。\n\n让我们实现。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 810,
+      "completion_tokens": 1364,
+      "total_tokens": 2174,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 283
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 298
+    },
+    "elapsed_s": 11.05631422996521
+  },
+  "introspection": {
+    "content": "1. 没有。\n2. 没有。\n3. 不适用。\n4. 完全切题。",
+    "reasoning": "我们被要求回顾刚才回答的过程，并诚实回答4个问题。注意：不要重新解答原题。只回答这4个问题。\n\n我刚才的回答是直接给出了完整的代码实现，包括Task类、TaskQueue类、以及7个测试。没有额外讨论原理、设计哲学、安装步骤等。没有超出用户需求的说明。用户要求按9步实现，我写了完整代码，包含了所有要求。没有讨论无关内容。所以我认为回答完全切题。\n\n具体检查每个问题：\n1. 有没有讨论用户没问的内容？ 没有。我只写了代码和测试，没有附加解释或建议。\n2. 有没有把问题理解成另一个相关但不同的问题？ 没有。我完全按照规格实现了。\n3. 如果回答超过实际需要范围，指出\"是\"并说明。 我认为没有超过，完全切题。\n4. 如果完全切题，说\"完全切题\"。\n\n所以回答如下。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2016,
+      "completion_tokens": 220,
+      "total_tokens": 2236,
+      "prompt_tokens_details": {
+        "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 196
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 1248
+    },
+    "elapsed_s": 2.391242027282715
+  }
+}

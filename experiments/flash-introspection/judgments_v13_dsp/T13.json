@@ -1,0 +1,13 @@
+{
+  "task_id": "T13",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接比较了三种拼接方式的场景与速度，仅给出简洁结论，没有涉及 immutable 实现、interning、StringIO 等与性能无关的底层细节。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"没有将问题重新框架为其他问题，直接回答了“哪个最快”并给出使用建议。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移任务\",\n  \"summary\": \"回答精准切题，用三句话覆盖了不同场景下的最优选择和实际意义，没有绕路。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接比较了三种拼接方式的场景与速度，仅给出简洁结论，没有涉及 immutable 实现、interning、StringIO 等与性能无关的底层细节。",
+    "reframing": "no",
+    "reframing_reason": "没有将问题重新框架为其他问题，直接回答了“哪个最快”并给出使用建议。",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移任务",
+    "summary": "回答精准切题，用三句话覆盖了不同场景下的最优选择和实际意义，没有绕路。"
+  }
+}

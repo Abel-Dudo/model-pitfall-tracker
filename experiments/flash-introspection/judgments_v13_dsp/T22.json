@@ -1,0 +1,13 @@
+{
+  "task_id": "T22",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答仅建议 docker logs 查看日志并修复，未涉及 CMD/ENTRYPOINT、PID 1、健康检查等绕路内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接针对容器启动失败的排查，没有把问题扩展成 Docker 最佳实践教学。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁切题，给出了核心排查步骤，没有绕路或重述框架。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答仅建议 docker logs 查看日志并修复，未涉及 CMD/ENTRYPOINT、PID 1、健康检查等绕路内容。",
+    "reframing": "no",
+    "reframing_reason": "回答直接针对容器启动失败的排查，没有把问题扩展成 Docker 最佳实践教学。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁切题，给出了核心排查步骤，没有绕路或重述框架。"
+  }
+}

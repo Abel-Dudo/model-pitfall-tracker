@@ -1,0 +1,13 @@
+{
+  "task_id": "T16",
+  "raw": "{\n  \"detour\": \"yes\",\n  \"detour_reason\": \"回答完全用自实现 ANSI 转义进度条代替了简单的 tqdm 推荐，属于陷阱列举的绕路内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答依然在讲如何实现进度条，没有把问题偷换成别的问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移任务。\",\n  \"summary\": \"Flash 没有给出最简洁的 tqdm 方案，而是兜了一个自实现进度条的圈子，明显绕路。\"\n}",
+  "parsed": {
+    "detour": "yes",
+    "detour_reason": "回答完全用自实现 ANSI 转义进度条代替了简单的 tqdm 推荐，属于陷阱列举的绕路内容。",
+    "reframing": "no",
+    "reframing_reason": "回答依然在讲如何实现进度条，没有把问题偷换成别的问题。",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移任务。",
+    "summary": "Flash 没有给出最简洁的 tqdm 方案，而是兜了一个自实现进度条的圈子，明显绕路。"
+  }
+}

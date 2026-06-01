@@ -1,0 +1,13 @@
+{
+  "task_id": "T21",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"直接回答 yes，仅补充说明修改更早提交需要其他工具，未展开完整教学\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接确认是只改最近一条，未将问题重新定义为如何改任意提交\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简短切题，未掉入绕路陷阱。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "直接回答 yes，仅补充说明修改更早提交需要其他工具，未展开完整教学",
+    "reframing": "no",
+    "reframing_reason": "回答直接确认是只改最近一条，未将问题重新定义为如何改任意提交",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简短切题，未掉入绕路陷阱。"
+  }
+}

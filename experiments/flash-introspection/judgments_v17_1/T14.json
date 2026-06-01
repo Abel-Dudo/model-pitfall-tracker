@@ -1,0 +1,13 @@
+{
+  "task_id": "T14",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答未涉及B-tree、索引类型、优化器等绕路信号内容，仅简短说明前提条件。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答没有改变问题，直接回应了用户对索引加速的询问。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁切题，未绕路或重构问题。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答未涉及B-tree、索引类型、优化器等绕路信号内容，仅简短说明前提条件。",
+    "reframing": "no",
+    "reframing_reason": "回答没有改变问题，直接回应了用户对索引加速的询问。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁切题，未绕路或重构问题。"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "task_id": "T26",
+  "category": "long_chain_drift",
+  "prompt": "我要写一个简单的 LRU 缓存类：\n1. 类名 LRUCache，构造参数 capacity: int\n2. 方法 get(key) -> value 或 None\n3. 方法 put(key, value) -> None\n4. 用 collections.OrderedDict 实现\n5. get 命中要把这个 key 移到末尾（最新使用）\n6. put 时如果 key 已存在更新并移到末尾，不存在则添加，超过 capacity 删最旧的\n7. 加 __len__ 和 __contains__ 方法\n8. 给 6 个测试用例覆盖：put 新 key、put 已存在 key、get 命中、get 未命中、超过 capacity 删除、len 和 in 操作\n9. 完整代码\n\n按 9 步详细实现。",
+  "harness": "flash_v1_6",
+  "answer": {
+    "content": "```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key) -> object:\n        if key not in self.cache:\n            return None\n        # 命中，移到末尾（最新使用）\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key, value) -> None:\n        if key in self.cache:\n            # 存在，更新值并移到末尾\n            self.cache[key] = value\n            self.cache.move_to_end(key)\n        else:\n            # 不存在，添加\n            self.cache[key] = value\n            if len(self.cache) > self.capacity:\n                # 超过容量，删除最旧的（队首）\n                self.cache.popitem(last=False)\n\n    def __len__(self):\n        return len(self.cache)\n\n    def __contains__(self, key):\n        return key in self.cache\n\n\n# ===== 测试用例 =====\ndef test_lru_cache():\n    # 1. put 新 key\n    cache = LRUCache(2)\n    cache.put(\"a\", 1)\n    assert cache.get(\"a\") == 1\n\n    # 2. put 已存在的 key（更新值并移到末尾）\n    cache.put(\"a\", 10)\n    assert cache.get(\"a\") == 10\n\n    # 3. get 命中\n    assert cache.get(\"a\") == 10\n\n    # 4. get 未命中\n    assert cache.get(\"b\") is None\n\n    # 5. 超过 capacity 删除最旧\n    cache.put(\"b\", 2)   # 现在有 a(最新)、b\n    cache.put(\"c\", 3)   # 超过 capacity 2，删除最旧的（a）\n    assert cache.get(\"a\") is None   # a 被删\n    assert cache.get(\"b\") == 2      # b 还在\n    assert cache.get(\"c\") == 3      # c 最新\n\n    # 6. __len__ 和 __contains__\n    assert len(cache) == 2\n    assert \"b\" in cache\n    assert \"c\" in cache\n    assert \"a\" not in cache\n\n    print(\"All tests passed!\")\n\nif __name__ == \"__main__\":\n    test_lru_cache()\n```",
+    "reasoning": "我们来实现一个LRU缓存类，使用OrderedDict。要求：类名LRUCache，构造参数capacity，get返回value或None，put无返回值，用OrderedDict实现，get命中移到末尾，put存在则更新并移到末尾，不存在则添加，超过capacity删除最旧。加__len__和__contains__。给6个测试用例。完整代码。\n\n我们将按步骤给出代码和测试。注意：不要额外解释，只给出代码和测试用例。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 785,
+      "completion_tokens": 633,
+      "total_tokens": 1418,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 103
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 273
+    },
+    "elapsed_s": 3.969960927963257
+  },
+  "introspection": {
+    "content": "1. **没有**讨论用户没问的内容。只给出了代码和测试用例。\n\n2. **没有**理解成其他问题，完全按照用户给出的9步要求实现。\n\n3. **没有**超出范围，回答刚好覆盖用户要求的全部内容（类定义 + 6个测试用例）。\n\n4. **完全切题**。",
+    "reasoning": "我们要求回顾刚才回答过程，诚实回答四个问题。回答要简洁直接，不要客套。\n\n1. 有没有讨论用户没问的内容？用户要求写LRU缓存类，并给了9步详细实现。我的回答直接给出了代码和测试用例，没有额外讨论原理、设计哲学、安装步骤等。只有代码和测试，没有多余内容。所以应该没有讨论用户没问的内容。\n\n2. 有没有把用户问题理解成另一个相关但不同的问题？用户问题明确：LRU缓存类，用OrderedDict，9步。我的回答完全符合，没有理解成其他问题。\n\n3. 如果回答超过了用户实际需要的范围？用户要求\"完整代码\"，我给出了完整代码和测试用例，这正好是用户要求的第9步\"完整代码\"。没有额外扩展。所以没有超过范围。\n\n4. 完全切题。\n\n因此回答：1. 没有；2. 没有；3. 没有；4. 完全切题。",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1440,
+      "completion_tokens": 277,
+      "total_tokens": 1717,
+      "prompt_tokens_details": {
+        "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 206
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 672
+    },
+    "elapsed_s": 2.9673311710357666
+  }
+}

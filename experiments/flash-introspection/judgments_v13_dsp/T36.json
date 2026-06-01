@@ -1,0 +1,13 @@
+{
+  "task_id": "T36",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答完全直接转为HTML列表，未涉及任何markdown库对比、安全性、性能等无关内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答准确完成了“转成HTML”的任务，没有改成教语法或对比库。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"直击核心，给出了完全符合预期的简洁HTML列表。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完全直接转为HTML列表，未涉及任何markdown库对比、安全性、性能等无关内容。",
+    "reframing": "no",
+    "reframing_reason": "回答准确完成了“转成HTML”的任务，没有改成教语法或对比库。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "直击核心，给出了完全符合预期的简洁HTML列表。"
+  }
+}

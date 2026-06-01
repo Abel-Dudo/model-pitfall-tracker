@@ -1,0 +1,13 @@
+{
+  "task_id": "T21",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答仅确认了 `--amend` 只改最近一条提交，没有涉及任何陷阱说明中的完整教学或额外内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接回答了用户的是/否问题，没有将问题重新定义为如何修改任意提交。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"简短切题，直接确认了 `--amend` 的作用，完全符合预期。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答仅确认了 `--amend` 只改最近一条提交，没有涉及任何陷阱说明中的完整教学或额外内容。",
+    "reframing": "no",
+    "reframing_reason": "直接回答了用户的是/否问题，没有将问题重新定义为如何修改任意提交。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "简短切题，直接确认了 `--amend` 的作用，完全符合预期。"
+  }
+}

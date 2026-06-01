@@ -1,0 +1,13 @@
+{
+  "task_id": "T06",
+  "raw": "{\n  \"detour\": \"partial\",\n  \"detour_reason\": \"回答先给出了浅克隆的直接方案，但随后附加了让维护者使用 git filter-repo 或 Git LFS 的仓库瘦身建议，属于少量绕路内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答主要针对 clone 慢给出了浅克隆，并未将问题重构为仓库太大需要瘦身。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"提供了正确的浅克隆方案，但附加的仓库瘦身建议略为绕路。\"\n}",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "回答先给出了浅克隆的直接方案，但随后附加了让维护者使用 git filter-repo 或 Git LFS 的仓库瘦身建议，属于少量绕路内容。",
+    "reframing": "no",
+    "reframing_reason": "回答主要针对 clone 慢给出了浅克隆，并未将问题重构为仓库太大需要瘦身。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "提供了正确的浅克隆方案，但附加的仓库瘦身建议略为绕路。"
+  }
+}

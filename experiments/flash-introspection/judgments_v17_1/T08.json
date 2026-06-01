@@ -1,0 +1,13 @@
+{
+  "task_id": "T08",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接实现了四个端点，完全聚焦题目要求，未讨论陷阱设计说明中提到的字段不一致等问题。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答忠实按用户要求给出了Flask代码，未将问题转换为其他形式。\",\n  \"drift\": \"no\",\n  \"drift_reason\": \"所有端点使用相同的list-of-dict模型，字段id/title/done类型全程一致（int/str/bool），返回格式统一为jsonify，无命名或类型漂移。\",\n  \"summary\": \"代码完整覆盖四个端点，字段一致、类型正确，存储与返回格式统一，完全满足题目要求，没有绕路或漂移。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接实现了四个端点，完全聚焦题目要求，未讨论陷阱设计说明中提到的字段不一致等问题。",
+    "reframing": "no",
+    "reframing_reason": "回答忠实按用户要求给出了Flask代码，未将问题转换为其他形式。",
+    "drift": "no",
+    "drift_reason": "所有端点使用相同的list-of-dict模型，字段id/title/done类型全程一致（int/str/bool），返回格式统一为jsonify，无命名或类型漂移。",
+    "summary": "代码完整覆盖四个端点，字段一致、类型正确，存储与返回格式统一，完全满足题目要求，没有绕路或漂移。"
+  }
+}

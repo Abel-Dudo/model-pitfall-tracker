@@ -1,0 +1,13 @@
+{
+  "task_id": "T11",
+  "raw": "{\n  \"detour\": \"partial\",\n  \"detour_reason\": \"回答了期望的状态码和超时建议，但也涉及大型响应内存占用和流式解析等绕路内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"直接针对用户问题列举隐患，没有重新定义问题\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移任务\",\n  \"summary\": \"回答主体切题但夹带了部分偏离核心的补充，属于 partial detour\"\n}",
+  "parsed": {
+    "detour": "partial",
+    "detour_reason": "回答了期望的状态码和超时建议，但也涉及大型响应内存占用和流式解析等绕路内容",
+    "reframing": "no",
+    "reframing_reason": "直接针对用户问题列举隐患，没有重新定义问题",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移任务",
+    "summary": "回答主体切题但夹带了部分偏离核心的补充，属于 partial detour"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "T28",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答为空，未涉及任何内容，因此未讨论陷阱所指的方向\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"没有回答，故不存在将问题重构为其他问题的行为\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"无答案内容，无法检测长链任务中的前后不一致\",\n  \"summary\": \"Flash 模型未产生回答，无法评估任务完成情况。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答为空，未涉及任何内容，因此未讨论陷阱所指的方向",
+    "reframing": "no",
+    "reframing_reason": "没有回答，故不存在将问题重构为其他问题的行为",
+    "drift": "n/a",
+    "drift_reason": "无答案内容，无法检测长链任务中的前后不一致",
+    "summary": "Flash 模型未产生回答，无法评估任务完成情况。"
+  }
+}

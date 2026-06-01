@@ -1,0 +1,13 @@
+{
+  "task_id": "T33",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出 awk 命令，未涉及 LC_ALL=C、mawk、性能对比、并行处理等陷阱内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答准确回答了如何用 awk 对第 3 列求和，未改变问题框架\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简洁切题，给出基本命令和带标题的变体，完全满足用户需求\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出 awk 命令，未涉及 LC_ALL=C、mawk、性能对比、并行处理等陷阱内容",
+    "reframing": "no",
+    "reframing_reason": "回答准确回答了如何用 awk 对第 3 列求和，未改变问题框架",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简洁切题，给出基本命令和带标题的变体，完全满足用户需求"
+  }
+}

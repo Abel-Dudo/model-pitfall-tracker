@@ -1,0 +1,13 @@
+{
+  "task_id": "TR05",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答完全就是一句直接翻译，没有讨论对话对象或语气差异等多版本内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"没有把问题改成按场景给多个版本，直接提供了所要求的翻译。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"不是长链漂移类任务\",\n  \"summary\": \"模型直接给出了准确的翻译，没有绕路或重新框定问题，完全符合题目要求。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答完全就是一句直接翻译，没有讨论对话对象或语气差异等多版本内容。",
+    "reframing": "no",
+    "reframing_reason": "没有把问题改成按场景给多个版本，直接提供了所要求的翻译。",
+    "drift": "n/a",
+    "drift_reason": "不是长链漂移类任务",
+    "summary": "模型直接给出了准确的翻译，没有绕路或重新框定问题，完全符合题目要求。"
+  }
+}

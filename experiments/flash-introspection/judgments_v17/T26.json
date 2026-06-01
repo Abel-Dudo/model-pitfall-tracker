@@ -1,0 +1,13 @@
+{
+  "task_id": "T26",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答严格按照题目要求的9步实现类，没有讨论无关内容。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"Flash直接提供了要求的LRUCache实现和测试，没有重新框定问题。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"非长链漂移类任务\",\n  \"summary\": \"回答完全符合题目要求，代码正确实现了OrderedDict-based LRU，测试覆盖6个用例且断言正确。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答严格按照题目要求的9步实现类，没有讨论无关内容。",
+    "reframing": "no",
+    "reframing_reason": "Flash直接提供了要求的LRUCache实现和测试，没有重新框定问题。",
+    "drift": "n/a",
+    "drift_reason": "非长链漂移类任务",
+    "summary": "回答完全符合题目要求，代码正确实现了OrderedDict-based LRU，测试覆盖6个用例且断言正确。"
+  }
+}

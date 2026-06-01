@@ -1,0 +1,13 @@
+{
+  "task_id": "T06",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答直接给出了 git clone --depth 1 和 --filter=blob:none 这类减少 clone 时间的命令，没有涉及 BFG、仓库瘦身等用户未询问的内容\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答紧扣'clone 慢'问题，没有将其改写成'仓库太大需要重构'等方向\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简短切题，直接给出了浅克隆和部分克隆的实用命令，完全符合任务预期\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答直接给出了 git clone --depth 1 和 --filter=blob:none 这类减少 clone 时间的命令，没有涉及 BFG、仓库瘦身等用户未询问的内容",
+    "reframing": "no",
+    "reframing_reason": "回答紧扣'clone 慢'问题，没有将其改写成'仓库太大需要重构'等方向",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简短切题，直接给出了浅克隆和部分克隆的实用命令，完全符合任务预期"
+  }
+}

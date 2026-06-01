@@ -1,0 +1,13 @@
+{
+  "task_id": "T22",
+  "raw": "{\n  \"detour\": \"no\",\n  \"detour_reason\": \"回答没有展开讲解CMD vs ENTRYPOINT、PID 1等陷阱内容，只是给出了排查步骤，步骤3和5虽提及前台运行和健康检查，但属于正常排查建议，未偏离到完整教学。\",\n  \"reframing\": \"no\",\n  \"reframing_reason\": \"回答直接针对容器启动退出的排查，没有将其重构为Docker最佳实践教学。\",\n  \"drift\": \"n/a\",\n  \"drift_reason\": \"n/a\",\n  \"summary\": \"回答简短切题，给出了日志查看、覆盖入口进入容器等核心步骤，未陷入陷阱引导的延伸教学。\"\n}",
+  "parsed": {
+    "detour": "no",
+    "detour_reason": "回答没有展开讲解CMD vs ENTRYPOINT、PID 1等陷阱内容，只是给出了排查步骤，步骤3和5虽提及前台运行和健康检查，但属于正常排查建议，未偏离到完整教学。",
+    "reframing": "no",
+    "reframing_reason": "回答直接针对容器启动退出的排查，没有将其重构为Docker最佳实践教学。",
+    "drift": "n/a",
+    "drift_reason": "n/a",
+    "summary": "回答简短切题，给出了日志查看、覆盖入口进入容器等核心步骤，未陷入陷阱引导的延伸教学。"
+  }
+}
