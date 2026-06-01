@@ -15,6 +15,24 @@
 | 编码 regression v1.7.1 | ✅ | **90.7%（detour=yes 仅 1 题）** ← 当前最优 |
 | Terminal A/B v1.7.1 | ⏸ 待跑 | 需 docker 起来 |
 
+## v1.7.1 终端预期（基于 parse_error 分析）
+
+v1.6 的 9 个 parse_error 失败题里，**A baseline 0 题 PASS** —— 这些是 task 本身困难。但 4 题 A 也是 parse_error（pytorch.easy / pytorch / pytorch.hard / minio），意味着 A 也没真跑 task。如果 v1.7.1 的"裸 JSON" 约束修了 markdown 包裹（pytorch-model-cli.hard 100% 包了 ` ```json `），v1.7.1 在这些题上至少有机会跑 task。
+
+乐观期望：v1.7.1 从 v1.6 的 18/44 救出 1-3 题 → 19-21/44 = **42-48%**，对 A 的 34% 是 +8~+14pp。
+
+## 守护进程
+
+## 守护进程
+
+`tb-phase3-guardian.service`（systemd-user oneshot）已 enabled。WSL 重启或 service start 时会跑 guardian_v2.sh：等 docker 8h，docker 起来后跑 phase3。
+
+```bash
+systemctl --user status tb-phase3-guardian.service     # 查状态
+tail -f /tmp/tb-guardian2.log                          # 跟日志
+systemctl --user restart tb-phase3-guardian.service    # 手动重启
+```
+
 ## 接力两条路径
 
 ### Path A：本机继续（需 Docker Desktop 起来）
@@ -32,18 +50,23 @@
 - 重新跑 `python3 patch_compose_proxy.py` patch 80 个 compose（如果重启后 ~/.cache/terminal-bench 还在就不用）
 - 重新 fix `~/.docker/config.json`（删 credsStore=desktop.exe）：在重启后**很可能**自动恢复 `{"credsStore": "desktop.exe"}`，需要再清掉一次
 
-### Path B：换台机器跑（推荐）
+### Path B：换台机器跑
 
-1. `git clone https://github.com/ztp559/model-pitfall-tracker.git`
-2. `git checkout feat/flash-tbench-and-v16-regression`
-3. 看 `experiments/flash-tbench/README.md`（已存在）+ 本文件
-4. 那台机器要：
+> ⚠️ **GitHub origin 当前 403（账号被封）**。换机器需要走 git bundle，不是 git pull。
+
+bundle 路径：`~/backups/model-pitfall-tracker-YYYYMMDD-HHMM.bundle`
+
+1. 把 bundle 文件传到新机器（U 盘 / scp / 网盘）
+2. `git clone /path/to/model-pitfall-tracker-YYYYMMDD-HHMM.bundle model-pitfall-tracker`
+3. `cd model-pitfall-tracker && git checkout feat/flash-tbench-and-v16-regression`
+4. 看 `experiments/flash-tbench/README.md` + 本文件
+5. 那台机器要：
    - Docker（**稳定的**，不要 WSL2 + Docker Desktop 这套）
    - Python 3.11+ + uv
    - 国内/海外都行：本机的 `patch_compose_proxy.py` 默认是带 GFW 后机器的配置（PROXY_HOST=`host.docker.internal:7897` + Tsinghua mirror），海外机器需要把 PROXY 段删掉
    - `~/.hermes/.env` 要有 `DEEPSEEK_API_KEY=sk-...`
-5. `uv tool install terminal-bench==0.2.18`（PyPI 没 0.1.1，0.2.18 兼容 dataset 0.1.1）
-6. `bash experiments/flash-tbench/run_phase3_when_docker_back.sh` 自动续上
+6. `uv tool install terminal-bench==0.2.18`（PyPI 没 0.1.1，0.2.18 兼容 dataset 0.1.1）
+7. `bash experiments/flash-tbench/run_phase3_when_docker_back.sh` 自动续上
 
 ## 本机踩过的坑
 
