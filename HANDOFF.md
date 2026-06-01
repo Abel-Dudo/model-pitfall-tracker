@@ -81,6 +81,10 @@ bundle 路径：`~/backups/model-pitfall-tracker-YYYYMMDD-HHMM.bundle`
 - v1.7.1 用的是分级 markdown 列表（## + 1./2./3./4. + - 子项），字数 2206。比 v1.3 的 1780 多 24%。这违背"token 越少越好"原则，但换来更清晰的视觉强调
 - 我没在 harness 里加任何针对单题的具体禁止词（曾经短暂尝试过"不绕到 SSL/代理"，因为是抄 T11 detour_signal 而被我自己拒绝——这是过拟合）
 
+## v1.7.1 的唯一 detour=yes 残留：T03
+
+v1.7.1 唯一 detour=yes 的 T03（"list/tuple 哪个快"）失败原因：模型答了"实测 10-20ns 差距"，这正是 v1.7.1"不绕路"段已经写的禁止行为。**模型读了但没遵守**——不是 harness 文本可以修的。再收紧 harness 边际收益≈0，可能引入副作用。**v1.7.1 已触底**，建议作为终版候选。
+
 ## 文件索引
 
 ```
